@@ -18,6 +18,9 @@ public partial class PdfMaterialRegistrationWindow : Window
     private bool _saving;
     private bool _isStageTest;
     private bool _allowSparseRanges;
+    private bool _printWholeRange;
+    private IReadOnlyDictionary<string,int> _questionAddresses = new Dictionary<string,int>();
+    private IReadOnlyDictionary<string,string> _verifiedFileHashes = new Dictionary<string,string>();
     public bool WasSaved { get; private set; }
 
     public PdfMaterialRegistrationWindow(IReadOnlyCollection<string> folders, PdfMaterialProfile? initialProfile = null)
@@ -55,6 +58,9 @@ public partial class PdfMaterialRegistrationWindow : Window
         _editingId = profile.Id;
         _isStageTest = profile.IsStageTest;
         _allowSparseRanges = profile.AllowSparseRanges;
+        _printWholeRange = profile.PrintWholeRange;
+        _questionAddresses = profile.QuestionAddresses ?? new Dictionary<string,int>();
+        _verifiedFileHashes = profile.VerifiedFileHashes ?? new Dictionary<string,string>();
         NameTextBox.Text = profile.DisplayName;
         AliasesTextBox.Text = string.Join(',', profile.Aliases);
         _rows.Clear();
@@ -68,6 +74,9 @@ public partial class PdfMaterialRegistrationWindow : Window
         _editingId = null;
         _isStageTest = false;
         _allowSparseRanges = false;
+        _printWholeRange = false;
+        _questionAddresses = new Dictionary<string,int>();
+        _verifiedFileHashes = new Dictionary<string,string>();
         NameTextBox.Clear();
         AliasesTextBox.Clear();
         _rows.Clear();
@@ -119,7 +128,10 @@ public partial class PdfMaterialRegistrationWindow : Window
         }
         var profile = new PdfMaterialProfile(_editingId ?? Guid.NewGuid().ToString("N"), NameTextBox.Text.Trim(),
             AliasesTextBox.Text.Split([',', '，'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries),
-            _rows.Select(row => new PdfQuestionMapping(row.Number, row.FileName.Trim(), row.Pages.Trim(), row.AnswerFileName.Trim(), row.AnswerPages.Trim(), row.ExpectedPageCount)).ToArray(), _isStageTest, _allowSparseRanges);
+            _rows.Select(row => new PdfQuestionMapping(row.Number, row.FileName.Trim(), row.Pages.Trim(), row.AnswerFileName.Trim(), row.AnswerPages.Trim(), row.ExpectedPageCount)).ToArray(), _isStageTest, _allowSparseRanges,
+            VerifiedFileHashes:_verifiedFileHashes.Where(pair=>_rows.Any(row=>row.FileName.Trim()==pair.Key||row.AnswerFileName.Trim()==pair.Key)).ToDictionary(pair=>pair.Key,pair=>pair.Value),
+            QuestionAddresses:_questionAddresses.Where(pair=>_rows.Any(row=>row.Number==pair.Value)).ToDictionary(pair=>pair.Key,pair=>pair.Value),
+            PrintWholeRange:_printWholeRange);
         var updated = _profiles.Where(existing => existing.Id != profile.Id).Append(profile).ToArray();
         SaveButton.IsEnabled = false;
         MappingGrid.IsEnabled = false;

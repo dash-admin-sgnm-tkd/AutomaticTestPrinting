@@ -27,7 +27,8 @@ public static class UnitQuestionRange
 
     public static int CandidateCount(ExcelTemplateProfile profile,int start,int end)
     {
-        if (profile.RangeUsesSectionMapping || profile.QuestionListUsesSectionNumbers)
+        if (profile.IncludedQuestionNumbers.Count > 0) return profile.IncludedQuestionNumbers.Count(n => n >= start && n <= end);
+        if (profile.RangeUsesSectionMapping || profile.QuestionListUsesSectionNumbers || profile.SourceRangeColumn.Length > 0)
             return profile.RangeQuestionCounts.Count>0
                 ? profile.RangeQuestionCounts.Where(pair=>pair.Key>=start && pair.Key<=end).Sum(pair=>pair.Value)
                 : profile.EffectiveMaximumQuestionCount;

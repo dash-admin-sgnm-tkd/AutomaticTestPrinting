@@ -7,8 +7,15 @@
       "verifiedWorkbookSha256": "B17DFC8FD3F80CBB246FCC07F416505C5063CCA16DDD3A56CF8E990969E38E89",
       "displayName": "ターゲット1400（5訂版）",
       "workbookNameKeyword": "ターゲット1400",
-      "workbookNameExcludedKeywords": ["英検2級によく出る単語140"],
-      "materialNameKeywords": ["英単語ターゲット1400", "ターゲット1400", "英単語ターゲット1400（5訂版）", "【5訂版】英単語ターゲット1400"],
+      "workbookNameExcludedKeywords": [
+        "英検2級によく出る単語140"
+      ],
+      "materialNameKeywords": [
+        "英単語ターゲット1400",
+        "ターゲット1400",
+        "英単語ターゲット1400（5訂版）",
+        "【5訂版】英単語ターゲット1400"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1400,
       "maximumQuestionCount": 100,
@@ -26,10 +33,15 @@
       "workbookFileName": "★(6訂版)ターゲット1900_20221007本部.xlsm",
       "displayName": "ターゲット1900（6訂版）",
       "workbookNameKeyword": "ターゲット1900",
-      "workbookNameExcludedKeywords": ["派生語"],
-      "materialNameKeywords": ["英単語ターゲット1900", "ターゲット1900"],
+      "workbookNameExcludedKeywords": [
+        "派生語"
+      ],
+      "materialNameKeywords": [
+        "英単語ターゲット1900",
+        "ターゲット1900"
+      ],
       "maximumQuestionNumber": 1900,
-      "maximumQuestionCount": 100,
+      "maximumQuestionCount": 200,
       "workingSheetName": "作業シート",
       "rangeStartCell": "G1",
       "rangeEndCell": "G2",
@@ -44,7 +56,11 @@
       "workbookFileName": "★[第2版]出る順で最短合格！英検 準1級単熟語EX_202306本部.xlsm",
       "displayName": "英検準1級単熟語EX（第2版）",
       "workbookNameKeyword": "準1級単熟語EX",
-      "materialNameKeywords": ["英検準1級単熟語EX第2版", "英検準1級単熟語EX", "準1級単熟語EX"],
+      "materialNameKeywords": [
+        "英検準1級単熟語EX第2版",
+        "英検準1級単熟語EX",
+        "準1級単熟語EX"
+      ],
       "maximumQuestionNumber": 2412,
       "maximumQuestionCount": 100,
       "workingSheetName": "作業シート",
@@ -61,7 +77,10 @@
       "workbookFileName": "★[5訂版]英熟語ターゲット1000_20220227本部.xlsm",
       "displayName": "英熟語ターゲット1000（5訂版）",
       "workbookNameKeyword": "英熟語ターゲット1000",
-      "materialNameKeywords": ["英熟語ターゲット1000", "ターゲット1000"],
+      "materialNameKeywords": [
+        "英熟語ターゲット1000",
+        "ターゲット1000"
+      ],
       "maximumQuestionNumber": 1000,
       "maximumQuestionCount": 100,
       "workingSheetName": "作業シート",
@@ -78,7 +97,11 @@
       "displayName": "出る順で最短合格！英検2級単熟語EX（第2版）",
       "workbookFileName": "[第2版]出る順で最短合格！英検2級単熟語EX_20231107本部.xlsm",
       "workbookNameKeyword": "英検2級単熟語EX",
-      "materialNameKeywords": ["英検2級単熟語EX", "英検2級単熟語EX第2版", "第2版出る順で最短合格英検2級単熟語EX"],
+      "materialNameKeywords": [
+        "英検2級単熟語EX",
+        "英検2級単熟語EX第2版",
+        "第2版出る順で最短合格英検2級単熟語EX"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 2020,
       "maximumQuestionCount": 100,
@@ -99,7 +122,11 @@
       "workbookFileName": "[5訂版]英検準2級パス単_20211128本部.xlsm",
       "workbookNameKeyword": "[5訂版]英検準2級パス単_20211128本部",
       "verifiedWorkbookSha256": "76E2B99FB2E2E820913EB0461A01EAE18072ACDBC9BC0475EB4C078F8CA6E383",
-      "materialNameKeywords": ["英検準2級パス単", "パス単準2級", "5訂版英検準2級パス単"],
+      "materialNameKeywords": [
+        "英検準2級パス単",
+        "パス単準2級",
+        "5訂版英検準2級パス単"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1500,
       "maximumQuestionCount": 100,
@@ -119,7 +146,11 @@
       "displayName": "英検2級 でる順パス単（5訂版）",
       "workbookFileName": "[5訂版]パス単2級_20211017本部.xlsm",
       "workbookNameKeyword": "[5訂版]パス単2級_20211017本部",
-      "materialNameKeywords": ["英検2級パス単", "パス単2級", "5訂版パス単2級"],
+      "materialNameKeywords": [
+        "英検2級パス単",
+        "パス単2級",
+        "5訂版パス単2級"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1838,
       "maximumQuestionCount": 100,
@@ -138,7 +169,11 @@
       "displayName": "英検準1級 でる順パス単（5訂版・単語編）",
       "workbookFileName": "[5訂版]【単語】英検準1級でる順パス単.xlsm",
       "workbookNameKeyword": "[5訂版]【単語】英検準1級でる順パス単",
-      "materialNameKeywords": ["英検準1級パス単単語編", "パス単準1級単語編", "5訂版単語英検準1級でる順パス単"],
+      "materialNameKeywords": [
+        "英検準1級パス単単語編",
+        "パス単準1級単語編",
+        "5訂版単語英検準1級でる順パス単"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1600,
       "maximumQuestionCount": 100,
@@ -159,7 +194,11 @@
       "workbookFileName": "[5訂版]【熟語】英検準1級でる順パス単.xlsm",
       "workbookNameKeyword": "[5訂版]【熟語】英検準1級でる順パス単",
       "verifiedWorkbookSha256": "B026CC8B742CE6C1D7383776C6118C3318E60CDA3BF5CAE43B6AC140496FEA32",
-      "materialNameKeywords": ["英検準1級パス単熟語編", "パス単準1級熟語編", "5訂版熟語英検準1級でる順パス単"],
+      "materialNameKeywords": [
+        "英検準1級パス単熟語編",
+        "パス単準1級熟語編",
+        "5訂版熟語英検準1級でる順パス単"
+      ],
       "exactMaterialNameOnly": true,
       "minimumQuestionNumber": 1601,
       "maximumQuestionNumber": 1900,
@@ -180,7 +219,11 @@
       "displayName": "英検1級 でる順パス単（5訂版）",
       "workbookFileName": "[5訂版]英検1級 でる順パス単_20220130本部.xlsm",
       "workbookNameKeyword": "[5訂版]英検1級 でる順パス単_20220130本部",
-      "materialNameKeywords": ["英検1級パス単", "パス単1級", "5訂版英検1級でる順パス単"],
+      "materialNameKeywords": [
+        "英検1級パス単",
+        "パス単1級",
+        "5訂版英検1級でる順パス単"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 2400,
       "maximumQuestionCount": 100,
@@ -200,7 +243,10 @@
       "displayName": "システム英単語（5訂版）",
       "workbookFileName": "★[5訂版]システム英単語_20210804本部.xlsm",
       "workbookNameKeyword": "★[5訂版]システム英単語_20210804本部",
-      "materialNameKeywords": ["システム英単語", "5訂版システム英単語"],
+      "materialNameKeywords": [
+        "システム英単語",
+        "5訂版システム英単語"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 2027,
       "maximumQuestionCount": 100,
@@ -221,7 +267,11 @@
       "workbookFileName": "★[5訂版]システム英単語Basic_20210804本部.xlsm",
       "workbookNameKeyword": "★[5訂版]システム英単語Basic_20210804本部",
       "verifiedWorkbookSha256": "73188D06A1F945EE7F74631A452A6ED05BA98CB4052AF43C863AEB916AC72DDC",
-      "materialNameKeywords": ["システム英単語Basic", "5訂版システム英単語Basic"],
+      "materialNameKeywords": [
+        "システム英単語Basic",
+        "5訂版システム英単語Basic",
+        "システム英単語Basic[5]"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1550,
       "maximumQuestionCount": 100,
@@ -241,7 +291,10 @@
       "displayName": "必携英単語LEAP（改訂版）",
       "workbookFileName": "【改訂版】必携 英単語LEAP_202505本部.xlsm",
       "workbookNameKeyword": "【改訂版】必携 英単語LEAP_202505本部",
-      "materialNameKeywords": ["LEAP", "改訂版必携英単語LEAP"],
+      "materialNameKeywords": [
+        "LEAP",
+        "改訂版必携英単語LEAP"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 2300,
       "maximumQuestionCount": 100,
@@ -262,7 +315,10 @@
       "workbookFileName": "【ルート外】★[改訂版]必携英単語 LEAP Basic_20260416本部.xlsm",
       "workbookNameKeyword": "【ルート外】★[改訂版]必携英単語 LEAP Basic_20260416本部",
       "verifiedWorkbookSha256": "7082AFDD78D4C3C8BB7ACE28DBC0A3D9F9519B804F1914C97EEF916BB6DD48A9",
-      "materialNameKeywords": ["LEAP Basic", "改訂版必携英単語LEAP Basic"],
+      "materialNameKeywords": [
+        "LEAP Basic",
+        "改訂版必携英単語LEAP Basic"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1600,
       "maximumQuestionCount": 100,
@@ -281,7 +337,10 @@
       "displayName": "鉄緑会東大英単語熟語 鉄壁（改訂版）",
       "workbookFileName": "[改訂版]鉄緑会東大英単語熟語 鉄壁_20220515本部.xlsm",
       "workbookNameKeyword": "[改訂版]鉄緑会東大英単語熟語 鉄壁_20220515本部",
-      "materialNameKeywords": ["鉄壁", "改訂版鉄緑会東大英単語熟語鉄壁"],
+      "materialNameKeywords": [
+        "鉄壁",
+        "改訂版鉄緑会東大英単語熟語鉄壁"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 2176,
       "maximumQuestionCount": 100,
@@ -300,7 +359,11 @@
       "displayName": "英単語ターゲット1200（改訂版）",
       "workbookFileName": "★[改訂版]英単語ターゲット1200_20220412本部.xlsm",
       "workbookNameKeyword": "★[改訂版]英単語ターゲット1200_20220412本部",
-      "materialNameKeywords": ["ターゲット1200", "改訂版英単語ターゲット1200", "英単語ターゲット1200改訂版"],
+      "materialNameKeywords": [
+        "ターゲット1200",
+        "改訂版英単語ターゲット1200",
+        "英単語ターゲット1200改訂版"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1700,
       "maximumQuestionCount": 100,
@@ -321,7 +384,10 @@
       "workbookFileName": "★【改訂第8版】速読英単語 必修編_20250617本部.xlsm",
       "workbookNameKeyword": "★【改訂第8版】速読英単語 必修編_20250617本部",
       "verifiedWorkbookSha256": "128277C074826A318837E9C08BD75F7E4946799397D1B5C9002F74EC1020AB37",
-      "materialNameKeywords": ["速読英単語必修編", "改訂第8版速読英単語必修編"],
+      "materialNameKeywords": [
+        "速読英単語必修編",
+        "改訂第8版速読英単語必修編"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1903,
       "maximumQuestionCount": 100,
@@ -338,11 +404,14 @@
     },
     {
       "id": "rapid-reading-vocabulary-advanced-fifth",
-      "displayName": "速読英単語 上級編（改訂第5版）",
+      "displayName": "速読英単語 上級編（改訂第5版・単語番号指定）",
       "workbookFileName": "★【改訂第5版】速読英単語-上級編_20230425_本部.xlsm",
       "workbookNameKeyword": "★【改訂第5版】速読英単語-上級編_20230425_本部",
       "verifiedWorkbookSha256": "D9F8E3055474309C13F94071179D2A506B37B36C84F4E9ED162654B5B0F97177",
-      "materialNameKeywords": ["速読英単語上級編", "改訂第5版速読英単語上級編"],
+      "materialNameKeywords": [
+        "速読英単語上級編",
+        "改訂第5版速読英単語上級編"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1255,
       "maximumQuestionCount": 100,
@@ -362,7 +431,10 @@
       "workbookFileName": "★Vintage 4th Edition_20231030本部.xlsm",
       "displayName": "Vintage（4th Edition）",
       "workbookNameKeyword": "Vintage",
-      "materialNameKeywords": ["Vintage4thEdition", "Vintage"],
+      "materialNameKeywords": [
+        "Vintage4thEdition",
+        "Vintage"
+      ],
       "maximumQuestionNumber": 1596,
       "maximumQuestionCount": 100,
       "workingSheetName": "作業シート",
@@ -379,7 +451,11 @@
       "displayName": "関正生の英文法ポラリス1 標準レベル",
       "workbookFileName": "★関正生の英文法ポラリス.xlsm",
       "workbookNameKeyword": "英文法ポラリス",
-      "materialNameKeywords": ["英文法ポラリス1", "関正生の英文法ポラリス1", "英文法ポラリス1標準レベル"],
+      "materialNameKeywords": [
+        "英文法ポラリス1",
+        "関正生の英文法ポラリス1",
+        "英文法ポラリス1標準レベル"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 375,
       "maximumQuestionCount": 100,
@@ -398,7 +474,10 @@
       "displayName": "関正生の英文法ポラリス2 応用レベル",
       "workbookFileName": "★関正生の英文法ポラリス2 応用レベル_20221108本部.xlsm",
       "workbookNameKeyword": "英文法ポラリス2",
-      "materialNameKeywords": ["英文法ポラリス2", "英文法ポラリス2応用レベル"],
+      "materialNameKeywords": [
+        "英文法ポラリス2",
+        "英文法ポラリス2応用レベル"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 415,
       "maximumQuestionCount": 100,
@@ -417,7 +496,10 @@
       "displayName": "関正生の英文法ポラリス3 発展レベル",
       "workbookFileName": "★(問題文付き)関正生の英文法ポラリス3 発展レベル_20221227本部.xlsm",
       "workbookNameKeyword": "英文法ポラリス3",
-      "materialNameKeywords": ["英文法ポラリス3", "英文法ポラリス3発展レベル"],
+      "materialNameKeywords": [
+        "英文法ポラリス3",
+        "英文法ポラリス3発展レベル"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 292,
       "maximumQuestionCount": 100,
@@ -438,7 +520,11 @@
       "displayName": "英文法レベル別問題集3 標準編（改訂版）",
       "workbookFileName": "★[改訂版] 英文法レベル別問題集3 標準編_20220306本部.xlsm",
       "workbookNameKeyword": "英文法レベル別問題集3",
-      "materialNameKeywords": ["英文法レベル別問題集3", "英文法レベル別問題集3標準編", "改訂版英文法レベル別問題集3標準編"],
+      "materialNameKeywords": [
+        "英文法レベル別問題集3",
+        "英文法レベル別問題集3標準編",
+        "改訂版英文法レベル別問題集3標準編"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 280,
       "maximumQuestionCount": 100,
@@ -460,7 +546,10 @@
       "displayName": "高校基礎 英文法パターンドリル",
       "workbookFileName": "★高校基礎 英文法パターンドリル(1ページ18問).xlsm",
       "workbookNameKeyword": "高校英文法基礎パターンドリル",
-      "materialNameKeywords": ["高校英文法基礎パターンドリル", "高校基礎英文法パターンドリル18問"],
+      "materialNameKeywords": [
+        "高校英文法基礎パターンドリル",
+        "高校基礎英文法パターンドリル18問"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1080,
       "maximumQuestionCount": 50,
@@ -482,7 +571,10 @@
       "displayName": "肘井学のゼロから英文法が面白いほどわかる本",
       "workbookFileName": "★(問題文付き)肘井学のゼロから英文法が面白いほどわかる本_20220629本部.xlsm",
       "workbookNameKeyword": "肘井のゼロから英文法",
-      "materialNameKeywords": ["肘井のゼロから英文法", "ゼロから英文法が面白いほどわかる本"],
+      "materialNameKeywords": [
+        "肘井のゼロから英文法",
+        "ゼロから英文法が面白いほどわかる本"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 470,
       "maximumQuestionCount": 100,
@@ -502,7 +594,11 @@
       "displayName": "Next Stage（4th Edition・問題文付き）",
       "workbookFileName": "★問題文付き_推奨4thNextStage_202305本部.xlsm",
       "workbookNameKeyword": "Next Stage",
-      "materialNameKeywords": ["Next Stage", "ネクステージ", "4th Next Stage"],
+      "materialNameKeywords": [
+        "Next Stage",
+        "ネクステージ",
+        "4th Next Stage"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1474,
       "maximumQuestionCount": 100,
@@ -521,7 +617,13 @@
       "displayName": "Scramble（4th Edition・問題文付き）",
       "workbookFileName": "★(問題文つき)Scramble-4th-Edition_20230525本部.xlsm",
       "workbookNameKeyword": "Scramble",
-      "materialNameKeywords": ["Scramble", "スクランブル", "Scramble 4th Edition", "スクランブル英文法語法"],
+      "materialNameKeywords": [
+        "Scramble",
+        "スクランブル",
+        "Scramble 4th Edition",
+        "スクランブル英文法語法",
+        "[四]スクランブル英文法・語法"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1365,
       "maximumQuestionCount": 100,
@@ -540,7 +642,9 @@
       "displayName": "英文法ファイナル問題集 標準編",
       "workbookFileName": "★(問題文付き_推奨)英文法ファイナル問題集 標準編_20220713本部.xlsm",
       "workbookNameKeyword": "英文法ファイナル標準編",
-      "materialNameKeywords": ["英文法ファイナル標準編"],
+      "materialNameKeywords": [
+        "英文法ファイナル標準編"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 475,
       "maximumQuestionCount": 100,
@@ -561,7 +665,11 @@
       "workbookFileName": "関正生の英文法ファイナル演習ポラリス[1 標準レベル]_20230516本部.xlsm",
       "workbookNameKeyword": "関正生の英文法ファイナル演習ポラリス[1 標準レベル]_20230516本部",
       "verifiedWorkbookSha256": "0184B8D37CF23FD2DC5A2F42149210275939535E55839E0052D5CFD113C1522F",
-      "materialNameKeywords": ["英文法ポラリスファイナル演習レベル1","関正生の英文法ファイナル演習ポラリス1","英文法ファイナル演習ポラリス1"],
+      "materialNameKeywords": [
+        "英文法ポラリスファイナル演習レベル1",
+        "関正生の英文法ファイナル演習ポラリス1",
+        "英文法ファイナル演習ポラリス1"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 286,
       "maximumQuestionCount": 100,
@@ -576,7 +684,130 @@
       "originalGrammarQuestionsPerPage": 25,
       "originalGrammarRowHeight": 61.5,
       "finishedLayoutId": "grammar-choice",
-      "finishedLayoutName": "文法・選択問題（元Excel書式）"
+      "finishedLayoutName": "文法・選択問題（元Excel書式）",
+      "chapterUnitQuestionRanges": {
+        "1:1": [
+          1,
+          10
+        ],
+        "1:2": [
+          11,
+          20
+        ],
+        "1:3": [
+          21,
+          30
+        ],
+        "1:4": [
+          31,
+          40
+        ],
+        "1:5": [
+          41,
+          50
+        ],
+        "1:6": [
+          51,
+          60
+        ],
+        "1:7": [
+          61,
+          70
+        ],
+        "1:8": [
+          71,
+          80
+        ],
+        "1:9": [
+          81,
+          90
+        ],
+        "1:10": [
+          91,
+          100
+        ],
+        "2:1": [
+          101,
+          110
+        ],
+        "2:2": [
+          111,
+          120
+        ],
+        "2:3": [
+          121,
+          130
+        ],
+        "2:4": [
+          131,
+          140
+        ],
+        "2:5": [
+          141,
+          150
+        ],
+        "2:6": [
+          151,
+          160
+        ],
+        "2:7": [
+          161,
+          172
+        ],
+        "2:8": [
+          173,
+          182
+        ],
+        "2:9": [
+          183,
+          195
+        ],
+        "2:10": [
+          196,
+          205
+        ],
+        "3:1": [
+          206,
+          215
+        ],
+        "3:2": [
+          216,
+          223
+        ],
+        "3:3": [
+          224,
+          235
+        ],
+        "3:4": [
+          236,
+          245
+        ],
+        "3:5": [
+          246,
+          254
+        ],
+        "3:6": [
+          255,
+          262
+        ],
+        "3:7": [
+          263,
+          275
+        ],
+        "3:8": [
+          276,
+          284
+        ],
+        "3:9": [
+          285,
+          285
+        ],
+        "3:10": [
+          286,
+          286
+        ]
+      },
+      "useAdaptiveGrammarPagination": true
     },
     {
       "id": "final-polaris-2",
@@ -584,7 +815,11 @@
       "displayName": "英文法ファイナル演習ポラリス2 応用レベル",
       "workbookFileName": "関正生の英文法ファイナル演習ポラリス[2 応用レベル]_20220629本部.xlsm",
       "workbookNameKeyword": "関正生の英文法ファイナル演習ポラリス[2 応用レベル]_20220629本部",
-      "materialNameKeywords": ["英文法ポラリスファイナル演習レベル2","関正生の英文法ファイナル演習ポラリス2","英文法ファイナル演習ポラリス2"],
+      "materialNameKeywords": [
+        "英文法ポラリスファイナル演習レベル2",
+        "関正生の英文法ファイナル演習ポラリス2",
+        "英文法ファイナル演習ポラリス2"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 305,
       "maximumQuestionCount": 100,
@@ -599,7 +834,8 @@
       "originalGrammarQuestionsPerPage": 25,
       "originalGrammarRowHeight": 61.5,
       "finishedLayoutId": "grammar-choice",
-      "finishedLayoutName": "文法・選択問題（元Excel書式）"
+      "finishedLayoutName": "文法・選択問題（元Excel書式）",
+      "useAdaptiveGrammarPagination": true
     },
     {
       "id": "final-polaris-3",
@@ -608,7 +844,11 @@
       "workbookFileName": "関正生の英文法ファイナル演習ポラリス[3 発展レベル]_20230605本部.xlsm",
       "workbookNameKeyword": "関正生の英文法ファイナル演習ポラリス[3 発展レベル]_20230605本部",
       "verifiedWorkbookSha256": "629EB27B4259059AE390EAE66B99BA982D85BE8726A6C7ACBC8CD2EE75204096",
-      "materialNameKeywords": ["英文法ポラリスファイナル演習レベル3","関正生の英文法ファイナル演習ポラリス3","英文法ファイナル演習ポラリス3"],
+      "materialNameKeywords": [
+        "英文法ポラリスファイナル演習レベル3",
+        "関正生の英文法ファイナル演習ポラリス3",
+        "英文法ファイナル演習ポラリス3"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 273,
       "maximumQuestionCount": 100,
@@ -623,7 +863,130 @@
       "originalGrammarQuestionsPerPage": 25,
       "originalGrammarRowHeight": 61.5,
       "finishedLayoutId": "grammar-choice",
-      "finishedLayoutName": "文法・選択問題（元Excel書式）"
+      "finishedLayoutName": "文法・選択問題（元Excel書式）",
+      "chapterUnitQuestionRanges": {
+        "1:1": [
+          1,
+          12
+        ],
+        "1:2": [
+          13,
+          24
+        ],
+        "1:3": [
+          25,
+          39
+        ],
+        "1:4": [
+          40,
+          44
+        ],
+        "1:5": [
+          45,
+          45
+        ],
+        "1:6": [
+          46,
+          60
+        ],
+        "1:7": [
+          61,
+          70
+        ],
+        "1:8": [
+          71,
+          80
+        ],
+        "1:9": [
+          81,
+          90
+        ],
+        "1:10": [
+          91,
+          100
+        ],
+        "2:1": [
+          101,
+          110
+        ],
+        "2:2": [
+          111,
+          118
+        ],
+        "2:3": [
+          119,
+          124
+        ],
+        "2:4": [
+          125,
+          130
+        ],
+        "2:5": [
+          131,
+          136
+        ],
+        "2:6": [
+          137,
+          138
+        ],
+        "2:7": [
+          139,
+          150
+        ],
+        "2:8": [
+          151,
+          160
+        ],
+        "2:9": [
+          161,
+          170
+        ],
+        "2:10": [
+          171,
+          180
+        ],
+        "3:1": [
+          181,
+          190
+        ],
+        "3:2": [
+          191,
+          200
+        ],
+        "3:3": [
+          201,
+          211
+        ],
+        "3:4": [
+          212,
+          221
+        ],
+        "3:5": [
+          222,
+          231
+        ],
+        "3:6": [
+          232,
+          241
+        ],
+        "3:7": [
+          242,
+          251
+        ],
+        "3:8": [
+          252,
+          261
+        ],
+        "3:9": [
+          262,
+          271
+        ],
+        "3:10": [
+          272,
+          273
+        ]
+      },
+      "useAdaptiveGrammarPagination": true
     },
     {
       "id": "vintage-fourth-usage-review",
@@ -631,7 +994,10 @@
       "displayName": "Vintage 4th Edition 整理して覚える・語法",
       "workbookFileName": "★Vintage 4th Edition(整理して覚える・語法)_20250927本部.xlsm",
       "workbookNameKeyword": "★Vintage 4th Edition(整理して覚える・語法)_20250927本部",
-      "materialNameKeywords": ["Vintage4thEdition整理して覚える語法","Vintage整理して覚える語法"],
+      "materialNameKeywords": [
+        "Vintage4thEdition整理して覚える語法",
+        "Vintage整理して覚える語法"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 308,
       "maximumQuestionCount": 100,
@@ -654,7 +1020,10 @@
       "displayName": "Vintage 4th Edition 整理して覚える・文法",
       "workbookFileName": "★Vintage 4th Edition(整理して覚える・文法)_20250927本部.xlsm",
       "workbookNameKeyword": "★Vintage 4th Edition(整理して覚える・文法)_20250927本部",
-      "materialNameKeywords": ["Vintage4thEdition整理して覚える文法","Vintage整理して覚える文法"],
+      "materialNameKeywords": [
+        "Vintage4thEdition整理して覚える文法",
+        "Vintage整理して覚える文法"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 115,
       "maximumQuestionCount": 100,
@@ -677,7 +1046,10 @@
       "displayName": "UPGRADE 英文法・語法問題（四訂版）",
       "workbookFileName": "★[四訂版]UPGRADE 英文法・語法問題_20240504本部.xlsm",
       "workbookNameKeyword": "★[四訂版]UPGRADE 英文法・語法問題_20240504本部",
-      "materialNameKeywords": ["UPGRADE","四訂版UPGRADE英文法語法問題"],
+      "materialNameKeywords": [
+        "UPGRADE",
+        "四訂版UPGRADE英文法語法問題"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1289,
       "maximumQuestionCount": 100,
@@ -699,7 +1071,10 @@
       "displayName": "肘井の読解のための英文法 必修編（例題）",
       "workbookFileName": "★【必修編】(例題)肘井の読解のための英文法_20230905本部.xlsm",
       "workbookNameKeyword": "★【必修編】(例題)肘井の読解のための英文法_20230905本部",
-      "materialNameKeywords": ["必修編例題肘井の読解のための英文法","肘井学の読解のための英文法必修編例題"],
+      "materialNameKeywords": [
+        "必修編例題肘井の読解のための英文法",
+        "肘井学の読解のための英文法必修編例題"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 183,
       "maximumQuestionCount": 100,
@@ -721,7 +1096,10 @@
       "workbookFileName": "★大岩のいちばんはじめの英文法 超基礎文法編_20211003本部.xlsm",
       "workbookNameKeyword": "大岩のいちばんはじめの英文法",
       "verifiedWorkbookSha256": "3FEAA8D8FFE741BD53BD57B1DC9964D1A176F33B98803E25B490F3C0E0B495EA",
-      "materialNameKeywords": ["大岩のいちばんはじめの英文法", "大岩のいちばんわかる英文法超基礎文法編"],
+      "materialNameKeywords": [
+        "大岩のいちばんはじめの英文法",
+        "大岩のいちばんわかる英文法超基礎文法編"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 25,
       "maximumQuestionCount": 50,
@@ -769,7 +1147,15 @@
       "displayName": "入試漢字マスター1800（四訂版） 書き取りB",
       "workbookFileName": "★【書き取りB】入試漢字マスター1800+4訂版_202307本部.xlsm",
       "workbookNameKeyword": "★【書き取りB】入試漢字マスター1800+4訂版_202307本部",
-      "materialNameKeywords": ["漢字マスター1800書きB", "入試漢字マスター1800書きB", "漢字マスター1800書き取りB", "入試漢字マスター1800書き取りB", "［四］漢字マスター1800(書きB)", "入試漢字マスター1800（四訂版） / 書きB", "入試漢字マスター1800（四訂版） 書きB"],
+      "materialNameKeywords": [
+        "漢字マスター1800書きB",
+        "入試漢字マスター1800書きB",
+        "漢字マスター1800書き取りB",
+        "入試漢字マスター1800書き取りB",
+        "［四］漢字マスター1800(書きB)",
+        "入試漢字マスター1800（四訂版） / 書きB",
+        "入試漢字マスター1800（四訂版） 書きB"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 480,
       "maximumQuestionCount": 50,
@@ -789,7 +1175,15 @@
       "displayName": "入試漢字マスター1800（四訂版） 書き取りC",
       "workbookFileName": "★【書き取りC】入試漢字マスター1800+4訂版_20210728本部.xlsm",
       "workbookNameKeyword": "★【書き取りC】入試漢字マスター1800+4訂版_20210728本部",
-      "materialNameKeywords": ["漢字マスター1800書きC", "入試漢字マスター1800書きC", "漢字マスター1800書き取りC", "入試漢字マスター1800書き取りC", "［四］漢字マスター1800(書きC)", "入試漢字マスター1800（四訂版） / 書きC", "入試漢字マスター1800（四訂版） 書きC"],
+      "materialNameKeywords": [
+        "漢字マスター1800書きC",
+        "入試漢字マスター1800書きC",
+        "漢字マスター1800書き取りC",
+        "入試漢字マスター1800書き取りC",
+        "［四］漢字マスター1800(書きC)",
+        "入試漢字マスター1800（四訂版） / 書きC",
+        "入試漢字マスター1800（四訂版） 書きC"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 600,
       "maximumQuestionCount": 50,
@@ -809,7 +1203,13 @@
       "displayName": "入試漢字マスター1800（四訂版） 四字熟語A",
       "workbookFileName": "★【四字熟語A】入試漢字マスター1800+4訂版_20211024本部.xlsm",
       "workbookNameKeyword": "★【四字熟語A】入試漢字マスター1800+4訂版_20211024本部",
-      "materialNameKeywords": ["漢字マスター1800四字熟語A", "入試漢字マスター1800四字熟語A", "［四］漢字マスター1800(四字熟語A)", "入試漢字マスター1800（四訂版） / 四字熟語A（四文字書く）", "入試漢字マスター1800（四訂版） 四字熟語A"],
+      "materialNameKeywords": [
+        "漢字マスター1800四字熟語A",
+        "入試漢字マスター1800四字熟語A",
+        "［四］漢字マスター1800(四字熟語A)",
+        "入試漢字マスター1800（四訂版） / 四字熟語A（四文字書く）",
+        "入試漢字マスター1800（四訂版） 四字熟語A"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 80,
       "maximumQuestionCount": 50,
@@ -829,7 +1229,13 @@
       "displayName": "入試漢字マスター1800（四訂版） 四字熟語B",
       "workbookFileName": "★【四字熟語B】入試漢字マスター1800+4訂版_20211024本部.xlsm",
       "workbookNameKeyword": "★【四字熟語B】入試漢字マスター1800+4訂版_20211024本部",
-      "materialNameKeywords": ["漢字マスター1800四字熟語B", "入試漢字マスター1800四字熟語B", "［四］漢字マスター1800(四字熟語B)", "入試漢字マスター1800（四訂版） / 四字熟語B（二文字書く）", "入試漢字マスター1800（四訂版） 四字熟語B"],
+      "materialNameKeywords": [
+        "漢字マスター1800四字熟語B",
+        "入試漢字マスター1800四字熟語B",
+        "［四］漢字マスター1800(四字熟語B)",
+        "入試漢字マスター1800（四訂版） / 四字熟語B（二文字書く）",
+        "入試漢字マスター1800（四訂版） 四字熟語B"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 80,
       "maximumQuestionCount": 50,
@@ -849,7 +1255,13 @@
       "displayName": "入試漢字マスター1800（四訂版） 四字熟語C",
       "workbookFileName": "★【四字熟語C】入試漢字マスター1800+4訂版_20211024本部.xlsm",
       "workbookNameKeyword": "★【四字熟語C】入試漢字マスター1800+4訂版_20211024本部",
-      "materialNameKeywords": ["漢字マスター1800四字熟語C", "入試漢字マスター1800四字熟語C", "［四］漢字マスター1800(四字熟語C)", "入試漢字マスター1800（四訂版） / 四字熟語C（読み）", "入試漢字マスター1800（四訂版） 四字熟語C"],
+      "materialNameKeywords": [
+        "漢字マスター1800四字熟語C",
+        "入試漢字マスター1800四字熟語C",
+        "［四］漢字マスター1800(四字熟語C)",
+        "入試漢字マスター1800（四訂版） / 四字熟語C（読み）",
+        "入試漢字マスター1800（四訂版） 四字熟語C"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 20,
       "maximumQuestionCount": 20,
@@ -869,7 +1281,13 @@
       "displayName": "入試漢字マスター1800（四訂版） 読みA",
       "workbookFileName": "★【読みA】入試漢字マスター1800+4訂版_20211024本部.xlsm",
       "workbookNameKeyword": "★【読みA】入試漢字マスター1800+4訂版_20211024本部",
-      "materialNameKeywords": ["漢字マスター1800読みA", "入試漢字マスター1800読みA", "［四］漢字マスター1800(読みA)", "入試漢字マスター1800（四訂版） / 読みA", "入試漢字マスター1800（四訂版） 読みA"],
+      "materialNameKeywords": [
+        "漢字マスター1800読みA",
+        "入試漢字マスター1800読みA",
+        "［四］漢字マスター1800(読みA)",
+        "入試漢字マスター1800（四訂版） / 読みA",
+        "入試漢字マスター1800（四訂版） 読みA"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 168,
       "maximumQuestionCount": 50,
@@ -889,7 +1307,14 @@
       "displayName": "入試漢字マスター1800（四訂版） 読みB",
       "workbookFileName": "★【読みB】入試漢字マスター1800+_4訂版_20220720本部.xlsm",
       "workbookNameKeyword": "★【読みB】入試漢字マスター1800+_4訂版_20220720本部",
-      "materialNameKeywords": ["漢字マスター1800読みB", "入試漢字マスター1800読みB", "［四］漢字マスター1800(読みB)", "入試漢字マスター1800（四訂版） / 読みB", "入試漢字マスター1800（四訂版） 読みB"],
+      "materialNameKeywords": [
+        "漢字マスター1800読みB",
+        "入試漢字マスター1800読みB",
+        "［四］漢字マスター1800(読みB)",
+        "入試漢字マスター1800（四訂版） / 読みB",
+        "入試漢字マスター1800（四訂版） 読みB",
+        "入試漢字マスター読みB"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 168,
       "maximumQuestionCount": 50,
@@ -909,7 +1334,10 @@
       "displayName": "ことばはちからダ！",
       "workbookFileName": "ことばはちからダ！.xlsm",
       "workbookNameKeyword": "ことばはちからダ！",
-      "materialNameKeywords": ["ことばはちからダ", "ことばはちからダ意味解答"],
+      "materialNameKeywords": [
+        "ことばはちからダ",
+        "ことばはちからダ意味解答"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 156,
       "maximumQuestionCount": 50,
@@ -929,7 +1357,10 @@
       "displayName": "中学 国語力を高める語彙1560",
       "workbookFileName": "★中学 国語力を高める語彙1560_20240413本部.xlsm",
       "workbookNameKeyword": "★中学 国語力を高める語彙1560_20240413本部",
-      "materialNameKeywords": ["国語力を高める語彙1560", "中学語彙1560"],
+      "materialNameKeywords": [
+        "国語力を高める語彙1560",
+        "中学語彙1560"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 1560,
       "maximumQuestionCount": 50,
@@ -949,7 +1380,15 @@
       "displayName": "現代文キーワード読解（意味解答）",
       "workbookFileName": "現代文キーワード読解(通常はこちら_1~160).xlsm",
       "workbookNameKeyword": "現代文キーワード読解(通常はこちら_1~160)",
-      "materialNameKeywords": ["現代文キーワード読解通常", "現代文キーワード読解語句", "改訂版現代文キーワード読解意味解答", "現代文キーワード読解通常はこちら1-160", "現代文キーワード読解（キーワード）"],
+      "materialNameKeywords": [
+        "現代文キーワード読解通常",
+        "現代文キーワード読解語句",
+        "改訂版現代文キーワード読解意味解答",
+        "現代文キーワード読解通常はこちら1-160",
+        "現代文キーワード読解（キーワード）",
+        "【改訂版】現代文キーワード読解 テスト",
+        "［改］現代文キーワード読解"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 160,
       "maximumQuestionCount": 50,
@@ -962,14 +1401,49 @@
       "readNumberedVocabularyDirectly": true,
       "headerTitle": "現代文キーワード読解（意味解答）",
       "finishedLayoutId": "japanese-vocabulary",
-      "finishedLayoutName": "国語・漢字（縦書き・問題と解答欄を上下）"
+      "finishedLayoutName": "国語・漢字（縦書き・問題と解答欄を上下）",
+      "namedQuestionRanges": {
+        "第1部第1章": [
+          1,
+          40
+        ],
+        "第1部第2章": [
+          41,
+          56
+        ],
+        "第1部第3章": [
+          57,
+          72
+        ],
+        "第1部第4章": [
+          73,
+          87
+        ],
+        "第1部第5章": [
+          88,
+          118
+        ],
+        "第1部第6章": [
+          119,
+          140
+        ],
+        "第1部第7章": [
+          141,
+          160
+        ]
+      },
+      "verifiedWorkbookSha256": "947287380C6BB9DA18F7D4D6C61F1154B7867E9D7F41EFDDF1C12192358A72AD"
     },
     {
       "id": "kanji-master-1800-meaning-writing-a",
       "displayName": "入試漢字マスター1800（四訂版） 書きA（意味解答）",
       "workbookFileName": "【四訂版】漢字マスター書きA (意味解答)_20220213本部.xlsm",
       "workbookNameKeyword": "【四訂版】漢字マスター書きA (意味解答)_20220213本部",
-      "materialNameKeywords": ["四訂版漢字マスター書きA意味解答", "漢字マスター1800書きA意味解答", "漢字マスター1800書き取りA意味解答"],
+      "materialNameKeywords": [
+        "四訂版漢字マスター書きA意味解答",
+        "漢字マスター1800書きA意味解答",
+        "漢字マスター1800書き取りA意味解答"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 432,
       "maximumQuestionCount": 50,
@@ -991,7 +1465,11 @@
       "workbookFileName": "【四訂版】漢字マスター書きB (意味解答)_20220206本部.xlsm",
       "workbookNameKeyword": "【四訂版】漢字マスター書きB (意味解答)_20220206本部",
       "verifiedWorkbookSha256": "21A34E132D2135BDD8BC5187B46F80FE285584C69C212B97417DD8396292702E",
-      "materialNameKeywords": ["四訂版漢字マスター書きB意味解答", "漢字マスター1800書きB意味解答", "漢字マスター1800書き取りB意味解答"],
+      "materialNameKeywords": [
+        "四訂版漢字マスター書きB意味解答",
+        "漢字マスター1800書きB意味解答",
+        "漢字マスター1800書き取りB意味解答"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 480,
       "maximumQuestionCount": 50,
@@ -1012,7 +1490,11 @@
       "displayName": "入試漢字マスター1800（四訂版） 書きC（意味解答）",
       "workbookFileName": "【四訂版】漢字マスター書きC(意味解答)_20220206本部.xlsm",
       "workbookNameKeyword": "【四訂版】漢字マスター書きC(意味解答)_20220206本部",
-      "materialNameKeywords": ["四訂版漢字マスター書きC意味解答", "漢字マスター1800書きC意味解答", "漢字マスター1800書き取りC意味解答"],
+      "materialNameKeywords": [
+        "四訂版漢字マスター書きC意味解答",
+        "漢字マスター1800書きC意味解答",
+        "漢字マスター1800書き取りC意味解答"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 600,
       "maximumQuestionCount": 50,
@@ -1033,7 +1515,10 @@
       "displayName": "入試漢字マスター1800（四訂版） 読みA（意味解答）",
       "workbookFileName": "【四訂版】漢字マスター読みA(意味解答_20220206本部.xlsm",
       "workbookNameKeyword": "【四訂版】漢字マスター読みA(意味解答_20220206本部",
-      "materialNameKeywords": ["四訂版漢字マスター読みA意味解答", "漢字マスター1800読みA意味解答"],
+      "materialNameKeywords": [
+        "四訂版漢字マスター読みA意味解答",
+        "漢字マスター1800読みA意味解答"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 168,
       "maximumQuestionCount": 50,
@@ -1054,7 +1539,10 @@
       "displayName": "入試漢字マスター1800（四訂版） 読みB（意味解答）",
       "workbookFileName": "【四訂版】漢字マスター読みB(意味解答)_20220206本部.xlsm",
       "workbookNameKeyword": "【四訂版】漢字マスター読みB(意味解答)_20220206本部",
-      "materialNameKeywords": ["四訂版漢字マスター読みB意味解答", "漢字マスター1800読みB意味解答"],
+      "materialNameKeywords": [
+        "四訂版漢字マスター読みB意味解答",
+        "漢字マスター1800読みB意味解答"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 168,
       "maximumQuestionCount": 50,
@@ -1075,7 +1563,10 @@
       "displayName": "古文単語330（四訂版）",
       "workbookFileName": "[四訂版]古文単語330_20231121本部.xlsm",
       "workbookNameKeyword": "[四訂版]古文単語330_20231121本部",
-      "materialNameKeywords": ["古文単語330", "四訂版古文単語330"],
+      "materialNameKeywords": [
+        "古文単語330",
+        "四訂版古文単語330"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 330,
       "maximumQuestionCount": 50,
@@ -1095,7 +1586,11 @@
       "displayName": "読んで見て覚える 古文単語315（三訂版）",
       "workbookFileName": "★[三訂版]読んで見て覚える 古文単語315(25個まで1ページ、50個まで2ページ)_20211003本部.xlsm",
       "workbookNameKeyword": "★[三訂版]読んで見て覚える 古文単語315(25個まで1ページ、50個まで2ページ)_20211003本部",
-      "materialNameKeywords": ["三訂版古文単語315", "古文単語315三訂版", "三訂版読んで見て覚える古文単語315"],
+      "materialNameKeywords": [
+        "三訂版古文単語315",
+        "古文単語315三訂版",
+        "三訂版読んで見て覚える古文単語315"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 375,
       "maximumQuestionCount": 50,
@@ -1115,7 +1610,12 @@
       "displayName": "読んで見て覚える 古文単語315（四訂版）",
       "workbookFileName": "★[四訂版]読んで見て覚える 古文単語315_2022本部.xlsm",
       "workbookNameKeyword": "★[四訂版]読んで見て覚える 古文単語315_2022本部",
-      "materialNameKeywords": ["［四］古文単語315", "四訂版古文単語315", "古文単語315四訂版", "四訂版読んで見て覚える古文単語315"],
+      "materialNameKeywords": [
+        "［四］古文単語315",
+        "四訂版古文単語315",
+        "古文単語315四訂版",
+        "四訂版読んで見て覚える古文単語315"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 380,
       "maximumQuestionCount": 50,
@@ -1135,7 +1635,10 @@
       "displayName": "読み解き古文単語",
       "workbookFileName": "★読み解き古文単語_20211003本部.xlsm",
       "workbookNameKeyword": "★読み解き古文単語_20211003本部",
-      "materialNameKeywords": ["［改］読み解き古文単語", "改訂版読み解き古文単語"],
+      "materialNameKeywords": [
+        "［改］読み解き古文単語",
+        "改訂版読み解き古文単語"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 402,
       "maximumQuestionCount": 50,
@@ -1155,7 +1658,11 @@
       "displayName": "マドンナ古文常識217（パワーアップ版）",
       "workbookFileName": "【パワーアップ版】マドンナ古文常識217_20220907本部.xlsm",
       "workbookNameKeyword": "【パワーアップ版】マドンナ古文常識217_20220907本部",
-      "materialNameKeywords": ["マドンナ古文常識", "マドンナ古文常識217", "パワーアップ版マドンナ古文常識217"],
+      "materialNameKeywords": [
+        "マドンナ古文常識",
+        "マドンナ古文常識217",
+        "パワーアップ版マドンナ古文常識217"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 245,
       "maximumQuestionCount": 50,
@@ -1175,7 +1682,11 @@
       "displayName": "漢文 早覚え速答法（コレだけ漢字92・共通テスト対応版）",
       "workbookFileName": "★[共通テスト対応版]【コレだけ漢字92】漢文 早覚え速答法_20211003本部.xlsm",
       "workbookNameKeyword": "★[共通テスト対応版]【コレだけ漢字92】漢文 早覚え速答法_20211003本部",
-      "materialNameKeywords": ["漢文早覚え速答法コレだけ漢字92", "コレだけ漢字92", "共通テスト対応版コレだけ漢字92漢文早覚え速答法"],
+      "materialNameKeywords": [
+        "漢文早覚え速答法コレだけ漢字92",
+        "コレだけ漢字92",
+        "共通テスト対応版コレだけ漢字92漢文早覚え速答法"
+      ],
       "exactMaterialNameOnly": true,
       "maximumQuestionNumber": 91,
       "maximumQuestionCount": 50,
@@ -1195,7 +1706,10 @@
       "workbookFileName": "国語力を伸ばす 語彙1700_20230301本部.xlsm",
       "displayName": "国語力を伸ばす 語彙1700（シグマベスト）",
       "workbookNameKeyword": "国語力を伸ばす 語彙1700",
-      "materialNameKeywords": ["国語力を伸ばす語彙1700", "語彙1700"],
+      "materialNameKeywords": [
+        "国語力を伸ばす語彙1700",
+        "語彙1700"
+      ],
       "maximumQuestionNumber": 1700,
       "maximumQuestionCount": 50,
       "workingSheetName": "作業シート",
@@ -1214,21 +1728,33 @@
       "workbookFileName": "★[改訂版]速読英熟語_20240301本部.xlsm",
       "displayName": "速読英熟語（新版・改訂版）",
       "workbookNameKeyword": "速読英熟語",
-      "materialNameKeywords": ["速読英熟語改訂版", "速読英熟語"],
+      "materialNameKeywords": [
+        "速読英熟語改訂版",
+        "速読英熟語"
+      ],
       "maximumQuestionNumber": 74,
-      "maximumQuestionCount": 50,
+      "maximumQuestionCount": 100,
       "workingSheetName": "操作シート",
       "questionListSheetName": "単語リスト",
       "teacherSheetName": "講師用",
       "studentSheetName": "テスト用",
-      "useWideAnswerLayout": true,
+      "useWideAnswerLayout": false,
       "rangeUsesSectionMapping": true,
       "sectionMappingSheetName": "対応リスト",
-      "questionColumnWidth": 44,
-      "answerColumnWidth": 44,
-      "outputRowHeight": 18,
-      "finishedLayoutId": "balanced-two-column",
-      "finishedLayoutName": "問題・解答（均等2列）"
+      "questionColumnWidth": 18,
+      "answerColumnWidth": 72,
+      "outputRowHeight": 30,
+      "finishedLayoutId": "word-pair-list",
+      "finishedLayoutName": "英単語・英熟語（1問1答）",
+      "verifiedWorkbookSha256": "",
+      "verifiedAlternativeWorkbooks": {
+        "新版][改訂版]速読英熟語（単元番号指定可_～100問）.xlsm": "E8BAFDD598A362D7CE8E5A49C586CF9A1E70F9DE912530BC512F19889444DF6B"
+      },
+      "useOriginalWordPairLayout": true,
+      "originalWordPairQuestionsPerPage": 50,
+      "originalWordPairFormatRows": 50,
+      "originalWordPairRowHeight": 31.2,
+      "normalizeWordPairColumns": true
     },
     {
       "id": "civic-politics-economics-fifth-edition",
@@ -1746,7 +2272,24 @@
       "rightAlignTableText": true,
       "finishedLayoutId": "standard-table-3-BCD",
       "finishedLayoutName": "共通表（縦向き・3問／ページ・標準）",
-      "unavailableQuestionNumbers": [3, 13, 23, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 43, 53, 63]
+      "unavailableQuestionNumbers": [
+        3,
+        13,
+        23,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        43,
+        53,
+        63
+      ]
     },
     {
       "id": "batch-920f5058756fae48",
@@ -1781,7 +2324,176 @@
       "rightAlignTableText": false,
       "finishedLayoutId": "standard-table-25-cloze",
       "finishedLayoutName": "穴埋め問題（縦向き・25問／ページ）",
-      "unavailableQuestionNumbers": [82, 83, 86, 87, 89, 90, 91, 92, 93, 95, 96, 97, 98, 107, 116, 117, 118, 120, 133, 156, 157, 158, 161, 162, 163, 174, 175, 177, 194, 196, 201, 210, 213, 224, 229, 234, 235, 261, 262, 294, 313, 314, 336, 342, 381, 416, 449, 484, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 530, 531, 587, 588, 590, 594, 661, 662, 663, 664, 665, 667, 672, 674, 677, 678, 684, 685, 686, 690, 691, 692, 693, 694, 695, 696, 701, 702, 703, 710, 715, 716, 717, 719, 720, 721, 722, 724, 727, 728, 729, 730, 731, 735, 736, 737, 763, 765, 766, 768, 770, 772, 777, 781, 782, 783, 786, 788, 790, 792, 793, 795, 797, 798, 799, 801, 803, 805, 806, 808, 810, 811, 812, 813, 814, 815, 816, 818, 820, 825, 826, 828, 830, 840, 842, 845, 885, 887, 888, 889, 894, 895, 897, 902, 914, 931, 932, 939, 952, 968, 969, 972, 973, 979, 985, 989, 996]
+      "unavailableQuestionNumbers": [
+        82,
+        83,
+        86,
+        87,
+        89,
+        90,
+        91,
+        92,
+        93,
+        95,
+        96,
+        97,
+        98,
+        107,
+        116,
+        117,
+        118,
+        120,
+        133,
+        156,
+        157,
+        158,
+        161,
+        162,
+        163,
+        174,
+        175,
+        177,
+        194,
+        196,
+        201,
+        210,
+        213,
+        224,
+        229,
+        234,
+        235,
+        261,
+        262,
+        294,
+        313,
+        314,
+        336,
+        342,
+        381,
+        416,
+        449,
+        484,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        530,
+        531,
+        587,
+        588,
+        590,
+        594,
+        661,
+        662,
+        663,
+        664,
+        665,
+        667,
+        672,
+        674,
+        677,
+        678,
+        684,
+        685,
+        686,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        701,
+        702,
+        703,
+        710,
+        715,
+        716,
+        717,
+        719,
+        720,
+        721,
+        722,
+        724,
+        727,
+        728,
+        729,
+        730,
+        731,
+        735,
+        736,
+        737,
+        763,
+        765,
+        766,
+        768,
+        770,
+        772,
+        777,
+        781,
+        782,
+        783,
+        786,
+        788,
+        790,
+        792,
+        793,
+        795,
+        797,
+        798,
+        799,
+        801,
+        803,
+        805,
+        806,
+        808,
+        810,
+        811,
+        812,
+        813,
+        814,
+        815,
+        816,
+        818,
+        820,
+        825,
+        826,
+        828,
+        830,
+        840,
+        842,
+        845,
+        885,
+        887,
+        888,
+        889,
+        894,
+        895,
+        897,
+        902,
+        914,
+        931,
+        932,
+        939,
+        952,
+        968,
+        969,
+        972,
+        973,
+        979,
+        985,
+        989,
+        996
+      ]
     },
     {
       "id": "batch-0c70593b3159476e",
@@ -1795,7 +2507,7 @@
       ],
       "exactMaterialNameOnly": true,
       "minimumQuestionNumber": 1,
-      "maximumQuestionNumber": 875,
+      "maximumQuestionNumber": 74,
       "maximumQuestionCount": 100,
       "workingSheetName": "作業シート",
       "rangeStartCell": "G1",
@@ -1816,7 +2528,400 @@
       "rightAlignTableText": false,
       "finishedLayoutId": "standard-table-25-cloze",
       "finishedLayoutName": "穴埋め問題（縦向き・25問／ページ）",
-      "unavailableQuestionNumbers": [27, 55, 58, 62, 65, 79, 80, 95, 132, 165, 168, 169, 182, 185, 187, 234, 262, 263, 267, 272, 273, 284, 291, 298, 300, 301, 312, 313, 350, 354, 371, 376, 378, 379, 385, 428, 448, 465, 467, 472, 475, 477, 483, 484, 487, 492, 493, 502, 504, 508, 509, 524, 554, 556, 562, 565, 571, 576, 599, 602, 604, 626, 639, 648, 656, 659, 663, 667, 675, 691, 695, 706, 714, 724, 734, 737, 741, 749, 753, 754, 756, 759, 764, 774, 779, 784, 789, 825, 838, 840, 849, 859, 866, 872]
+      "unavailableQuestionNumbers": [
+        27,
+        55,
+        58,
+        62,
+        65,
+        79,
+        80,
+        95,
+        132,
+        165,
+        168,
+        169,
+        182,
+        185,
+        187,
+        234,
+        262,
+        263,
+        267,
+        272,
+        273,
+        284,
+        291,
+        298,
+        300,
+        301,
+        312,
+        313,
+        350,
+        354,
+        371,
+        376,
+        378,
+        379,
+        385,
+        428,
+        448,
+        465,
+        467,
+        472,
+        475,
+        477,
+        483,
+        484,
+        487,
+        492,
+        493,
+        502,
+        504,
+        508,
+        509,
+        524,
+        554,
+        556,
+        562,
+        565,
+        571,
+        576,
+        599,
+        602,
+        604,
+        626,
+        639,
+        648,
+        656,
+        659,
+        663,
+        667,
+        675,
+        691,
+        695,
+        706,
+        714,
+        724,
+        734,
+        737,
+        741,
+        749,
+        753,
+        754,
+        756,
+        759,
+        764,
+        774,
+        779,
+        784,
+        789,
+        825,
+        838,
+        840,
+        849,
+        859,
+        866,
+        872
+      ],
+      "verifiedInputUnitRanges": {
+        "1": [
+          1,
+          16
+        ],
+        "2": [
+          17,
+          28
+        ],
+        "3": [
+          29,
+          43
+        ],
+        "4": [
+          44,
+          54
+        ],
+        "5": [
+          55,
+          69
+        ],
+        "6": [
+          70,
+          80
+        ],
+        "7": [
+          81,
+          90
+        ],
+        "8": [
+          91,
+          103
+        ],
+        "9": [
+          104,
+          112
+        ],
+        "10": [
+          113,
+          124
+        ],
+        "11": [
+          125,
+          138
+        ],
+        "12": [
+          139,
+          152
+        ],
+        "13": [
+          153,
+          165
+        ],
+        "14": [
+          166,
+          177
+        ],
+        "15": [
+          178,
+          192
+        ],
+        "16": [
+          193,
+          194
+        ],
+        "17": [
+          195,
+          207
+        ],
+        "18": [
+          208,
+          222
+        ],
+        "19": [
+          223,
+          236
+        ],
+        "20": [
+          237,
+          247
+        ],
+        "21": [
+          248,
+          260
+        ],
+        "22": [
+          261,
+          273
+        ],
+        "23": [
+          274,
+          285
+        ],
+        "24": [
+          286,
+          301
+        ],
+        "25": [
+          302,
+          314
+        ],
+        "26": [
+          315,
+          325
+        ],
+        "27": [
+          326,
+          338
+        ],
+        "28": [
+          339,
+          350
+        ],
+        "29": [
+          351,
+          361
+        ],
+        "30": [
+          362,
+          374
+        ],
+        "31": [
+          375,
+          379
+        ],
+        "32": [
+          380,
+          392
+        ],
+        "33": [
+          393,
+          404
+        ],
+        "34": [
+          405,
+          418
+        ],
+        "35": [
+          419,
+          431
+        ],
+        "36": [
+          432,
+          444
+        ],
+        "37": [
+          445,
+          455
+        ],
+        "38": [
+          456,
+          468
+        ],
+        "39": [
+          469,
+          479
+        ],
+        "40": [
+          480,
+          489
+        ],
+        "41": [
+          490,
+          504
+        ],
+        "42": [
+          505,
+          517
+        ],
+        "43": [
+          518,
+          531
+        ],
+        "44": [
+          532,
+          544
+        ],
+        "45": [
+          545,
+          558
+        ],
+        "46": [
+          559,
+          563
+        ],
+        "47": [
+          564,
+          577
+        ],
+        "48": [
+          578,
+          590
+        ],
+        "49": [
+          591,
+          601
+        ],
+        "50": [
+          602,
+          614
+        ],
+        "51": [
+          615,
+          626
+        ],
+        "52": [
+          627,
+          638
+        ],
+        "53": [
+          639,
+          651
+        ],
+        "54": [
+          652,
+          656
+        ],
+        "55": [
+          657,
+          669
+        ],
+        "56": [
+          670,
+          681
+        ],
+        "57": [
+          682,
+          690
+        ],
+        "58": [
+          691,
+          697
+        ],
+        "59": [
+          698,
+          708
+        ],
+        "60": [
+          709,
+          721
+        ],
+        "61": [
+          722,
+          722
+        ],
+        "62": [
+          723,
+          733
+        ],
+        "63": [
+          734,
+          745
+        ],
+        "64": [
+          746,
+          758
+        ],
+        "65": [
+          759,
+          774
+        ],
+        "66": [
+          775,
+          782
+        ],
+        "67": [
+          783,
+          793
+        ],
+        "68": [
+          794,
+          803
+        ],
+        "69": [
+          804,
+          816
+        ],
+        "70": [
+          817,
+          826
+        ],
+        "71": [
+          827,
+          837
+        ],
+        "72": [
+          838,
+          849
+        ],
+        "73": [
+          850,
+          862
+        ],
+        "74": [
+          863,
+          875
+        ]
+      }
     },
     {
       "id": "batch-a797e29c2f0d0b68",
@@ -3772,7 +4877,10 @@
       "rightAlignTableText": false,
       "finishedLayoutId": "standard-table-5-BDE",
       "finishedLayoutName": "共通表（縦向き・5問／ページ・区分付き）",
-      "unavailableQuestionNumbers": [50, 52]
+      "unavailableQuestionNumbers": [
+        50,
+        52
+      ]
     },
     {
       "id": "batch-b1f5b536e99099e8",
@@ -4099,7 +5207,7 @@
       "exactMaterialNameOnly": true,
       "minimumQuestionNumber": 1,
       "maximumQuestionNumber": 1824,
-      "maximumQuestionCount": 100,
+      "maximumQuestionCount": 200,
       "workingSheetName": "作業シート",
       "rangeStartCell": "G1",
       "rangeEndCell": "G2",
@@ -4323,7 +5431,9 @@
       "rightAlignTableText": false,
       "finishedLayoutId": "standard-table-10-ACD",
       "finishedLayoutName": "共通表（縦向き・10問／ページ・旧形式）",
-      "unavailableQuestionNumbers": [786]
+      "unavailableQuestionNumbers": [
+        786
+      ]
     },
     {
       "id": "batch-51b7dd8b39c0068c",
@@ -4396,7 +5506,66 @@
       "sourceRangeColumn": "C",
       "sourceRangeUsesPrefix": true,
       "questionListUsesSectionNumbers": true,
-      "rangeQuestionCounts": {"1": 16, "2": 11, "3": 15, "4": 14, "5": 13, "6": 14, "7": 14, "8": 10, "9": 12, "10": 11, "11": 12, "12": 12, "13": 11, "14": 12, "15": 16, "16": 13, "17": 11, "18": 11, "19": 12, "20": 13, "21": 18, "22": 12, "23": 12, "24": 13, "25": 11, "26": 12, "27": 9, "28": 11, "29": 12, "30": 11, "31": 10, "32": 11, "33": 12, "34": 13, "35": 12, "36": 14, "37": 14, "38": 12, "39": 11, "40": 11, "41": 13, "42": 11, "43": 10, "44": 7, "45": 12, "46": 11, "47": 13, "48": 15, "49": 5, "50": 9, "51": 9, "52": 7, "53": 14, "54": 15, "55": 17, "56": 12, "57": 26, "58": 7},
+      "rangeQuestionCounts": {
+        "1": 16,
+        "2": 11,
+        "3": 15,
+        "4": 14,
+        "5": 13,
+        "6": 14,
+        "7": 14,
+        "8": 10,
+        "9": 12,
+        "10": 11,
+        "11": 12,
+        "12": 12,
+        "13": 11,
+        "14": 12,
+        "15": 16,
+        "16": 13,
+        "17": 11,
+        "18": 11,
+        "19": 12,
+        "20": 13,
+        "21": 18,
+        "22": 12,
+        "23": 12,
+        "24": 13,
+        "25": 11,
+        "26": 12,
+        "27": 9,
+        "28": 11,
+        "29": 12,
+        "30": 11,
+        "31": 10,
+        "32": 11,
+        "33": 12,
+        "34": 13,
+        "35": 12,
+        "36": 14,
+        "37": 14,
+        "38": 12,
+        "39": 11,
+        "40": 11,
+        "41": 13,
+        "42": 11,
+        "43": 10,
+        "44": 7,
+        "45": 12,
+        "46": 11,
+        "47": 13,
+        "48": 15,
+        "49": 5,
+        "50": 9,
+        "51": 9,
+        "52": 7,
+        "53": 14,
+        "54": 15,
+        "55": 17,
+        "56": 12,
+        "57": 26,
+        "58": 7
+      },
       "unavailableQuestionNumbers": []
     },
     {
@@ -4436,7 +5605,66 @@
       "sourceRangeColumn": "C",
       "sourceRangeUsesPrefix": true,
       "questionListUsesSectionNumbers": true,
-      "rangeQuestionCounts": {"1": 16, "2": 11, "3": 13, "4": 12, "5": 12, "6": 13, "7": 14, "8": 10, "9": 12, "10": 12, "11": 12, "12": 12, "13": 11, "14": 10, "15": 14, "16": 13, "17": 10, "18": 11, "19": 11, "20": 13, "21": 17, "22": 12, "23": 12, "24": 13, "25": 11, "26": 12, "27": 9, "28": 11, "29": 12, "30": 11, "31": 10, "32": 11, "33": 12, "34": 13, "35": 13, "36": 14, "37": 14, "38": 12, "39": 11, "40": 11, "41": 13, "42": 11, "43": 10, "44": 7, "45": 12, "46": 11, "47": 13, "48": 14, "49": 5, "50": 9, "51": 9, "52": 7, "53": 14, "54": 15, "55": 17, "56": 14, "57": 15, "58": 17},
+      "rangeQuestionCounts": {
+        "1": 16,
+        "2": 11,
+        "3": 13,
+        "4": 12,
+        "5": 12,
+        "6": 13,
+        "7": 14,
+        "8": 10,
+        "9": 12,
+        "10": 12,
+        "11": 12,
+        "12": 12,
+        "13": 11,
+        "14": 10,
+        "15": 14,
+        "16": 13,
+        "17": 10,
+        "18": 11,
+        "19": 11,
+        "20": 13,
+        "21": 17,
+        "22": 12,
+        "23": 12,
+        "24": 13,
+        "25": 11,
+        "26": 12,
+        "27": 9,
+        "28": 11,
+        "29": 12,
+        "30": 11,
+        "31": 10,
+        "32": 11,
+        "33": 12,
+        "34": 13,
+        "35": 13,
+        "36": 14,
+        "37": 14,
+        "38": 12,
+        "39": 11,
+        "40": 11,
+        "41": 13,
+        "42": 11,
+        "43": 10,
+        "44": 7,
+        "45": 12,
+        "46": 11,
+        "47": 13,
+        "48": 14,
+        "49": 5,
+        "50": 9,
+        "51": 9,
+        "52": 7,
+        "53": 14,
+        "54": 15,
+        "55": 17,
+        "56": 14,
+        "57": 15,
+        "58": 17
+      },
       "unavailableQuestionNumbers": []
     },
     {
@@ -5226,7 +6454,10 @@
       "rightAlignTableText": false,
       "finishedLayoutId": "standard-table-5-BDE",
       "finishedLayoutName": "共通表（縦向き・5問／ページ・区分付き）",
-      "unavailableQuestionNumbers": [50, 52]
+      "unavailableQuestionNumbers": [
+        50,
+        52
+      ]
     },
     {
       "id": "batch-122d0c847c6b65f8",
@@ -5298,7 +6529,82 @@
       "rangeUsesSectionMapping": true,
       "sectionMappingSheetName": "対応リスト",
       "sectionMappingUsesRowPairs": true,
-      "rangeQuestionCounts": {"1": 16, "2": 12, "3": 15, "4": 11, "5": 15, "6": 11, "7": 10, "8": 13, "9": 9, "10": 12, "11": 14, "12": 14, "13": 13, "14": 12, "15": 15, "16": 2, "17": 13, "18": 15, "19": 14, "20": 11, "21": 13, "22": 13, "23": 12, "24": 16, "25": 13, "26": 11, "27": 13, "28": 12, "29": 11, "30": 13, "31": 5, "32": 13, "33": 12, "34": 14, "35": 13, "36": 13, "37": 11, "38": 13, "39": 11, "40": 10, "41": 15, "42": 13, "43": 14, "44": 13, "45": 14, "46": 5, "47": 14, "48": 13, "49": 11, "50": 13, "51": 12, "52": 12, "53": 13, "54": 5, "55": 13, "56": 12, "57": 9, "58": 7, "59": 11, "60": 13, "61": 1, "62": 11, "63": 12, "64": 13, "65": 16, "66": 8, "67": 11, "68": 10, "69": 13, "70": 10, "71": 11, "72": 12, "73": 13, "74": 13},
+      "rangeQuestionCounts": {
+        "1": 16,
+        "2": 12,
+        "3": 15,
+        "4": 11,
+        "5": 15,
+        "6": 11,
+        "7": 10,
+        "8": 13,
+        "9": 9,
+        "10": 12,
+        "11": 14,
+        "12": 14,
+        "13": 13,
+        "14": 12,
+        "15": 15,
+        "16": 2,
+        "17": 13,
+        "18": 15,
+        "19": 14,
+        "20": 11,
+        "21": 13,
+        "22": 13,
+        "23": 12,
+        "24": 16,
+        "25": 13,
+        "26": 11,
+        "27": 13,
+        "28": 12,
+        "29": 11,
+        "30": 13,
+        "31": 5,
+        "32": 13,
+        "33": 12,
+        "34": 14,
+        "35": 13,
+        "36": 13,
+        "37": 11,
+        "38": 13,
+        "39": 11,
+        "40": 10,
+        "41": 15,
+        "42": 13,
+        "43": 14,
+        "44": 13,
+        "45": 14,
+        "46": 5,
+        "47": 14,
+        "48": 13,
+        "49": 11,
+        "50": 13,
+        "51": 12,
+        "52": 12,
+        "53": 13,
+        "54": 5,
+        "55": 13,
+        "56": 12,
+        "57": 9,
+        "58": 7,
+        "59": 11,
+        "60": 13,
+        "61": 1,
+        "62": 11,
+        "63": 12,
+        "64": 13,
+        "65": 16,
+        "66": 8,
+        "67": 11,
+        "68": 10,
+        "69": 13,
+        "70": 10,
+        "71": 11,
+        "72": 12,
+        "73": 13,
+        "74": 13
+      },
       "unavailableQuestionNumbers": []
     },
     {
@@ -5507,7 +6813,230 @@
       "rightAlignTableText": false,
       "finishedLayoutId": "standard-table-50-ABC",
       "finishedLayoutName": "共通表（縦向き・50問／ページ・旧形式）",
-      "unavailableQuestionNumbers": [1529, 1530, 1531, 1532, 1533, 1534, 1535, 1536, 1537, 1538, 1539, 1540, 1541, 1542, 1543, 1544, 1545, 1546, 1547, 1548, 1549, 1550, 1551, 1552, 1553, 1554, 1555, 1556, 1557, 1558, 1559, 1560, 1561, 1562, 1563, 1564, 1565, 1566, 1567, 1568, 1569, 1570, 1571, 1572, 1573, 1574, 1575, 1576, 1577, 1578, 1579, 1580, 1581, 1582, 1583, 1584, 1585, 1586, 1587, 1588, 1589, 1590, 1591, 1592, 1593, 1594, 1595, 1596, 1597, 1598, 1599, 1600, 1601, 1602, 1603, 1604, 1605, 1606, 1607, 1608, 1609, 1610, 1611, 1612, 1613, 1614, 1615, 1616, 1617, 1618, 1619, 1620, 1621, 1622, 1623, 1624, 1625, 1626, 1627, 1628, 1629, 1630, 1631, 1632, 1633, 1634, 1635, 1636, 1637, 1638, 1639, 1640, 1641, 1642, 1643, 1644, 1645, 1646, 1647, 1648, 1649, 1650, 1651, 1652, 1653, 1654, 1655, 1656, 1657, 1658, 1659, 1660, 1661, 1662, 1663, 1664, 1665, 1666, 1667, 1668, 1669, 1670, 1671, 1672, 1673, 1674, 1675, 1676, 1677, 1678, 1679, 1680, 1681, 1682, 1683, 1684, 1685, 1686, 1687, 1688, 1689, 1690, 1691, 1692, 1693, 1694, 1695, 1696, 1697, 1698, 1699, 1700, 1701, 1702, 1703, 1704, 1705, 1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713, 1714, 1715, 1716, 1717, 1718, 1719, 1720, 1721, 1722, 1723, 1724, 1725, 1726, 1727, 1728, 1729, 1730, 1731, 1732, 1733, 1734, 1735, 1736, 1737, 1738, 1739, 1740, 1741, 1742, 1743, 1744, 1745, 1746, 1747, 1748, 1749, 1750]
+      "unavailableQuestionNumbers": [
+        1529,
+        1530,
+        1531,
+        1532,
+        1533,
+        1534,
+        1535,
+        1536,
+        1537,
+        1538,
+        1539,
+        1540,
+        1541,
+        1542,
+        1543,
+        1544,
+        1545,
+        1546,
+        1547,
+        1548,
+        1549,
+        1550,
+        1551,
+        1552,
+        1553,
+        1554,
+        1555,
+        1556,
+        1557,
+        1558,
+        1559,
+        1560,
+        1561,
+        1562,
+        1563,
+        1564,
+        1565,
+        1566,
+        1567,
+        1568,
+        1569,
+        1570,
+        1571,
+        1572,
+        1573,
+        1574,
+        1575,
+        1576,
+        1577,
+        1578,
+        1579,
+        1580,
+        1581,
+        1582,
+        1583,
+        1584,
+        1585,
+        1586,
+        1587,
+        1588,
+        1589,
+        1590,
+        1591,
+        1592,
+        1593,
+        1594,
+        1595,
+        1596,
+        1597,
+        1598,
+        1599,
+        1600,
+        1601,
+        1602,
+        1603,
+        1604,
+        1605,
+        1606,
+        1607,
+        1608,
+        1609,
+        1610,
+        1611,
+        1612,
+        1613,
+        1614,
+        1615,
+        1616,
+        1617,
+        1618,
+        1619,
+        1620,
+        1621,
+        1622,
+        1623,
+        1624,
+        1625,
+        1626,
+        1627,
+        1628,
+        1629,
+        1630,
+        1631,
+        1632,
+        1633,
+        1634,
+        1635,
+        1636,
+        1637,
+        1638,
+        1639,
+        1640,
+        1641,
+        1642,
+        1643,
+        1644,
+        1645,
+        1646,
+        1647,
+        1648,
+        1649,
+        1650,
+        1651,
+        1652,
+        1653,
+        1654,
+        1655,
+        1656,
+        1657,
+        1658,
+        1659,
+        1660,
+        1661,
+        1662,
+        1663,
+        1664,
+        1665,
+        1666,
+        1667,
+        1668,
+        1669,
+        1670,
+        1671,
+        1672,
+        1673,
+        1674,
+        1675,
+        1676,
+        1677,
+        1678,
+        1679,
+        1680,
+        1681,
+        1682,
+        1683,
+        1684,
+        1685,
+        1686,
+        1687,
+        1688,
+        1689,
+        1690,
+        1691,
+        1692,
+        1693,
+        1694,
+        1695,
+        1696,
+        1697,
+        1698,
+        1699,
+        1700,
+        1701,
+        1702,
+        1703,
+        1704,
+        1705,
+        1706,
+        1707,
+        1708,
+        1709,
+        1710,
+        1711,
+        1712,
+        1713,
+        1714,
+        1715,
+        1716,
+        1717,
+        1718,
+        1719,
+        1720,
+        1721,
+        1722,
+        1723,
+        1724,
+        1725,
+        1726,
+        1727,
+        1728,
+        1729,
+        1730,
+        1731,
+        1732,
+        1733,
+        1734,
+        1735,
+        1736,
+        1737,
+        1738,
+        1739,
+        1740,
+        1741,
+        1742,
+        1743,
+        1744,
+        1745,
+        1746,
+        1747,
+        1748,
+        1749,
+        1750
+      ]
     },
     {
       "id": "batch-9e424832d82e9c66",
@@ -5714,7 +7243,8 @@
       "finishedLayoutId": "standard-table-polaris-25",
       "finishedLayoutName": "共通表（ファイナル演習ポラリス・縦向き25問）",
       "standardTableTopMargin": 32,
-      "questionExpansionProfileId": "final-polaris-1"
+      "questionExpansionProfileId": "final-polaris-1",
+      "useAdaptiveGrammarPagination": true
     },
     {
       "id": "batch-9e453b6628ef4ab9",
@@ -5752,7 +7282,68 @@
       "rangeUsesSectionMapping": true,
       "sectionMappingSheetName": "対応リスト",
       "sectionMappingUsesRowPairs": true,
-      "rangeQuestionCounts": {"1": 11, "2": 12, "3": 11, "4": 8, "5": 11, "6": 15, "7": 15, "8": 11, "9": 11, "10": 11, "11": 12, "12": 11, "13": 11, "14": 13, "15": 9, "16": 8, "17": 11, "18": 12, "19": 13, "20": 9, "21": 10, "22": 10, "23": 13, "24": 13, "25": 8, "26": 13, "27": 13, "28": 10, "29": 12, "30": 12, "31": 12, "32": 13, "33": 15, "34": 14, "35": 14, "36": 15, "37": 14, "38": 12, "39": 12, "40": 13, "41": 13, "42": 15, "43": 12, "44": 10, "45": 15, "46": 13, "47": 13, "48": 10, "49": 14, "50": 15, "51": 22, "52": 26, "53": 24, "54": 28, "55": 26, "56": 28, "57": 23, "58": 26, "59": 24, "60": 25},
+      "rangeQuestionCounts": {
+        "1": 11,
+        "2": 12,
+        "3": 11,
+        "4": 8,
+        "5": 11,
+        "6": 15,
+        "7": 15,
+        "8": 11,
+        "9": 11,
+        "10": 11,
+        "11": 12,
+        "12": 11,
+        "13": 11,
+        "14": 13,
+        "15": 9,
+        "16": 8,
+        "17": 11,
+        "18": 12,
+        "19": 13,
+        "20": 9,
+        "21": 10,
+        "22": 10,
+        "23": 13,
+        "24": 13,
+        "25": 8,
+        "26": 13,
+        "27": 13,
+        "28": 10,
+        "29": 12,
+        "30": 12,
+        "31": 12,
+        "32": 13,
+        "33": 15,
+        "34": 14,
+        "35": 14,
+        "36": 15,
+        "37": 14,
+        "38": 12,
+        "39": 12,
+        "40": 13,
+        "41": 13,
+        "42": 15,
+        "43": 12,
+        "44": 10,
+        "45": 15,
+        "46": 13,
+        "47": 13,
+        "48": 10,
+        "49": 14,
+        "50": 15,
+        "51": 22,
+        "52": 26,
+        "53": 24,
+        "54": 28,
+        "55": 26,
+        "56": 28,
+        "57": 23,
+        "58": 26,
+        "59": 24,
+        "60": 25
+      },
       "unavailableQuestionNumbers": []
     },
     {
@@ -5927,7 +7518,82 @@
       "rangeUsesSectionMapping": true,
       "sectionMappingSheetName": "対応リスト",
       "sectionMappingUsesRowPairs": true,
-      "rangeQuestionCounts": {"1": 16, "2": 12, "3": 15, "4": 11, "5": 15, "6": 11, "7": 10, "8": 13, "9": 9, "10": 12, "11": 14, "12": 14, "13": 13, "14": 12, "15": 15, "16": 2, "17": 13, "18": 15, "19": 14, "20": 11, "21": 13, "22": 13, "23": 12, "24": 16, "25": 13, "26": 11, "27": 13, "28": 12, "29": 11, "30": 13, "31": 5, "32": 13, "33": 12, "34": 14, "35": 13, "36": 13, "37": 11, "38": 13, "39": 11, "40": 10, "41": 15, "42": 13, "43": 14, "44": 13, "45": 14, "46": 5, "47": 14, "48": 13, "49": 11, "50": 13, "51": 12, "52": 12, "53": 13, "54": 5, "55": 13, "56": 12, "57": 9, "58": 7, "59": 11, "60": 13, "61": 1, "62": 11, "63": 12, "64": 13, "65": 16, "66": 8, "67": 11, "68": 10, "69": 13, "70": 10, "71": 11, "72": 12, "73": 13, "74": 13},
+      "rangeQuestionCounts": {
+        "1": 16,
+        "2": 12,
+        "3": 15,
+        "4": 11,
+        "5": 15,
+        "6": 11,
+        "7": 10,
+        "8": 13,
+        "9": 9,
+        "10": 12,
+        "11": 14,
+        "12": 14,
+        "13": 13,
+        "14": 12,
+        "15": 15,
+        "16": 2,
+        "17": 13,
+        "18": 15,
+        "19": 14,
+        "20": 11,
+        "21": 13,
+        "22": 13,
+        "23": 12,
+        "24": 16,
+        "25": 13,
+        "26": 11,
+        "27": 13,
+        "28": 12,
+        "29": 11,
+        "30": 13,
+        "31": 5,
+        "32": 13,
+        "33": 12,
+        "34": 14,
+        "35": 13,
+        "36": 13,
+        "37": 11,
+        "38": 13,
+        "39": 11,
+        "40": 10,
+        "41": 15,
+        "42": 13,
+        "43": 14,
+        "44": 13,
+        "45": 14,
+        "46": 5,
+        "47": 14,
+        "48": 13,
+        "49": 11,
+        "50": 13,
+        "51": 12,
+        "52": 12,
+        "53": 13,
+        "54": 5,
+        "55": 13,
+        "56": 12,
+        "57": 9,
+        "58": 7,
+        "59": 11,
+        "60": 13,
+        "61": 1,
+        "62": 11,
+        "63": 12,
+        "64": 13,
+        "65": 16,
+        "66": 8,
+        "67": 11,
+        "68": 10,
+        "69": 13,
+        "70": 10,
+        "71": 11,
+        "72": 12,
+        "73": 13,
+        "74": 13
+      },
       "unavailableQuestionNumbers": []
     },
     {
@@ -6204,7 +7870,6 @@
       "finishedLayoutId": "japanese-vocabulary",
       "finishedLayoutName": "国語・漢字（縦書き・問題と解答欄を上下）"
     },
-
     {
       "id": "batch-6258f2c282f1d132",
       "displayName": "必携英単語 LEAP_20210811本部",
@@ -6247,7 +7912,9 @@
       "workbookFileName": "【5訂版】システム英単語 派生語_20220914本部.xlsm",
       "workbookNameKeyword": "【5訂版】システム英単語 派生語_20220914本部",
       "verifiedWorkbookSha256": "6CA0EE98B0FD79422F81A53EB65EBA7A1DD00115339186D65A1F0A2465880590",
-      "materialNameKeywords": ["【5訂版】システム英単語 派生語_20220914本部"],
+      "materialNameKeywords": [
+        "【5訂版】システム英単語 派生語_20220914本部"
+      ],
       "exactMaterialNameOnly": true,
       "minimumQuestionNumber": 1,
       "maximumQuestionNumber": 2024,
@@ -7620,7 +9287,9 @@
       "workbookFileName": "【6訂版】ターゲット1900 派生語_20220914本部.xlsm",
       "workbookNameKeyword": "【6訂版】ターゲット1900 派生語_20220914本部",
       "verifiedWorkbookSha256": "A980169F407A92B086CC48D9091952F9B611B051A2FEF5548E68553E8C67B3B8",
-      "materialNameKeywords": ["【6訂版】ターゲット1900 派生語_20220914本部"],
+      "materialNameKeywords": [
+        "【6訂版】ターゲット1900 派生語_20220914本部"
+      ],
       "exactMaterialNameOnly": true,
       "minimumQuestionNumber": 1,
       "maximumQuestionNumber": 1900,
@@ -8752,7 +10421,11 @@
       "workbookFileName": "★(派生語)必携英単語LEAP_20251002本部 (1).xlsm",
       "workbookNameKeyword": "★(派生語)必携英単語LEAP_20251002本部 (1)",
       "verifiedWorkbookSha256": "B51DB263775DC0E4A171A333842835DC459236AAFD88BA530697858C7AB5D202",
-      "materialNameKeywords": ["(派生語)必携英単語LEAP_20251002本部 (1)", "(派生語)必携英単語LEAP", "必携英単語LEAP派生語"],
+      "materialNameKeywords": [
+        "(派生語)必携英単語LEAP_20251002本部 (1)",
+        "(派生語)必携英単語LEAP",
+        "必携英単語LEAP派生語"
+      ],
       "exactMaterialNameOnly": true,
       "minimumQuestionNumber": 1,
       "maximumQuestionNumber": 1934,
@@ -9987,7 +11660,11 @@
       "workbookFileName": "★【5訂版】(派生語)システム英単語 派生語_20251002本部.xlsm",
       "workbookNameKeyword": "★【5訂版】(派生語)システム英単語 派生語_20251002本部",
       "verifiedWorkbookSha256": "034ECC01430E83F7DDC65E75D575E58C0B764D34A96438B0073EE140F51737F8",
-      "materialNameKeywords": ["【5訂版】(派生語)システム英単語 派生語_20251002本部", "【5訂版】(派生語)システム英単語 派生語", "システム英単語派生語"],
+      "materialNameKeywords": [
+        "【5訂版】(派生語)システム英単語 派生語_20251002本部",
+        "【5訂版】(派生語)システム英単語 派生語",
+        "システム英単語派生語"
+      ],
       "exactMaterialNameOnly": true,
       "minimumQuestionNumber": 1,
       "maximumQuestionNumber": 2024,
@@ -11360,7 +13037,11 @@
       "workbookFileName": "★【6訂版】ターゲット1900派生語_20251002本部.xlsm",
       "workbookNameKeyword": "★【6訂版】ターゲット1900派生語_20251002本部",
       "verifiedWorkbookSha256": "095DDD60F70C477ED283724732D26E24E0C061A4659E237F21843F483D8274E1",
-      "materialNameKeywords": ["【6訂版】ターゲット1900派生語_20251002本部", "【6訂版】ターゲット1900派生語", "ターゲット1900派生語"],
+      "materialNameKeywords": [
+        "【6訂版】ターゲット1900派生語_20251002本部",
+        "【6訂版】ターゲット1900派生語",
+        "ターゲット1900派生語"
+      ],
       "exactMaterialNameOnly": true,
       "minimumQuestionNumber": 1,
       "maximumQuestionNumber": 1900,
@@ -12519,6 +14200,1247 @@
       "answerColumnWidth": 70,
       "finishedLayoutId": "standard-table-10-FDE",
       "finishedLayoutName": "日本史一問一答（縦向き・10問／ページ・通し番号指定）"
+    },
+    {
+      "id": "kanji-master-1800-fourth-common-test",
+      "displayName": "入試漢字マスター1800（四訂版） 共通テスト対策",
+      "workbookFileName": "★【共通テスト対策】入試漢字マスター1800+4訂版_20220606本部.xlsm",
+      "workbookNameKeyword": "★【共通テスト対策】入試漢字マスター1800+4訂版_20220606本部",
+      "verifiedWorkbookSha256": "3E04460EDD359F569572DA691707F2D3F5F3046D6991C048BFCDAE4933D89896",
+      "materialNameKeywords": [
+        "漢字マスター共通テスト対策",
+        "漢字マスター1800共通テスト対策",
+        "入試漢字マスター1800共通テスト対策",
+        "入試漢字マスター1800（四訂版） / 共通テスト対策",
+        "【共通テスト対策】入試漢字マスター1800+4訂版",
+        "［四］漢字マスター1800(共通テスト対策)"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 96,
+      "maximumQuestionCount": 96,
+      "workingSheetName": "作業シート１",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "単語リスト",
+      "teacherSheetName": "講師用縦",
+      "studentSheetName": "テスト用縦",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "A",
+      "sourceQuestionColumn": "B",
+      "sourceAnswerColumn": "C",
+      "originalGrammarQuestionsPerPage": 10,
+      "originalGrammarRowHeight": 130,
+      "useKanjiWritingLayout": true,
+      "verticalJapaneseQuestionsPerPage": 10,
+      "rightAlignTableText": true,
+      "headerTitle": "漢字マスター1800＋［四訂版］ 共通テスト対策",
+      "finishedLayoutId": "japanese-vocabulary",
+      "finishedLayoutName": "国語・漢字（縦書き・問題と解答欄を上下）"
+    },
+    {
+      "id": "high-school-grammar-pattern-drill-revised-2025",
+      "displayName": "高校英文法パターンドリル 超基礎編（新版）",
+      "headerTitle": "高校英文法パターンドリル 超基礎編",
+      "workbookFileName": "【新版】高校英文法パターンドリル 超基礎編_20250617本部.xlsm",
+      "workbookNameKeyword": "【新版】高校英文法パターンドリル 超基礎編_20250617本部",
+      "verifiedWorkbookSha256": "7F3022EADB33E920E3879A1ED99405928946C7F1E47F1339DD1C86A2CE2177D2",
+      "materialNameKeywords": [
+        "高校基礎英文法パターンドリル(シグマベスト)",
+        "【新版】高校英文法パターンドリル 超基礎編"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 72,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "H1",
+      "rangeEndCell": "H2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "生徒用",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "B",
+      "sourceDisplayNumberColumn": "C",
+      "sourceQuestionColumn": "D",
+      "sourceAnswerColumn": "E",
+      "sourceHasSeparateDisplayNumber": true,
+      "sourceRangeColumn": "C",
+      "sourceRangeUsesPrefix": true,
+      "rangeQuestionCounts": {
+        "1": 15,
+        "2": 15,
+        "3": 15,
+        "4": 15,
+        "5": 15,
+        "6": 15,
+        "7": 15,
+        "8": 15,
+        "9": 15,
+        "10": 15,
+        "11": 15,
+        "12": 15,
+        "13": 15,
+        "14": 15,
+        "15": 15,
+        "16": 15,
+        "17": 15,
+        "18": 15,
+        "19": 15,
+        "20": 15,
+        "21": 15,
+        "22": 15,
+        "23": 15,
+        "24": 15,
+        "25": 15,
+        "26": 15,
+        "27": 15,
+        "28": 15,
+        "29": 15,
+        "30": 15,
+        "31": 15,
+        "32": 15,
+        "33": 15,
+        "34": 15,
+        "35": 15,
+        "36": 15,
+        "37": 15,
+        "38": 15,
+        "39": 15,
+        "40": 15,
+        "41": 15,
+        "42": 15,
+        "43": 15,
+        "44": 15,
+        "45": 15,
+        "46": 15,
+        "47": 15,
+        "48": 15,
+        "49": 15,
+        "50": 15,
+        "51": 15,
+        "52": 15,
+        "53": 15,
+        "54": 15,
+        "55": 15,
+        "56": 15,
+        "57": 15,
+        "58": 15,
+        "59": 15,
+        "60": 15,
+        "61": 15,
+        "62": 15,
+        "63": 15,
+        "64": 15,
+        "65": 15,
+        "66": 15,
+        "67": 15,
+        "68": 15,
+        "69": 15,
+        "70": 15,
+        "71": 15,
+        "72": 15
+      },
+      "originalGrammarQuestionsPerPage": 25,
+      "originalGrammarRowHeight": 52,
+      "questionColumnWidth": 110,
+      "answerColumnWidth": 22,
+      "finishedLayoutId": "standard-table-25-BDE",
+      "finishedLayoutName": "英文法（縦向き・25問／ページ）"
+    },
+    {
+      "id": "junior-target-1800-fifth",
+      "displayName": "中学英単語ターゲット1800（五訂版）",
+      "headerTitle": "中学英単語ターゲット1800（五訂版）",
+      "workbookFileName": "★[五訂版]高校入試 でる順ターゲット 中学英単語1800_20260331本部.xlsm",
+      "workbookNameKeyword": "★[五訂版]高校入試 でる順ターゲット 中学英単語1800_20260331本部",
+      "verifiedWorkbookSha256": "1E22C2BCF8301FDC9279AB6560A46E21B5D2A7CAA235681E6393DB016B37C663",
+      "materialNameKeywords": [
+        "中学版ターゲット1800",
+        "[五訂版]高校入試でる順ターゲット中学英単語1800"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 1800,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "生徒用",
+      "useOriginalWordPairLayout": true,
+      "originalWordPairQuestionsPerPage": 50,
+      "finishedLayoutId": "word-pair-list",
+      "finishedLayoutName": "英単語・英熟語（1問1答）"
+    },
+    {
+      "id": "junior-system-revised-20210616",
+      "displayName": "中学版システム英単語（改訂版・20210616・英語→日本語）",
+      "headerTitle": "中学版システム英単語（改訂版） 英語→日本語",
+      "workbookFileName": "[改訂版]中学版 システム英単語_20210616本部.xlsm",
+      "workbookNameKeyword": "[改訂版]中学版 システム英単語_20210616本部",
+      "verifiedWorkbookSha256": "06853CB3EB4BDE254A641C834B76312FB54A34BB6F4FE66F1695A896549A75DA",
+      "materialNameKeywords": [
+        "中学版システム英単語（改訂版・20210616・英語→日本語）",
+        "[改訂版]中学版 システム英単語_20210616本部"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 1824,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "単語リスト",
+      "rangeStartCell": "A1",
+      "rangeEndCell": "A2",
+      "questionListSheetName": "単語リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "テスト用",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "A",
+      "sourceDisplayNumberColumn": "",
+      "sourceQuestionColumn": "B",
+      "sourceAnswerColumn": "C",
+      "sourceHasSeparateDisplayNumber": false,
+      "originalGrammarQuestionsPerPage": 50,
+      "originalGrammarRowHeight": 30,
+      "questionColumnWidth": 60,
+      "answerColumnWidth": 120,
+      "rightAlignTableText": false,
+      "finishedLayoutId": "standard-table-50-ABC",
+      "finishedLayoutName": "共通表（縦向き・50問／ページ・英語→日本語）",
+      "useConfiguredQuestionTable": true
+    },
+    {
+      "id": "junior-system-revised-20210804",
+      "displayName": "中学版システム英単語（改訂版・20210804・英語→日本語）",
+      "headerTitle": "中学版システム英単語（改訂版） 英語→日本語",
+      "workbookFileName": "★[改訂版]中学版 システム英単語_20210804本部.xlsm",
+      "workbookNameKeyword": "★[改訂版]中学版 システム英単語_20210804本部",
+      "verifiedWorkbookSha256": "6FE7B83C525041054EEFA682FD73781CEDBAAE0F3C3DD0B447B2F6E898D063D4",
+      "materialNameKeywords": [
+        "中学版システム英単語（改訂版・20210804・英語→日本語）",
+        "★[改訂版]中学版 システム英単語_20210804本部"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 1824,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "問題解答リスト",
+      "rangeStartCell": "A1",
+      "rangeEndCell": "A2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "生徒用",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "B",
+      "sourceDisplayNumberColumn": "",
+      "sourceQuestionColumn": "C",
+      "sourceAnswerColumn": "D",
+      "sourceHasSeparateDisplayNumber": false,
+      "originalGrammarQuestionsPerPage": 50,
+      "originalGrammarRowHeight": 30,
+      "questionColumnWidth": 60,
+      "answerColumnWidth": 120,
+      "rightAlignTableText": false,
+      "finishedLayoutId": "standard-table-50-BCD",
+      "finishedLayoutName": "共通表（縦向き・50問／ページ・英語→日本語）",
+      "useConfiguredQuestionTable": true
+    },
+    {
+      "id": "junior-system-revised-20210804-english-answer",
+      "displayName": "中学版システム英単語（改訂版・20210804・日本語→英語）",
+      "headerTitle": "中学版システム英単語（改訂版） 日本語→英語",
+      "workbookFileName": "改訂版]【英単語を解答する】中学版 システム英単語_20210804本部.xlsm",
+      "workbookNameKeyword": "改訂版]【英単語を解答する】中学版 システム英単語_20210804本部",
+      "verifiedWorkbookSha256": "840DBB11871EEED8C33766049B0DDF8CD0E216689E0D22CB66DB1A8D3BABBC00",
+      "materialNameKeywords": [
+        "中学版システム英単語（改訂版・20210804・日本語→英語）",
+        "改訂版]【英単語を解答する】中学版 システム英単語_20210804本部"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 1824,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "問題解答リスト",
+      "rangeStartCell": "A1",
+      "rangeEndCell": "A2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "生徒用",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "B",
+      "sourceDisplayNumberColumn": "",
+      "sourceQuestionColumn": "D",
+      "sourceAnswerColumn": "C",
+      "sourceHasSeparateDisplayNumber": false,
+      "originalGrammarQuestionsPerPage": 50,
+      "originalGrammarRowHeight": 30,
+      "questionColumnWidth": 120,
+      "answerColumnWidth": 60,
+      "rightAlignTableText": false,
+      "finishedLayoutId": "standard-table-50-BDC",
+      "finishedLayoutName": "共通表（縦向き・50問／ページ・日本語→英語）",
+      "useConfiguredQuestionTable": true
+    },
+    {
+      "id": "verified-history-20261210-f51567fb2cd0",
+      "displayName": "時代と流れで覚える！日本史用語 _20240805本部",
+      "headerTitle": "時代と流れで覚える！日本史用語 _20240805［テーマ番号指定］",
+      "workbookFileName": "★時代と流れで覚える！日本史用語 _20240805本部.xlsm",
+      "workbookNameKeyword": "★時代と流れで覚える！日本史用語 _20240805本部",
+      "verifiedWorkbookSha256": "F51567FB2CD03E62CB655CE400B1E1927A752ACFA77970961C9DA49DA12E831C",
+      "materialNameKeywords": [
+        "時代と流れで覚える！日本史用語 _20240805本部",
+        "★時代と流れで覚える！日本史用語 _20240805本部",
+        "時代と流れで覚える！日本史用語"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 81,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用解答",
+      "studentSheetName": "生徒用解答",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "B",
+      "sourceDisplayNumberColumn": "C",
+      "sourceQuestionColumn": "D",
+      "sourceAnswerColumn": "E",
+      "sourceHasSeparateDisplayNumber": true,
+      "originalGrammarQuestionsPerPage": 15,
+      "originalGrammarRowHeight": 86,
+      "questionColumnWidth": 110,
+      "answerColumnWidth": 70,
+      "rightAlignTableText": false,
+      "finishedLayoutId": "standard-table-15-BDE-unit",
+      "finishedLayoutName": "共通表（縦向き・15問／ページ・テーマ番号指定）",
+      "sourceRangeColumn": "C",
+      "sourceRangeUsesPrefix": true,
+      "questionListUsesSectionNumbers": true,
+      "rangeQuestionCounts": {
+        "1": 6,
+        "2": 5,
+        "3": 3,
+        "4": 6,
+        "5": 6,
+        "6": 6,
+        "7": 5,
+        "8": 5,
+        "9": 5,
+        "10": 5,
+        "11": 6,
+        "12": 5,
+        "13": 5,
+        "14": 4,
+        "15": 6,
+        "16": 5,
+        "17": 4,
+        "18": 4,
+        "19": 5,
+        "20": 5,
+        "21": 6,
+        "22": 5,
+        "23": 5,
+        "24": 5,
+        "25": 5,
+        "26": 5,
+        "27": 5,
+        "28": 6,
+        "29": 6,
+        "30": 5,
+        "31": 5,
+        "32": 4,
+        "33": 5,
+        "34": 5,
+        "35": 5,
+        "36": 4,
+        "37": 5,
+        "38": 4,
+        "39": 5,
+        "40": 5,
+        "41": 5,
+        "42": 5,
+        "43": 4,
+        "44": 5,
+        "45": 5,
+        "46": 5,
+        "47": 5,
+        "48": 5,
+        "49": 5,
+        "50": 5,
+        "51": 5,
+        "52": 4,
+        "53": 5,
+        "54": 5,
+        "55": 5,
+        "56": 5,
+        "57": 5,
+        "58": 5,
+        "59": 5,
+        "60": 4,
+        "61": 4,
+        "62": 5,
+        "63": 5,
+        "64": 5,
+        "65": 5,
+        "66": 5,
+        "67": 5,
+        "68": 5,
+        "69": 4,
+        "70": 5,
+        "71": 4,
+        "72": 5,
+        "73": 5,
+        "74": 6,
+        "75": 5,
+        "76": 4,
+        "77": 5,
+        "78": 5,
+        "79": 5,
+        "80": 5,
+        "81": 5
+      },
+      "unavailableQuestionNumbers": []
+    },
+    {
+      "id": "verified-history-20261210-db51285c8f46",
+      "displayName": "時代と流れで覚える！日本史B用語(重要用語チェック) _20220529本部",
+      "headerTitle": "時代と流れで覚える！日本史B用語(重要用語チェック) _20220529［テーマ番号指定］",
+      "workbookFileName": "★時代と流れで覚える！日本史B用語(重要用語チェック) _20220529本部.xlsm",
+      "workbookNameKeyword": "★時代と流れで覚える！日本史B用語(重要用語チェック) _20220529本部",
+      "verifiedWorkbookSha256": "DB51285C8F464FE0B16608BD04FA1BB929512ED0488352E454D0512C4541F087",
+      "materialNameKeywords": [
+        "時代と流れで覚える！日本史B用語(重要用語チェック) _20220529本部",
+        "★時代と流れで覚える！日本史B用語(重要用語チェック) _20220529本部"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 80,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用解答",
+      "studentSheetName": "生徒用解答",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "B",
+      "sourceDisplayNumberColumn": "C",
+      "sourceQuestionColumn": "D",
+      "sourceAnswerColumn": "E",
+      "sourceHasSeparateDisplayNumber": true,
+      "originalGrammarQuestionsPerPage": 15,
+      "originalGrammarRowHeight": 86,
+      "questionColumnWidth": 110,
+      "answerColumnWidth": 70,
+      "rightAlignTableText": false,
+      "finishedLayoutId": "standard-table-15-BDE-unit",
+      "finishedLayoutName": "共通表（縦向き・15問／ページ・テーマ番号指定）",
+      "sourceRangeColumn": "C",
+      "sourceRangeUsesPrefix": true,
+      "questionListUsesSectionNumbers": true,
+      "rangeQuestionCounts": {
+        "1": 6,
+        "2": 5,
+        "3": 3,
+        "4": 6,
+        "5": 6,
+        "6": 6,
+        "7": 5,
+        "8": 5,
+        "9": 5,
+        "10": 5,
+        "11": 6,
+        "12": 5,
+        "13": 5,
+        "14": 4,
+        "15": 6,
+        "16": 5,
+        "17": 4,
+        "18": 4,
+        "19": 5,
+        "20": 5,
+        "21": 6,
+        "22": 5,
+        "23": 5,
+        "24": 5,
+        "25": 6,
+        "26": 5,
+        "27": 5,
+        "28": 6,
+        "29": 6,
+        "30": 5,
+        "31": 5,
+        "32": 4,
+        "33": 5,
+        "34": 5,
+        "35": 5,
+        "36": 4,
+        "37": 5,
+        "38": 4,
+        "39": 5,
+        "40": 5,
+        "41": 5,
+        "42": 5,
+        "43": 4,
+        "44": 5,
+        "45": 5,
+        "46": 5,
+        "47": 5,
+        "48": 5,
+        "49": 5,
+        "50": 5,
+        "51": 5,
+        "52": 4,
+        "53": 5,
+        "54": 5,
+        "55": 5,
+        "56": 5,
+        "57": 5,
+        "58": 5,
+        "59": 5,
+        "60": 4,
+        "61": 4,
+        "62": 5,
+        "63": 5,
+        "64": 5,
+        "65": 5,
+        "66": 5,
+        "67": 5,
+        "68": 5,
+        "69": 4,
+        "70": 5,
+        "71": 4,
+        "72": 5,
+        "73": 5,
+        "74": 6,
+        "75": 5,
+        "76": 4,
+        "77": 5,
+        "78": 5,
+        "79": 5,
+        "80": 5
+      },
+      "unavailableQuestionNumbers": []
+    },
+    {
+      "id": "verified-history-20261210-eadccb544045",
+      "displayName": "日本史用語2レベル定着トレーニング_20221130本部",
+      "headerTitle": "日本史用語2レベル定着トレーニング_20221130［テーマ番号指定］",
+      "workbookFileName": "★日本史用語2レベル定着トレーニング_20221130本部.xlsm",
+      "workbookNameKeyword": "★日本史用語2レベル定着トレーニング_20221130本部",
+      "verifiedWorkbookSha256": "EADCCB54404584F02E353DEC19A691626B2BE31A483340E229AF8EE4CB65071D",
+      "materialNameKeywords": [
+        "日本史用語2レベル定着トレーニング_20221130本部",
+        "★日本史用語2レベル定着トレーニング_20221130本部",
+        "日本史用語2レベル定着トレーニング"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 30,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用解答",
+      "studentSheetName": "生徒用解答",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "B",
+      "sourceDisplayNumberColumn": "C",
+      "sourceQuestionColumn": "D",
+      "sourceAnswerColumn": "E",
+      "sourceHasSeparateDisplayNumber": true,
+      "originalGrammarQuestionsPerPage": 15,
+      "originalGrammarRowHeight": 86,
+      "questionColumnWidth": 110,
+      "answerColumnWidth": 70,
+      "rightAlignTableText": false,
+      "finishedLayoutId": "standard-table-15-BDE-unit",
+      "finishedLayoutName": "共通表（縦向き・15問／ページ・テーマ番号指定）",
+      "sourceRangeColumn": "C",
+      "sourceRangeUsesPrefix": true,
+      "questionListUsesSectionNumbers": true,
+      "rangeQuestionCounts": {
+        "1": 39,
+        "2": 48,
+        "3": 18,
+        "4": 17,
+        "5": 33,
+        "6": 19,
+        "7": 23,
+        "8": 17,
+        "9": 11,
+        "10": 9,
+        "11": 37,
+        "12": 26,
+        "13": 35,
+        "14": 13,
+        "15": 23,
+        "16": 48,
+        "17": 64,
+        "18": 27,
+        "19": 29,
+        "20": 33,
+        "21": 34,
+        "22": 15,
+        "23": 22,
+        "24": 18,
+        "25": 51,
+        "26": 27,
+        "27": 46,
+        "28": 25,
+        "29": 55,
+        "30": 7
+      },
+      "unavailableQuestionNumbers": []
+    },
+    {
+      "id": "verified-history-20261210-5cf8fdbd6081",
+      "displayName": "日本史用語2レベル定着トレーニング_20210919本部",
+      "headerTitle": "日本史用語2レベル定着トレーニング_20210919［テーマ番号指定］",
+      "workbookFileName": "★日本史用語2レベル定着トレーニング_20210919本部.xlsm",
+      "workbookNameKeyword": "★日本史用語2レベル定着トレーニング_20210919本部",
+      "verifiedWorkbookSha256": "5CF8FDBD60812B75741B48FA3ED889D8313A0B4D2D1606AAABE93BFC8401AA23",
+      "materialNameKeywords": [
+        "日本史用語2レベル定着トレーニング_20210919本部",
+        "★日本史用語2レベル定着トレーニング_20210919本部"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 30,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用解答",
+      "studentSheetName": "生徒用解答",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "B",
+      "sourceDisplayNumberColumn": "C",
+      "sourceQuestionColumn": "D",
+      "sourceAnswerColumn": "E",
+      "sourceHasSeparateDisplayNumber": true,
+      "originalGrammarQuestionsPerPage": 15,
+      "originalGrammarRowHeight": 86,
+      "questionColumnWidth": 110,
+      "answerColumnWidth": 70,
+      "rightAlignTableText": false,
+      "finishedLayoutId": "standard-table-15-BDE-unit",
+      "finishedLayoutName": "共通表（縦向き・15問／ページ・テーマ番号指定）",
+      "sourceRangeColumn": "C",
+      "sourceRangeUsesPrefix": true,
+      "questionListUsesSectionNumbers": true,
+      "rangeQuestionCounts": {
+        "1": 39,
+        "2": 48,
+        "3": 18,
+        "4": 17,
+        "5": 33,
+        "6": 19,
+        "7": 23,
+        "8": 17,
+        "9": 11,
+        "10": 9,
+        "11": 37,
+        "12": 26,
+        "13": 35,
+        "14": 13,
+        "15": 23,
+        "16": 48,
+        "17": 64,
+        "18": 27,
+        "19": 29,
+        "20": 33,
+        "21": 34,
+        "22": 15,
+        "23": 22,
+        "24": 18,
+        "25": 51,
+        "26": 27,
+        "27": 46,
+        "28": 25,
+        "29": 55,
+        "30": 7
+      },
+      "unavailableQuestionNumbers": []
+    },
+    {
+      "id": "verified-history-20261210-af747652b7e6",
+      "displayName": "コピー(2nd(旧課程))日本史B一問一答 完全版_20220213本部",
+      "headerTitle": "コピー(2nd(旧課程))日本史B一問一答 完全版_20220213［通し番号指定］",
+      "workbookFileName": "コピー(2nd(旧課程))日本史B一問一答 完全版_20220213本部.xlsm",
+      "workbookNameKeyword": "コピー(2nd(旧課程))日本史B一問一答 完全版_20220213本部",
+      "verifiedWorkbookSha256": "AF747652B7E69176CBBF812E76D981C8A02A01201C2AD783A9826A61296724D6",
+      "materialNameKeywords": [
+        "コピー(2nd(旧課程))日本史B一問一答 完全版_20220213本部",
+        "コピー(2nd(旧課程))日本史B一問一答 完全版_20220213本部"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 4409,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "生徒用",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "B",
+      "sourceDisplayNumberColumn": "",
+      "sourceQuestionColumn": "D",
+      "sourceAnswerColumn": "E",
+      "sourceHasSeparateDisplayNumber": false,
+      "originalGrammarQuestionsPerPage": 10,
+      "originalGrammarRowHeight": 130,
+      "questionColumnWidth": 110,
+      "answerColumnWidth": 70,
+      "rightAlignTableText": false,
+      "finishedLayoutId": "standard-table-10-BDE",
+      "finishedLayoutName": "共通表（縦向き・10問／ページ・通し番号指定）",
+      "sourceRangeColumn": "",
+      "sourceRangeUsesPrefix": false,
+      "questionListUsesSectionNumbers": false,
+      "rangeQuestionCounts": {},
+      "unavailableQuestionNumbers": []
+    },
+    {
+      "id": "verified-vocab-20261210-oudo",
+      "displayName": "英単語の王道（単語番号指定・基本義）",
+      "headerTitle": "英単語の王道 基本義（単語番号指定）",
+      "workbookFileName": "英単語の王道-50語ver.xlsm",
+      "workbookNameKeyword": "英単語の王道-50語ver",
+      "verifiedWorkbookSha256": "70FA4371E4A6A2A473BD695451EBE3E8FAEFA6F0979345B6C50416EAF1219ACE",
+      "materialNameKeywords": [
+        "英単語の王道（単語番号指定・基本義）",
+        "英単語の王道-50語ver"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 2000,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "データ",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "データ",
+      "teacherSheetName": "答え",
+      "studentSheetName": "解答用紙",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "A",
+      "sourceDisplayNumberColumn": "C",
+      "sourceQuestionColumn": "B",
+      "sourceAnswerColumn": "H",
+      "sourceHasSeparateDisplayNumber": true,
+      "originalGrammarQuestionsPerPage": 50,
+      "originalGrammarRowHeight": 30,
+      "questionColumnWidth": 60,
+      "answerColumnWidth": 120,
+      "rightAlignTableText": false,
+      "finishedLayoutId": "standard-table-50-ABH",
+      "finishedLayoutName": "共通表（縦向き・50問／ページ・基本義）"
+    },
+    {
+      "id": "verified-worldhistory-20261210-fourth",
+      "displayName": "世界史一問一答 完全版4th edition（Excel通し番号指定・難易度混合）",
+      "headerTitle": "世界史一問一答 完全版4th edition（Excel通し番号指定・難易度混合）",
+      "workbookFileName": "★世界史一問一答-完全版-4th-edition_20240921本部.xlsm",
+      "workbookNameKeyword": "★世界史一問一答-完全版-4th-edition_20240921本部",
+      "verifiedWorkbookSha256": "22401C6EA145C4442911CB52310C276049BBD9923598F67D61F7DDA5AD9D6895",
+      "materialNameKeywords": [
+        "世界史一問一答 完全版4th edition（Excel通し番号指定・難易度混合）",
+        "★世界史一問一答-完全版-4th-edition_20240921本部"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 4251,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "生徒用",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "F",
+      "sourceDisplayNumberColumn": "B",
+      "sourceQuestionColumn": "D",
+      "sourceAnswerColumn": "E",
+      "sourceHasSeparateDisplayNumber": true,
+      "originalGrammarQuestionsPerPage": 15,
+      "originalGrammarRowHeight": 86,
+      "questionColumnWidth": 110,
+      "answerColumnWidth": 70,
+      "rightAlignTableText": false,
+      "finishedLayoutId": "standard-table-15-FDE",
+      "finishedLayoutName": "共通表（縦向き・15問／ページ・Excel通し番号指定）",
+      "unavailableQuestionNumbers": [
+        50,
+        52
+      ]
+    },
+    {
+      "id": "rapid-reading-vocabulary-advanced-fifth-units",
+      "displayName": "速読英単語 上級編（改訂第5版・単元番号指定）",
+      "workbookFileName": "★【改訂第5版】速読英単語-上級編_20230425_本部.xlsm",
+      "workbookNameKeyword": "★【改訂第5版】速読英単語-上級編_20230425_本部",
+      "verifiedWorkbookSha256": "D9F8E3055474309C13F94071179D2A506B37B36C84F4E9ED162654B5B0F97177",
+      "materialNameKeywords": [
+        "速読英単語上級編改訂第5版",
+        "速読英単語上級編第5版単元番号指定"
+      ],
+      "exactMaterialNameOnly": true,
+      "maximumQuestionNumber": 48,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "生徒用",
+      "useOriginalWordPairLayout": true,
+      "originalWordPairFormatRows": 25,
+      "finishedLayoutId": "word-pair-list",
+      "finishedLayoutName": "英単語・英熟語（1問1答）",
+      "minimumQuestionNumber": 1,
+      "verifiedInputUnitRanges": {
+        "1": [
+          1,
+          16
+        ],
+        "2": [
+          17,
+          45
+        ],
+        "3": [
+          46,
+          66
+        ],
+        "4": [
+          67,
+          86
+        ],
+        "5": [
+          87,
+          118
+        ],
+        "6": [
+          119,
+          137
+        ],
+        "7": [
+          138,
+          173
+        ],
+        "8": [
+          174,
+          214
+        ],
+        "9": [
+          215,
+          244
+        ],
+        "10": [
+          245,
+          271
+        ],
+        "11": [
+          272,
+          302
+        ],
+        "12": [
+          303,
+          340
+        ],
+        "13": [
+          341,
+          368
+        ],
+        "14": [
+          369,
+          402
+        ],
+        "15": [
+          403,
+          423
+        ],
+        "16": [
+          424,
+          440
+        ],
+        "17": [
+          441,
+          472
+        ],
+        "18": [
+          473,
+          501
+        ],
+        "19": [
+          502,
+          522
+        ],
+        "20": [
+          523,
+          557
+        ],
+        "21": [
+          558,
+          578
+        ],
+        "22": [
+          579,
+          593
+        ],
+        "23": [
+          594,
+          616
+        ],
+        "24": [
+          617,
+          628
+        ],
+        "25": [
+          629,
+          645
+        ],
+        "26": [
+          646,
+          670
+        ],
+        "27": [
+          671,
+          699
+        ],
+        "28": [
+          700,
+          731
+        ],
+        "29": [
+          732,
+          742
+        ],
+        "30": [
+          743,
+          762
+        ],
+        "31": [
+          763,
+          789
+        ],
+        "32": [
+          790,
+          825
+        ],
+        "33": [
+          826,
+          844
+        ],
+        "34": [
+          845,
+          891
+        ],
+        "35": [
+          892,
+          937
+        ],
+        "36": [
+          938,
+          960
+        ],
+        "37": [
+          961,
+          997
+        ],
+        "38": [
+          998,
+          1015
+        ],
+        "39": [
+          1016,
+          1034
+        ],
+        "40": [
+          1035,
+          1051
+        ],
+        "41": [
+          1052,
+          1082
+        ],
+        "42": [
+          1083,
+          1110
+        ],
+        "43": [
+          1111,
+          1144
+        ],
+        "44": [
+          1145,
+          1156
+        ],
+        "45": [
+          1157,
+          1181
+        ],
+        "46": [
+          1182,
+          1206
+        ],
+        "47": [
+          1207,
+          1236
+        ],
+        "48": [
+          1237,
+          1255
+        ]
+      },
+      "headerTitle": "速読英単語 上級編（第5版）"
+    },
+    {
+      "id": "step-up-30-fourth-basic-units",
+      "displayName": "ステップアップノート30（四訂版・基本ドリル・単元番号指定）",
+      "headerTitle": "ステップアップノート30（四訂版）",
+      "workbookFileName": "(四訂版)ステップアップノート30 基本ドリル_20250827本部.xlsm",
+      "workbookNameKeyword": "(四訂版)ステップアップノート30 基本ドリル_20250827本部",
+      "verifiedWorkbookSha256": "A797E29C2F0D0B686236CCCA332B7C64F34B01A29FEB6A34AA9124E990D0D130",
+      "materialNameKeywords": [
+        "【四訂版】ステップアップノート30",
+        "四訂版ステップアップノート30基本ドリル"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 30,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "生徒用",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "B",
+      "sourceDisplayNumberColumn": "",
+      "sourceQuestionColumn": "C",
+      "sourceAnswerColumn": "D",
+      "sourceHasSeparateDisplayNumber": false,
+      "originalGrammarQuestionsPerPage": 15,
+      "originalGrammarRowHeight": 86,
+      "questionColumnWidth": 110,
+      "answerColumnWidth": 70,
+      "rightAlignTableText": true,
+      "finishedLayoutId": "standard-table-15-BCD-units",
+      "finishedLayoutName": "古文文法（縦向き・15問／ページ・単元指定）",
+      "unavailableQuestionNumbers": [],
+      "verifiedInputUnitRanges": {
+        "1": [
+          1,
+          12
+        ],
+        "2": [
+          13,
+          29
+        ],
+        "3": [
+          30,
+          41
+        ],
+        "4": [
+          42,
+          47
+        ],
+        "5": [
+          48,
+          52
+        ],
+        "6": [
+          53,
+          64
+        ],
+        "7": [
+          65,
+          69
+        ],
+        "8": [
+          70,
+          76
+        ],
+        "9": [
+          77,
+          81
+        ],
+        "10": [
+          82,
+          87
+        ],
+        "11": [
+          88,
+          94
+        ],
+        "12": [
+          95,
+          101
+        ],
+        "13": [
+          102,
+          109
+        ],
+        "14": [
+          110,
+          114
+        ],
+        "15": [
+          115,
+          122
+        ],
+        "16": [
+          123,
+          127
+        ],
+        "17": [
+          128,
+          134
+        ],
+        "18": [
+          135,
+          138
+        ],
+        "19": [
+          139,
+          146
+        ],
+        "20": [
+          147,
+          152
+        ],
+        "21": [
+          153,
+          158
+        ],
+        "22": [
+          159,
+          163
+        ],
+        "23": [
+          164,
+          168
+        ],
+        "24": [
+          169,
+          181
+        ],
+        "25": [
+          182,
+          187
+        ],
+        "26": [
+          188,
+          193
+        ],
+        "27": [
+          194,
+          201
+        ],
+        "28": [
+          202,
+          206
+        ],
+        "29": [
+          207,
+          212
+        ],
+        "30": [
+          213,
+          221
+        ]
+      }
+    },
+    {
+      "id": "step-up-30-fourth-auxiliary-meanings",
+      "displayName": "ステップアップノート30（四訂版・助動詞の意味）",
+      "headerTitle": "ステップアップノート30 助動詞の意味",
+      "workbookFileName": "(四訂版)ステップアップノート30 基本ドリル_20250827本部.xlsm",
+      "workbookNameKeyword": "(四訂版)ステップアップノート30 基本ドリル_20250827本部",
+      "verifiedWorkbookSha256": "A797E29C2F0D0B686236CCCA332B7C64F34B01A29FEB6A34AA9124E990D0D130",
+      "materialNameKeywords": [
+        "四訂版ステップアップノート30助動詞の意味"
+      ],
+      "exactMaterialNameOnly": true,
+      "minimumQuestionNumber": 1,
+      "maximumQuestionNumber": 221,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "生徒用",
+      "useStandardQuestionTable": true,
+      "sourceNumberColumn": "B",
+      "sourceDisplayNumberColumn": "",
+      "sourceQuestionColumn": "C",
+      "sourceAnswerColumn": "D",
+      "sourceHasSeparateDisplayNumber": false,
+      "originalGrammarQuestionsPerPage": 15,
+      "originalGrammarRowHeight": 86,
+      "questionColumnWidth": 110,
+      "answerColumnWidth": 70,
+      "rightAlignTableText": true,
+      "finishedLayoutId": "standard-table-15-BCD-auxiliary",
+      "finishedLayoutName": "古文文法（縦向き・15問／ページ・助動詞の意味）",
+      "unavailableQuestionNumbers": [],
+      "verifiedInputUnitRanges": {},
+      "includedQuestionNumbers": [
+        91,
+        92,
+        93,
+        94,
+        98,
+        99,
+        100,
+        101,
+        107,
+        108,
+        109,
+        119,
+        120,
+        121,
+        122
+      ]
+    },
+    {
+      "id": "vintage-fourth-edition-chapters",
+      "workbookFileName": "★Vintage 4th Edition_20231030本部.xlsm",
+      "displayName": "Vintage（4th Edition・章指定）",
+      "workbookNameKeyword": "Vintage",
+      "materialNameKeywords": [
+        "Vintage4thEdition章指定"
+      ],
+      "maximumQuestionNumber": 1596,
+      "maximumQuestionCount": 100,
+      "workingSheetName": "作業シート",
+      "rangeStartCell": "G1",
+      "rangeEndCell": "G2",
+      "questionListSheetName": "問題解答リスト",
+      "teacherSheetName": "講師用",
+      "studentSheetName": "生徒用",
+      "finishedLayoutId": "grammar-choice",
+      "finishedLayoutName": "文法・選択問題（問題文ワイド）",
+      "headerTitle": "Vintage 4th Edition（章指定）",
+      "exactMaterialNameOnly": true,
+      "verifiedWorkbookSha256": "81BE7DFA3B1F1DA916A4432CC6CA9E22E265F2797BDEAB85FD0C5149B5058283",
+      "namedQuestionRanges": {
+        "第14章-第16章": [
+          475,
+          525
+        ]
+      }
     }
   ]
 }

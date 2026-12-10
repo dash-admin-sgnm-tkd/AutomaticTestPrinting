@@ -28,8 +28,10 @@ public static class ExcelMaterialFormatCatalog
             .ToArray();
     }
 
-    private static MaterialFormatKey CreateFormatKey(ExcelTemplateProfile profile) => new(
-        profile.FinishedLayoutId,
+    private static MaterialFormatKey CreateFormatKey(ExcelTemplateProfile profile) => profile.UseAdaptiveGrammarPagination
+        ? new("grammar-choice-adaptive", false, false, false, 140, 70, 60, false, "解答", "問題", false)
+        : new(
+        profile.UseAdaptiveGrammarPagination ? "grammar-choice-adaptive" : profile.FinishedLayoutId,
         StackedQuestionAnswerLayout.UsesLayout(profile),
         profile.UseWideAnswerLayout,
         profile.SourceHasSeparateDisplayNumber,
@@ -43,6 +45,7 @@ public static class ExcelMaterialFormatCatalog
 
     private static string CreateFormatId(ExcelTemplateProfile profile)
     {
+        if (profile.UseAdaptiveGrammarPagination) return "grammar-choice-adaptive";
         if (!string.IsNullOrWhiteSpace(profile.FinishedLayoutId))
         {
             return profile.FinishedLayoutId;
@@ -67,6 +70,7 @@ public static class ExcelMaterialFormatCatalog
 
     private static string CreateDisplayName(ExcelTemplateProfile profile)
     {
+        if (profile.UseAdaptiveGrammarPagination) return "文法（25問まで・長文は自動改ページ）";
         if (StackedQuestionAnswerLayout.UsesLayout(profile))
         {
             return "国語・漢字（縦書き・問題と解答欄を上下）";
@@ -118,9 +122,10 @@ public static class ExcelMaterialFormatCatalog
         {
             "word-pair-list" => "英単語・英熟語を答える、短い1問1答形式です。",
             "grammar-choice" => "問題文と選択肢を広く表示する、文法・選択問題向けの形式です。",
+            "grammar-choice-adaptive" => "A4縦向き・最大25問。長い問題は行を広げ、読みやすい文字サイズを保って次のページへ送ります。",
             "reading-landscape" => "A4横向き・1ページ5問。英文と解答欄を左右に配置します。解答用は和訳・構文解説の欄を広くし、長い文章は文字の大きさを調整します。",
             "reading-portrait" => "A4縦向き・1ページ10問。英文と和訳・構文解説を左右に配置し、問題と解答の文字サイズを別々に調整します。",
-            "japanese-vocabulary" => "A4横向き。各列の上に番号、中央に縦書きの問題、下に解答欄を配置します。標準25問／ページ、長い文章は列数を減らして改ページします。",
+            "japanese-vocabulary" => $"A4横向き。各列の上に番号、中央に縦書きの問題、下に解答欄を配置します。標準{profile.VerticalJapaneseQuestionsPerPage}問／ページ、長い文章は列数を減らして改ページします。",
             "balanced-two-column" => "問題と解答を同じくらいの幅で並べる形式です。",
             "question-wide-variable-row" => "長い問題文を広く表示し、文章量に応じて行の高さを変える形式です。",
             "answer-wide" => "短い問題に対して解答欄を広く取る形式です。",
@@ -133,7 +138,7 @@ public static class ExcelMaterialFormatCatalog
         CreateFormatId(profile) switch
         {
             "word-pair-list" => "1. abandon\n2. accurate\n3. benefit",
-            "grammar-choice" => "1. 問題文（空所・下線部など）\n   ① 選択肢  ② 選択肢  ③ 選択肢",
+            "grammar-choice" or "grammar-choice-adaptive" => "1. 問題文（空所・下線部など）\n   ① 選択肢  ② 選択肢  ③ 選択肢",
             "reading-landscape" => "英文（左）　｜　和訳・構文の記入欄（右）\n1ページ5問で改ページ",
             "reading-portrait" => "英文（左）　｜　和訳・構文の記入欄（右）\n1ページ10問で改ページ",
             "japanese-vocabulary" => "上：問題番号\n中央：語句・読み・書きを縦書き表示\n下：解答欄（生徒用は空欄）",
@@ -145,7 +150,7 @@ public static class ExcelMaterialFormatCatalog
         CreateFormatId(profile) switch
         {
             "word-pair-list" => "1. 捨てる\n2. 正確な\n3. 利益",
-            "grammar-choice" => "1. ② 正答",
+            "grammar-choice" or "grammar-choice-adaptive" => "1. ② 正答",
             "reading-landscape" => "和訳・構文解説（生徒用は空欄）",
             "reading-portrait" => "和訳・構文解説（生徒用は空欄）",
             "japanese-vocabulary" => "1. 解答（意味・読み・漢字など）",

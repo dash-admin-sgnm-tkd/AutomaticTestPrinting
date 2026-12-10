@@ -15,7 +15,8 @@ public static class ConfiguredQuestionTableReader
         {
             var questionHeader = Text(firstRow, profile.SourceQuestionColumn).Trim();
             var answerHeader = Text(firstRow, profile.SourceAnswerColumn).Trim();
-            if (new[] { "番号", "連番", "難易度", "テーマ", "テーマ番号", "解答", "訳", "RND", "乱数" }.Contains(questionHeader, StringComparer.OrdinalIgnoreCase) ||
+            var verifiedReverse = profile.UseConfiguredQuestionTable && (questionHeader is "訳" or "意味" or "和訳" or "日本語") && (answerHeader is "単語" or "英単語");
+            if ((!verifiedReverse && new[] { "番号", "連番", "難易度", "テーマ", "テーマ番号", "解答", "訳", "RND", "乱数" }.Contains(questionHeader, StringComparer.OrdinalIgnoreCase)) ||
                 new[] { "番号", "連番", "RND", "乱数" }.Contains(answerHeader, StringComparer.OrdinalIgnoreCase))
                 throw new InvalidOperationException("元Excelの列見出しと問題・解答の設定が一致しません。教材の形式を選び直してください。");
         }
@@ -31,6 +32,7 @@ public static class ConfiguredQuestionTableReader
                 if (!int.TryParse(rangeText,NumberStyles.Integer,CultureInfo.InvariantCulture,out rangeNumber)) continue;
             }
             if (rangeNumber < start || rangeNumber > end) continue;
+            if (profile.IncludedQuestionNumbers.Count > 0 && !profile.IncludedQuestionNumbers.Contains(number)) continue;
             var question = Text(row, profile.SourceQuestionColumn);
             var answer = Text(row, profile.SourceAnswerColumn);
             if (string.IsNullOrWhiteSpace(question) || string.IsNullOrWhiteSpace(answer)) continue;

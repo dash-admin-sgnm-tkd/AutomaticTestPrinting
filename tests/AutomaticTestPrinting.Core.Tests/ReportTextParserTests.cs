@@ -6,9 +6,29 @@ namespace AutomaticTestPrinting.Core.Tests;
 public sealed class ReportTextParserTests
 {
     [Theory]
+    [InlineData("化学", "地方国公立", "2021", "1")]
+    [InlineData("国語(古文)", "日大", "2020", "2")]
+    public void Parse_StageTableReadsValuesAfterColumnHeaders(string subject, string level, string year, string round)
+    {
+        var report = ReportTextParser.Parse("report.pdf", [new RecognizedReportPage(1, 0,
+            $"段階突破テスト 次回の内容 科目 段階 年度 回 {subject} {level} {year} {round}")]);
+        Assert.Equal($"段階突破 {subject} {year}年度 {level} 第{round}回", report.StageTestRequest?.MaterialName);
+        Assert.Equal("1-1", report.StageTestRequest?.Range);
+        Assert.Equal(1, report.StageTestRequest?.QuestionCount);
+    }
+
+    [Fact]
+    public void Parse_StageTableDoesNotFillMissingAttempt()
+    {
+        var report = ReportTextParser.Parse("report.pdf", [new RecognizedReportPage(1, 0,
+            "段階突破テスト 次回の内容 科目 段階 年度 回 化学 地方国公立 2021")]);
+        Assert.Null(report.StageTestRequest);
+    }
+    [Theory]
     [InlineData("100題", 100)]
     [InlineData("25問", 25)]
     [InlineData("25", 25)]
+    [InlineData("５０", 50)]
     public void Parse_AcceptsMisrecognizedCountSuffixWithinRequestRow(string count, int expected)
     {
         var words = new[]

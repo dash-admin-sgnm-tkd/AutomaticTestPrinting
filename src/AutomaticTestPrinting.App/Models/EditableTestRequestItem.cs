@@ -15,10 +15,21 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
     private string _startNumber;
     private string _endNumber;
     private string _questionCount;
+    private string _materialNotes;
     private string _validationMessage = string.Empty;
     private bool _isValid;
     private bool _isIncluded = true;
     private string? _suggestionMaterialName;
+    private readonly string _subject;
+    private readonly bool _printEntirePdfRange;
+    private readonly bool _usePdfPageCount;
+    public string? PolicyExclusionReason { get; private set; }
+    public bool CanInclude => PolicyExclusionReason is null;
+    public string OriginalRequestDetails { get; }
+    public string RequestDetailSummary => string.IsNullOrWhiteSpace(OriginalRequestDetails) ? "" : $"依頼欄の原文：{OriginalRequestDetails}";
+    public string OriginalMaterialNotes { get; }
+    public string MaterialNotes { get => _materialNotes; set => SetField(ref _materialNotes, value); }
+    public string MaterialNoteSummary => string.IsNullOrWhiteSpace(OriginalMaterialNotes) ? "" : $"原本の備考：{OriginalMaterialNotes}";
 
     public EditableTestRequestItem(
         NormalTestRequestCandidate request,
@@ -27,6 +38,12 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
         MaterialFileSnapshot? files = null)
     {
         _materialFolders = materialFolders;
+        _subject = request.Subject;
+        _printEntirePdfRange = request.PrintEntirePdfRange;
+        _usePdfPageCount = request.UsePdfPageCount;
+        OriginalRequestDetails = request.RequestDetails;
+        OriginalMaterialNotes = request.MaterialNotes;
+        _materialNotes = request.MaterialNotes;
         DisplayNumber = displayNumber;
         PageNumber = request.PageNumber;
         RequiresReview = request.RequiresReview;
@@ -106,6 +123,7 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
         get => _isIncluded;
         set
         {
+            if (value && !CanInclude) return;
             if (_isIncluded == value)
             {
                 return;
@@ -130,10 +148,13 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
 
         return new NormalTestRequestCandidate(
             MaterialName.Trim(),
-            $"{StartNumber.Trim()}-{EndNumber.Trim()}",
+            string.IsNullOrWhiteSpace(EndNumber) ? StartNumber.Trim() : $"{StartNumber.Trim()}-{EndNumber.Trim()}",
             count,
             PageNumber,
-            RequiresReview);
+            RequiresReview,
+            _subject,
+            OriginalRequestDetails,
+            MaterialNotes, _printEntirePdfRange, _usePdfPageCount);
     }
 
     private void UpdateMaterialSuggestions(bool force)
@@ -160,6 +181,15 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
 
     private void Revalidate(bool refreshSuggestions = false, MaterialFileSnapshot? files = null)
     {
+        PolicyExclusionReason = TestAutomationPolicy.GetExclusionReason(MaterialName, _subject);
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CanInclude)));
+        if (PolicyExclusionReason is not null)
+        {
+            IsIncluded = false;
+            IsValid = false;
+            ValidationMessage = PolicyExclusionReason;
+            return;
+        }
         UpdateMaterialSuggestions(refreshSuggestions);
         WorkbookCandidates = [];
         WorkbookProfile = null;
@@ -169,7 +199,9 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
         if (candidate is null || string.IsNullOrWhiteSpace(candidate.MaterialName))
         {
             IsValid = false;
-            ValidationMessage = "教材名・範囲・問題数を原本と照合して入力してください。空欄は依頼なし・読み取り漏れの可能性があります。";
+            ValidationMessage = string.IsNullOrWhiteSpace(OriginalRequestDetails)
+                ? "教材名・範囲・問題数を原本と照合して入力してください。空欄は依頼なし・読み取り漏れの可能性があります。"
+                : $"依頼欄「{OriginalRequestDetails}」は数字だけの問題数ではありません。種類・出題範囲・問題数を原本と照合し、必要なら依頼を分けて作成してください。";
             return;
         }
 
@@ -197,6 +229,14 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
 
     public void ApplyExcelPreparation(ExcelRequestPreparation preparation)
     {
+        if (preparation.IsValid && ReportRequestExpansion.IsWholeRange(_startNumber) && string.IsNullOrWhiteSpace(_endNumber) &&
+            preparation.InputStartNumber is { } first && preparation.InputEndNumber is { } last)
+        {
+            _startNumber = first.ToString(CultureInfo.CurrentCulture);
+            _endNumber = last.ToString(CultureInfo.CurrentCulture);
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(StartNumber)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(EndNumber)));
+        }
         WorkbookProfile = preparation.Profile;
         WorkbookCandidates = preparation.WorkbookCandidates ?? [];
         IsValid = preparation.IsValid;
@@ -233,11 +273,6 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
 
     private static (string Start, string End) SplitRange(string range)
     {
-        var separatorIndex = range.IndexOf('-');
-        return separatorIndex > 0 &&
-            int.TryParse(range[..separatorIndex].Trim(), out _) &&
-            int.TryParse(range[(separatorIndex + 1)..].Trim(), out _)
-            ? (range[..separatorIndex].Trim(), range[(separatorIndex + 1)..].Trim())
-            : (range.Trim(), string.Empty);
+        return ChapterQuestionAddress.SplitForEditing(range);
     }
 }

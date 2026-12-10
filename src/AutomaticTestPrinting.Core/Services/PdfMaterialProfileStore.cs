@@ -88,8 +88,19 @@ public static class PdfMaterialProfileStore
                     throw new InvalidDataException($"PDF教材名／別名が他の教材と重複しています：{alias}");
             }
             var numbers = new HashSet<int>();
+            if (profile.QuestionAddresses is { Count: > 0 } addresses && (profile.IsStageTest ||
+                addresses.Any(pair => ChapterQuestionAddress.Canonical(pair.Key) != pair.Key || !pair.Key.Contains('_') ||
+                    !profile.Questions.Any(q=>q.Number==pair.Value)) || addresses.Values.Distinct().Count()!=addresses.Count))
+                throw new InvalidDataException("PDFの章_問番号と問題番号の対応を確認してください。");
             if (profile.IsStageTest && profile.AllowSparseRanges)
                 throw new InvalidDataException("段階突破には練習問題の欠番指定を使用できません。");
+            foreach (var pair in profile.VerifiedFileHashes ?? new Dictionary<string,string>())
+            {
+                ValidateFileName(pair.Key);
+                if (pair.Value is null || pair.Value.Length != 64 || !pair.Value.All(Uri.IsHexDigit) ||
+                    !profile.Questions.Any(question => question.FileName == pair.Key || question.AnswerFileName == pair.Key))
+                    throw new InvalidDataException("検証済みPDFのファイル名と内容照合値を確認してください。");
+            }
             if (profile.IsStageTest && (profile.Questions.Count != 1 || profile.Questions[0].Number != 1 ||
                 !string.IsNullOrWhiteSpace(profile.Questions[0].Pages) || !string.IsNullOrWhiteSpace(profile.Questions[0].AnswerFileName)))
                 throw new InvalidDataException("段階突破は問題番号1・ページ空欄（全ページ）・解答欄空欄で登録してください。");

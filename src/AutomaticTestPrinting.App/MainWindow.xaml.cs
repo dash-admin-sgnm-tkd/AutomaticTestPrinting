@@ -662,6 +662,7 @@ public partial class MainWindow : Window
         var confirmation = MessageBox.Show(this,
             $"テスト {requests.Count}件の個別PDFと一括印刷用PDFを作成します。\n" +
             "レポートごとに「問題 → 解答」の順で一括PDFにまとめます。\n" +
+            "先頭に、レポートごとの作成済み・未作成と理由をまとめた一覧を付けます。教材は新しい用紙から開始します。\n" +
             "作成後に内容を確認してから印刷してください。続けますか？",
             "一括PDFを作成します",
             MessageBoxButton.YesNo,
@@ -678,6 +679,7 @@ public partial class MainWindow : Window
         var generatedTests = new List<GeneratedReportTest>();
         var outputFolder = OutputFolderTextBox.Text;
         var generationErrors = new List<ErrorLogEntry>();
+        var unprocessedEntries = BuildUnprocessedEntries();
         string? skippedLogPath = null;
         string? errorLogPath = null;
 
@@ -695,7 +697,10 @@ public partial class MainWindow : Window
                         ? await ExcelPdfGenerationService.GenerateAsync(activeRequest.ExcelRequest)
                         : await Task.Run(() => PdfMaterialCatalog.Generate(activeRequest, outputFolder));
                     generatedTests.Add(new GeneratedReportTest(
-                        activeRequest.SourceReportPath ?? activeRequest.SourceReportFileName, result));
+                        activeRequest.SourceReportPath ?? activeRequest.SourceReportFileName, result,
+                        new GeneratedTestDetails(activeRequest.StudentName, activeRequest.MaterialName, activeRequest.Range,
+                            activeRequest.QuestionCount, activeRequest.TestNumber,
+                            PdfMaterialProfileStore.NormalizeName(activeRequest.MaterialName).StartsWith("段階突破", StringComparison.Ordinal))));
                 }
                 catch (Exception exception)
                 {
@@ -703,6 +708,10 @@ public partial class MainWindow : Window
                         DateTimeOffset.Now,
                         activeRequest,
                         exception));
+                    unprocessedEntries.Add(new BatchUnprocessedEntry("作成失敗", activeRequest.StudentName,
+                        activeRequest.SourceReportFileName, activeRequest.TestNumber, activeRequest.MaterialName,
+                        activeRequest.Range, activeRequest.QuestionCount.ToString(CultureInfo.CurrentCulture), exception.Message,
+                        activeRequest.SourceReportPath ?? activeRequest.SourceReportFileName));
                 }
             }
 
@@ -714,30 +723,26 @@ public partial class MainWindow : Window
                     showWhenEmpty: false);
             }
 
-            if (generatedTests.Count == 0)
-            {
-                throw new InvalidOperationException(
-                    "すべてのテストでPDF作成に失敗しました。詳細ログを確認してください。");
-            }
-
             StatusText.Text = $"一括PDFを結合中：{generatedTests.Count}件";
             BusyTitleText.Text = "一括印刷用PDFをまとめています";
             BusyProgressBar.IsIndeterminate = true;
             BusyCountText.Text = $"個別PDFの処理完了：{requests.Count}件（結合・保存中）";
-            var batchResult = await Task.Run(() => PdfBatchMergeService.MergeByReport(
-                generatedTests,
-                outputFolder,
-                DateTimeOffset.Now,
-                duplex: requests.Any(request => request.PdfQuestions is not null)));
+            var batchResult = await BatchUnprocessedPdfService.MergeAsync(
+                generatedTests, unprocessedEntries, outputFolder, DateTimeOffset.Now, _reports.Select(report => report.FullPath).ToArray());
             _batchPrintPdfPath = batchResult.PrintPdfPath;
             BatchPdfActionsPanel.Visibility = Visibility.Visible;
 
-            StatusText.Text = generationErrors.Count == 0
+            StatusText.Text = generatedTests.Count == 0
+                ? $"未処理一覧を作成しました：作成失敗 {generationErrors.Count}件"
+                : generationErrors.Count == 0
                 ? $"一括PDF作成完了：{generatedTests.Count}件"
                 : $"一括PDF作成完了：成功 {generatedTests.Count}件、失敗 {generationErrors.Count}件";
             if (!_closeAfterBusy) MessageBox.Show(this,
-                "レポートごとに「問題 → 解答」の順で一括PDFを作成しました。\n" +
+                (generatedTests.Count == 0 ? "テストは作成できませんでした。未処理一覧のPDFを作成しました。\n"
+                    : "レポートごとに「問題 → 解答」の順で一括PDFを作成しました。\n") +
                 "段階突破は問題・解答一体、解答未登録の教材は問題のみです。\n" +
+                $"先頭のレポート別一覧で、作成済み {generatedTests.Count}件・未作成や要確認 {unprocessedEntries.Count}件と理由を確認できます。\n" +
+                "教材は新しい用紙から始まります。\n" +
                 $"成功：{generatedTests.Count}件" +
                 (generationErrors.Count == 0 ? string.Empty : $"\n失敗：{generationErrors.Count}件") +
                 $"\n\n保存先：{Path.GetDirectoryName(batchResult.PrintPdfPath)}" +
@@ -885,7 +890,7 @@ public partial class MainWindow : Window
         foreach (var entry in entries)
         {
                 var testRequest = entry.Candidate;
-                if (testRequest is null)
+                if (testRequest is null || TestAutomationPolicy.GetExclusionReason(testRequest.MaterialName, testRequest.Subject) is not null)
                 {
                     continue;
                 }
@@ -894,8 +899,8 @@ public partial class MainWindow : Window
                 if (pdf.IsSupported)
                 {
                     if (pdf.IsValid && pdf.Questions is not null)
-                        requests.Add(new TestGenerationPlan(entry.StudentName, testRequest.MaterialName,
-                            testRequest.Range, testRequest.QuestionCount, entry.FileName, entry.DisplayNumber,
+                        requests.Add(new TestGenerationPlan(entry.StudentName, testRequest.MaterialName + (pdf.EffectiveQuestionCount.HasValue ? "（指定範囲を全て印刷）" : ""),
+                            testRequest.Range, pdf.EffectiveQuestionCount ?? testRequest.QuestionCount, entry.FileName, entry.DisplayNumber,
                             PdfQuestions: pdf.Questions, SourceReportPath: entry.SourcePath));
                     continue;
                 }
@@ -912,9 +917,10 @@ public partial class MainWindow : Window
                     continue;
                 }
 
+                var resolvedMaterialName = preparation.ResolvedMaterialName ?? testRequest.MaterialName;
                 var excelRequest = new ExcelPdfGenerationRequest(
                     entry.StudentName,
-                    testRequest.MaterialName,
+                    resolvedMaterialName,
                     testRequest.QuestionCount,
                     preparation.StartNumber.Value,
                     preparation.EndNumber.Value,
@@ -923,7 +929,7 @@ public partial class MainWindow : Window
                     preparation.Profile,
                     entry.FileName,
                     entry.DisplayNumber);
-                requests.Add(new TestGenerationPlan(entry.StudentName, testRequest.MaterialName,
+                requests.Add(new TestGenerationPlan(entry.StudentName, resolvedMaterialName,
                     testRequest.Range, testRequest.QuestionCount, entry.FileName, entry.DisplayNumber, excelRequest,
                     SourceReportPath: entry.SourcePath));
         }
@@ -1093,7 +1099,7 @@ public partial class MainWindow : Window
             }
 
             entries.AddRange(result.Requests
-                .Where(request => !request.IsValid)
+                .Where(request => !request.IsValid && request.CanInclude)
                 .Select(request => new ErrorLogEntry(
                     loggedAt,
                     "教材・入力内容の事前検査",
@@ -1136,6 +1142,9 @@ public partial class MainWindow : Window
             exception.Message,
             $"使用Excelファイル={exception.Data["SourceWorkbookPath"] ?? "未取得"}\n{exception}");
 
+    private List<BatchUnprocessedEntry> BuildUnprocessedEntries() =>
+        BatchUnprocessedCollector.Collect(_recognitionResults, _reports);
+
     private List<SkippedTestLogEntry> GetSkippedLogEntries(DateTimeOffset loggedAt)
     {
         var entries = new List<SkippedTestLogEntry>();
@@ -1172,7 +1181,7 @@ public partial class MainWindow : Window
                     loggedAt,
                     result,
                     request,
-                    request.IsValid ? "手動でスキップ" : request.ValidationMessage)));
+                    request.PolicyExclusionReason ?? (request.IsValid ? "手動でスキップ" : request.ValidationMessage))));
         }
 
         return entries;

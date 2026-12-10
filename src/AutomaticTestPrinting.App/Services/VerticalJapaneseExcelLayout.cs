@@ -9,12 +9,12 @@ public static class VerticalJapaneseExcelLayout
     public static void Apply(dynamic sheet, IReadOnlyList<StackedQuestion> questions,
         string title, string range, bool includeAnswers,
         IReadOnlyDictionary<string, IReadOnlyList<(int Start, int Length)>>? questionEmphasis = null,
-        bool balancedKanjiRows = false)
+        bool balancedKanjiRows = false, int maximumColumns = VerticalJapaneseQuestionLayout.MaximumColumns)
     {
         var questionHeight = balancedKanjiRows ? 242.5 : questionEmphasis is not null ? 330 : VerticalJapaneseQuestionLayout.QuestionHeight;
         var answerHeight = balancedKanjiRows ? 242.5 : questionEmphasis is not null ? 155 : VerticalJapaneseQuestionLayout.AnswerHeight;
-        var columns = VerticalJapaneseQuestionLayout.ColumnsPerPage(questions, questionHeight, answerHeight);
-        var pages = VerticalJapaneseQuestionLayout.CreatePages(questions, includeAnswers, questionHeight, answerHeight);
+        var columns = VerticalJapaneseQuestionLayout.ColumnsPerPage(questions, questionHeight, answerHeight, maximumColumns);
+        var pages = VerticalJapaneseQuestionLayout.CreatePages(questions, includeAnswers, questionHeight, answerHeight, maximumColumns);
         var endColumn = (char)('B' + columns - 1);
         var lastRow = pages.Count * 4 - 1;
         object? used = null, output = null, font = null, setup = null, columnRange = null;

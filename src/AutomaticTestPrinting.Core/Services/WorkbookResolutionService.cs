@@ -24,7 +24,7 @@ public static class WorkbookResolutionService
         var hash = Convert.ToHexString(SHA256.HashData(stream));
         var after = new FileInfo(path);
         if (after.Length != length || after.LastWriteTimeUtc != modified)
-            throw new IOException("Excelの内容が照合中に変わりました。もう一度確認してください。");
+            throw new IOException("教材ファイルの内容が照合中に変わりました。もう一度確認してください。");
         HashCache[path] = (length, modified, hash);
         return hash;
     }
@@ -63,6 +63,20 @@ public static class WorkbookResolutionService
                 }
             }
             var candidates = MaterialLocationPolicy.SelectCandidates(matches);
+            if (matches.Count == 0 && choice is null && profile.VerifiedAlternativeWorkbooks.Count > 0)
+            {
+                var alternatives = profile.VerifiedAlternativeWorkbooks.Select(pair => Resolve(roots,
+                    profile with { WorkbookFileName = pair.Key, VerifiedWorkbookSha256 = pair.Value,
+                        VerifiedAlternativeWorkbooks = new Dictionary<string, string>() }, knownCandidates: knownCandidates)).ToArray();
+                var available = alternatives.Where(result => result.Path is not null).ToArray();
+                if (available.Length == 1)
+                    return available[0] with { Message = "同じ教材・形式として検証済みのExcelを内容照合して選びました。" };
+                if (available.Length > 1)
+                    return new(null, available.SelectMany(result => result.Candidates).Distinct(StringComparer.OrdinalIgnoreCase).ToArray(),
+                        "検証済みのExcel候補が複数あります。「使用Excelを選ぶ」で使用するファイルを指定してください。");
+                var mismatch = alternatives.FirstOrDefault(result => result.Message.Length > 0);
+                if (mismatch is not null) return mismatch;
+            }
             if (profile.VerifiedWorkbookSha256.Length > 0 && candidates.Length > 0)
             {
                 var verified = candidates.Where(path => string.Equals(GetHash(path), profile.VerifiedWorkbookSha256,

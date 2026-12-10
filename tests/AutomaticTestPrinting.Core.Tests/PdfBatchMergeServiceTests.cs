@@ -24,7 +24,7 @@ public sealed class PdfBatchMergeServiceTests : IDisposable
         var result = PdfBatchMergeService.MergeByReport([
             new("folder-A/report.pdf", new(ap1, aa1)),
             new("folder-B/report.pdf", new(bp, ba)),
-            new("folder-A/report.pdf", new(ap2, aa2))], _directory, DateTimeOffset.Now);
+            new("folder-A/report.pdf", new(ap2, aa2))], _directory, DateTimeOffset.Now, duplex: false);
         Assert.Equal(2, result.ReportCount);
         Assert.Equal(3, result.TestCount);
         Assert.Equal([1, 2, 3, 5, 6, 7, 8], ReadMarkers(result.PrintPdfPath));
@@ -39,7 +39,7 @@ public sealed class PdfBatchMergeServiceTests : IDisposable
         var problemOnly = CreateMarked("problem-only", [5]);
         var result = PdfBatchMergeService.MergeByReport([
             new("A", new(normal, answer)), new("A", new(stage, null)), new("B", new(problemOnly, null))],
-            _directory, DateTimeOffset.Now);
+            _directory, DateTimeOffset.Now, duplex: false);
         Assert.Equal([1, 2, 3, 4, 5], ReadMarkers(result.PrintPdfPath));
     }
 
@@ -53,6 +53,52 @@ public sealed class PdfBatchMergeServiceTests : IDisposable
         var result = PdfBatchMergeService.MergeByReport([new("A", new(ap, aa)), new("B", new(bp, ba))],
             _directory, DateTimeOffset.Now, duplex: true);
         Assert.Equal([1, 0, 2, 0, 3, 4, 5], ReadMarkers(result.PrintPdfPath));
+    }
+
+    [Fact]
+    public void MergeByReport_DefaultStartsExcelMaterialsAndAppendixOnNewSheets()
+    {
+        var first = new ExcelPdfGenerationResult(CreateMarked("p1", [1]), CreateMarked("a1", [3]));
+        var second = new ExcelPdfGenerationResult(CreateMarked("p2", [2]), CreateMarked("a2", [4, 5]));
+        var appendix = CreateMarked("list", [6, 7]);
+        var result = PdfBatchMergeService.MergeByReport([new("report", first), new("report", second)],
+            _directory, DateTimeOffset.Now, unprocessedListPdfPath: appendix);
+        Assert.Equal([1, 0, 2, 0, 3, 0, 4, 5, 6, 7], ReadMarkers(result.PrintPdfPath));
+        Assert.Equal(2, result.TestCount);
+        Assert.Equal(1, result.ReportCount);
+    }
+
+    [Fact]
+    public void MergeByReport_AllFailuresCanStillOutputTheUnprocessedList()
+    {
+        var appendix = CreateMarked("all-failed", [1, 2]);
+        var original = File.ReadAllBytes(appendix);
+        var result = PdfBatchMergeService.MergeByReport([], _directory, DateTimeOffset.Now, unprocessedListPdfPath: appendix);
+        Assert.Equal([1, 2], ReadMarkers(result.PrintPdfPath));
+        Assert.Equal(0, result.TestCount);
+        Assert.Equal(original, File.ReadAllBytes(appendix));
+    }
+
+    [Fact]
+    public void MergeByReport_ValidatesAppendixBeforeWritingAnything()
+    {
+        var source = CreateMarked("p", [1]);
+        Assert.Throws<FileNotFoundException>(()=>PdfBatchMergeService.MergeByReport([new("r",new(source,null))],
+            _directory,DateTimeOffset.Now,unprocessedListPdfPath:Path.Combine(_directory,"missing-list.pdf")));
+        Assert.False(Directory.Exists(Path.Combine(_directory,"一括印刷")));
+    }
+
+    [Fact]
+    public void MergeByReport_PutsCompletedListBeforePacketsAndUnprocessedListAfterThem()
+    {
+        var cover=CreateMarked("completed",[9]);
+        var appendix=CreateMarked("unprocessed",[8]);
+        var p=CreateMarked("problem",[1]);
+        var a=CreateMarked("answer",[2]);
+        var result=PdfBatchMergeService.MergeByReport([new("report",new(p,a))],_directory,DateTimeOffset.Now,
+            completedListPdfPath:cover,unprocessedListPdfPath:appendix);
+        Assert.Equal([9,0,1,0,2,0,8],ReadMarkers(result.PrintPdfPath));
+        Assert.Equal(1,result.TestCount);
     }
 
     [Fact]

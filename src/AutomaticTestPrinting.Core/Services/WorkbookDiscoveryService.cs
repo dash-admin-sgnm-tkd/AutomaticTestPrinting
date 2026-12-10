@@ -23,6 +23,15 @@ public static partial class WorkbookDiscoveryService
         if (MaterialLocationPolicy.IsExcluded(path)) return (null, 0);
         using var archive = ZipFile.OpenRead(path);
         var map = ReadWorkbookMap(archive);
+        var table = WorkbookQuestionTableAnalyzer.Analyze(path);
+        if (table.IsSupported)
+        {
+            var compatible = profiles.Where(WorkbookQuestionTableAnalyzer.CanCombine).ToArray();
+            var inferred = InferFinishedLayoutId(archive, map, path, Path.GetFileNameWithoutExtension(path), compatible);
+            var template = compatible.FirstOrDefault(p => p.FinishedLayoutId == inferred);
+            if (template is not null)
+                return (template, table.MaximumNumber);
+        }
         var matches = profiles.Where(profile => HasRequiredSheets(profile, map.Keys)).ToArray();
         if (matches.Length == 0) return (null, 0);
         var layout = InferFinishedLayoutId(archive, map, path, Path.GetFileNameWithoutExtension(path), matches);
@@ -82,8 +91,10 @@ public static partial class WorkbookDiscoveryService
             {
                 using var archive = ZipFile.OpenRead(workbookPath);
                 var workbookMap = ReadWorkbookMap(archive);
+                var table = WorkbookQuestionTableAnalyzer.Analyze(workbookPath);
                 var matchingProfiles = registeredProfiles
-                    .Where(profile => HasRequiredSheets(profile, workbookMap.Keys))
+                    .Where(profile => table.IsSupported ? WorkbookQuestionTableAnalyzer.CanCombine(profile)
+                        : HasRequiredSheets(profile, workbookMap.Keys))
                     .OrderBy(profile => profile.RangeUsesSectionMapping)
                     .ThenBy(profile => profile.UseWideAnswerLayout)
                     .ThenByDescending(profile => RequiredSheetNames(profile).Length)
@@ -119,7 +130,8 @@ public static partial class WorkbookDiscoveryService
                         suggestedFormatId,
                         StringComparison.OrdinalIgnoreCase))
                     ?? matchingProfiles[0];
-                var maximumQuestionNumber = bestProfile.RangeUsesSectionMapping
+                var maximumQuestionNumber = table.IsSupported && WorkbookQuestionTableAnalyzer.CanCombine(bestProfile)
+                    ? table.MaximumNumber : bestProfile.RangeUsesSectionMapping
                     ? bestProfile.MaximumQuestionNumber
                     : ReadMaximumQuestionNumber(
                         archive,
@@ -149,7 +161,8 @@ public static partial class WorkbookDiscoveryService
                             ? $"内容から{bestProfile.FinishedLayoutName}と判定（変更できます）"
                             : $"{bestProfile.DisplayName}と同じ形式")
                 {
-                    SuggestedFormatId = suggestedFormatId
+                    SuggestedFormatId = suggestedFormatId,
+                    QuestionTable = table.IsSupported ? table : null
                 });
             }
             catch (InvalidDataException)
@@ -167,10 +180,25 @@ public static partial class WorkbookDiscoveryService
                 Interlocked.Increment(ref unreadableCount);
                 candidates.Add(CreateUnreadableCandidate(workbookPath, fileName, fileStem));
             }
+            catch (System.Xml.XmlException)
+            {
+                Interlocked.Increment(ref unreadableCount);
+                candidates.Add(CreateUnreadableCandidate(workbookPath, fileName, fileStem));
+            }
         });
 
+        var duplicateNames = candidates.GroupBy(c => Normalize(c.SuggestedDisplayName), StringComparer.Ordinal)
+            .Where(group => group.Count() > 1).Select(group => group.Key).ToHashSet(StringComparer.Ordinal);
+        var registeredNames = registeredProfiles.Select(p => Normalize(p.DisplayName)).ToHashSet(StringComparer.Ordinal);
         return new WorkbookDiscoveryResult(
-            candidates.OrderBy(
+            candidates.Select(candidate =>
+            {
+                if (!duplicateNames.Contains(Normalize(candidate.SuggestedDisplayName)) &&
+                    !registeredNames.Contains(Normalize(candidate.SuggestedDisplayName))) return candidate;
+                var date = Regex.Match(candidate.WorkbookFileName, @"20\d{6}");
+                var suffix = date.Success ? date.Value : Path.GetFileNameWithoutExtension(candidate.WorkbookFileName);
+                return candidate with { SuggestedDisplayName = candidate.SuggestedDisplayName + $"（{suffix}）" };
+            }).OrderBy(
                 candidate => candidate.WorkbookPath,
                 StringComparer.OrdinalIgnoreCase).ToArray(),
             registeredCount,
@@ -337,6 +365,8 @@ public static partial class WorkbookDiscoveryService
         var normalizedFileName = Normalize(workbookFileStem);
         return profiles.Any(profile =>
         {
+            if (!string.IsNullOrWhiteSpace(profile.WorkbookFileName))
+                return Normalize(Path.GetFileNameWithoutExtension(profile.WorkbookFileName)) == normalizedFileName;
             var keyword = Normalize(profile.WorkbookNameKeyword);
             var excluded = profile.WorkbookNameExcludedKeywords.Any(item =>
                 normalizedFileName.Contains(Normalize(item), StringComparison.Ordinal));

@@ -14,12 +14,13 @@ public static class VerticalJapaneseQuestionLayout
     public static bool UsesLayout(ExcelTemplateProfile profile) => StackedQuestionAnswerLayout.UsesLayout(profile);
 
     public static int ColumnsPerPage(IReadOnlyList<StackedQuestion> questions,
-        double questionHeight = QuestionHeight, double answerHeight = AnswerHeight)
+        double questionHeight = QuestionHeight, double answerHeight = AnswerHeight, int maximumColumns = MaximumColumns)
     {
         if (questions.Count == 0) throw new ArgumentException("問題がありません。", nameof(questions));
+        if (maximumColumns is < 1 or > MaximumColumns) throw new ArgumentOutOfRangeException(nameof(maximumColumns));
         if (questions.Select(q => Convert.ToString(q.Number, CultureInfo.InvariantCulture)).Distinct().Count() != questions.Count)
             throw new InvalidOperationException("選ばれた問題番号が重複しています。国語テストの作成を停止しました。");
-        for (var columns = MaximumColumns; columns >= 1; columns--)
+        for (var columns = maximumColumns; columns >= 1; columns--)
             if (questions.All(q => Fits(q.Question, questionHeight, TableWidth / columns, 8) &&
                 Fits(q.Answer, answerHeight, TableWidth / columns, 8))) return columns;
         throw new InvalidOperationException("国語テストの文章が長すぎます。教材の問題・解答データを確認してください。");
@@ -33,9 +34,9 @@ public static class VerticalJapaneseQuestionLayout
     }
 
     public static IReadOnlyList<object[,]> CreatePages(IReadOnlyList<StackedQuestion> questions, bool includeAnswers,
-        double questionHeight = QuestionHeight, double answerHeight = AnswerHeight)
+        double questionHeight = QuestionHeight, double answerHeight = AnswerHeight, int maximumColumns = MaximumColumns)
     {
-        var columns = ColumnsPerPage(questions, questionHeight, answerHeight);
+        var columns = ColumnsPerPage(questions, questionHeight, answerHeight, maximumColumns);
         var pages = new List<object[,]>();
         for (var start = 0; start < questions.Count; start += columns)
         {

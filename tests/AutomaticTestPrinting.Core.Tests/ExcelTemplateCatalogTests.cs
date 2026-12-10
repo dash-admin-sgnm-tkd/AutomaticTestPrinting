@@ -138,7 +138,7 @@ public sealed class ExcelTemplateCatalogTests : IDisposable
     [InlineData("100-50", 10)]
     [InlineData("1-1901", 10)]
     [InlineData("1-50", 51)]
-    [InlineData("1-1900", 101)]
+    [InlineData("1-1900", 201)]
     public void Prepare_RejectsUnsafeRangeOrQuestionCount(string range, int questionCount)
     {
         Directory.CreateDirectory(_directory);
@@ -321,7 +321,7 @@ public sealed class ExcelTemplateCatalogTests : IDisposable
             Path.Combine(AppContext.BaseDirectory, "materials.json"));
 
         Assert.True(result.IsValid, result.Message);
-        Assert.Equal(215, result.Profiles.Count);
+        Assert.Equal(232, result.Profiles.Count);
         Assert.Contains(result.Profiles, profile => profile.Id == "target-1400-fifth-edition");
         Assert.Empty(ExcelMaterialNameMatcher.FindBestMatches(result.Profiles, "ターゲット1400 英検2級によく出る単語140"));
         Assert.Contains(

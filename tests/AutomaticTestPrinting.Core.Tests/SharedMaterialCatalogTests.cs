@@ -36,7 +36,7 @@ public sealed class SharedMaterialCatalogTests : IDisposable
     public void BundledCatalog_ContainsAllThreeKindsAndOnlyReviewedPdfMappings()
     {
         var catalog = SharedMaterialCatalog.Load();
-        var original = catalog.Items.Where(e => e.SourceSheet is not ("追加段階突破フォルダー" or "Excel")).ToArray();
+        var original = catalog.Items.Where(e => e.SourceSheet is not ("追加段階突破フォルダー" or "Excel" or "実レポート追加調査")).ToArray();
         Assert.Equal(1, catalog.SchemaVersion);
         Assert.Contains(catalog.Items, e => e.Kind == "Excel");
         Assert.Contains(catalog.Items, e => e.Kind == "PDF");
@@ -44,9 +44,9 @@ public sealed class SharedMaterialCatalogTests : IDisposable
         Assert.Equal("1zyqrPPx79dzabrmqYBpyu9dhYzB1QEmuRyZI7_Mfl3E", catalog.SourceSpreadsheetId);
         Assert.Equal("12l-B7SZw_QKWVJvo06Y_UIfYqrrJVtsd", catalog.SourceFolderId);
         Assert.Equal(92, original.Count(e => e.Kind == "Excel"));
-        Assert.Equal(97, catalog.Items.Count(e => e.Kind == "PDF"));
+        Assert.Equal(114, catalog.Items.Count(e => e.Kind == "PDF"));
         Assert.Equal(44, original.Count(e => e.Kind == "段階突破"));
-        Assert.Equal(49, catalog.Items.Count(e => e.Kind == "PDF" && e.AutoEnabled));
+        Assert.Equal(63, catalog.Items.Count(e => e.Kind == "PDF" && e.AutoEnabled));
         Assert.Equal(44, original.Count(e => e.Kind == "段階突破" && e.AutoEnabled));
         Assert.Equal(original.Length, original.Select(e => e.SourceFileId).Distinct().Count());
         Assert.All(original, e => {
@@ -82,7 +82,7 @@ public sealed class SharedMaterialCatalogTests : IDisposable
         var catalog = SharedMaterialCatalog.Load();
         var added = catalog.Items.Where(e => e.SourceSheet == "Excel").ToArray();
         Assert.Equal(84, added.Length);
-        Assert.Equal(176, catalog.Items.Count(e => e.Kind == "Excel"));
+        Assert.Equal(177, catalog.Items.Count(e => e.Kind == "Excel"));
         Assert.Equal(10, added.Count(e => !string.IsNullOrWhiteSpace(e.RegistrationReviewReason)));
         Assert.Equal(103, catalog.Items.Count(e => e.SourceSheet == "Excel" || e.Notes.Contains(
             "追加調査情報：\n出典：1LU_JYYD86KUfWdS0jary4iX-aT76OYBqk6dvhpwVqzo / Excel ", StringComparison.Ordinal)));
@@ -101,7 +101,7 @@ public sealed class SharedMaterialCatalogTests : IDisposable
         var derivative = Assert.Single(added, e => e.SourceRow == 4);
         Assert.Contains("派生語", derivative.DisplayName);
         Assert.Empty(derivative.Aliases);
-        Assert.Equal("2026-11-18", catalog.UpdatedAt);
+        Assert.Equal("2026-12-09", catalog.UpdatedAt);
     }
 
     [Fact]

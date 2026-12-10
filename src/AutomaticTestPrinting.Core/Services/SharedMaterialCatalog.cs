@@ -55,7 +55,8 @@ public static class SharedMaterialCatalog
         (database ?? Load()).Items.Where(item => item.AutoEnabled && item.Kind != "Excel")
             .SelectMany(item => item.PdfVariants.Count > 0 ? item.PdfVariants :
                 (IReadOnlyList<PdfMaterialProfile>)[new(item.Id, item.DisplayName, item.Aliases, item.Questions,
-                    IsStageTest: item.Kind == "段階突破", AllowSparseRanges: item.AllowSparseRanges)]).ToArray();
+                    IsStageTest: item.Kind == "段階突破", AllowSparseRanges: item.AllowSparseRanges,
+                    VerifiedFileHashes: item.VerifiedPdfFileHashes, PrintWholeRange: item.PrintWholeRange)]).ToArray();
 
     private static SharedMaterialDatabase LoadCore()
     {

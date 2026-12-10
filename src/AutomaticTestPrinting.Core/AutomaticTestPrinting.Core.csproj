@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Configuration/confirmed-report-instructions.json" />
     <EmbeddedResource Include="Configuration/report-excel-aliases.json" />
     <EmbeddedResource Include="Configuration/additional-excel-catalog.json" />
     <Content Include="Configuration/additional-excel-catalog.json"

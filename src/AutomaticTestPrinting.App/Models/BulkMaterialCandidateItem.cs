@@ -43,7 +43,7 @@ public sealed class BulkMaterialCandidateItem : INotifyPropertyChanged
         ? "派生語教材のため未選択（必要なら登録できます）"
             : SelectedFormat is null
                 ? Candidate.Message
-                : $"{SelectedFormat.DisplayName}を選択中";
+                : $"{SelectedFormat.DisplayName}を選択中" + (Candidate.QuestionTable is { } table ? $" ／ {table.Message}" : "");
 
     public bool IsSelected
     {

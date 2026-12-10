@@ -26,7 +26,10 @@ public sealed record NormalTestRequestCandidate(
     string Range,
     int QuestionCount,
     int PageNumber,
-    bool RequiresReview);
+    bool RequiresReview,
+    string Subject = "",
+    string RequestDetails = "",
+    string MaterialNotes = "", bool PrintEntirePdfRange = false, bool UsePdfPageCount = false);
 
 public sealed record RecognizedReportPage(
     int PageNumber,

@@ -83,6 +83,8 @@ public static class ExcelPdfGenerationService
 
         try
         {
+            if (request.Profile.UseConfiguredQuestionTable)
+                WorkbookQuestionTableAnalyzer.Validate(request.Profile, WorkbookQuestionTableAnalyzer.Analyze(temporaryWorkbookPath));
             var questionEmphasis = request.Profile.UseKanjiWritingLayout
                 ? WorkbookDiscoveryService.ReadBoldTextSpans(temporaryWorkbookPath)
                 : null;
@@ -123,7 +125,7 @@ public static class ExcelPdfGenerationService
                     ?? throw new InvalidOperationException("教材の対応表設定がありません。")];
             }
             questionListSheet = worksheetCollection[request.Profile.QuestionListSheetName];
-            if (request.Profile.UseStandardQuestionTable)
+            if (request.Profile.UseStandardQuestionTable || request.Profile.UseConfiguredQuestionTable)
             {
                 // Use clean output sheets so saved hidden rows, sheet protection, and
                 // print buttons in the original template cannot affect the new table.
@@ -276,7 +278,7 @@ public static class ExcelPdfGenerationService
         }
 
         List<QuestionData> questions;
-        if (request.Profile.UseStandardQuestionTable)
+        if (request.Profile.UseStandardQuestionTable || request.Profile.UseConfiguredQuestionTable)
         {
             dynamic used = questionListSheet.UsedRange;
             dynamic rows = used.Rows;
@@ -364,9 +366,11 @@ public static class ExcelPdfGenerationService
             var title = request.Profile.HeaderTitle ?? request.MaterialName;
             var range = $"{request.StartNumber}-{request.EndNumber}";
             VerticalJapaneseExcelLayout.Apply(teacherSheet, verticalQuestions, title, range, includeAnswers: true,
-                questionEmphasis: questionEmphasis, balancedKanjiRows: request.Profile.UseKanjiReadingLayout);
+                questionEmphasis: questionEmphasis, balancedKanjiRows: request.Profile.UseKanjiReadingLayout,
+                maximumColumns: request.Profile.VerticalJapaneseQuestionsPerPage);
             VerticalJapaneseExcelLayout.Apply(studentSheet, verticalQuestions, title, range, includeAnswers: false,
-                questionEmphasis: questionEmphasis, balancedKanjiRows: request.Profile.UseKanjiReadingLayout);
+                questionEmphasis: questionEmphasis, balancedKanjiRows: request.Profile.UseKanjiReadingLayout,
+                maximumColumns: request.Profile.VerticalJapaneseQuestionsPerPage);
             return;
         }
         var grammar = request.Profile.UsesDirectGrammarQuestions;
@@ -1051,14 +1055,60 @@ public static class ExcelPdfGenerationService
     {
         var rowHeight = request.Profile.OriginalWordPairRowHeight;
         const double sourceFontSize = 16;
-        FitGrammarColumn(sheet, "C", firstPageCount, rowHeight, sourceFontSize);
+        if (request.Profile.NormalizeWordPairColumns)
+        {
+            foreach (var (number, question, answer) in new[] { ("B", "C", "D"), ("F", "G", "H") })
+            {
+                SetColumnWidth(sheet, number, 8);
+                SetColumnWidth(sheet, question, 52);
+                SetColumnWidth(sheet, answer, 82);
+            }
+            if (request.Profile.UseConfiguredQuestionTable)
+            {
+                dynamic columns = sheet.Range["B:D"];
+                try
+                {
+                    var scale = 1080 / Convert.ToDouble(columns.Width, CultureInfo.InvariantCulture);
+                    foreach (var (number, question, answer) in new[] { ("B", "C", "D"), ("F", "G", "H") })
+                    {
+                        SetColumnWidth(sheet, number, 8 * scale);
+                        SetColumnWidth(sheet, question, 52 * scale);
+                        SetColumnWidth(sheet, answer, 82 * scale);
+                    }
+                }
+                finally { ReleaseComObject(columns); }
+            }
+            dynamic cells = sheet.Range["B1:H101"];
+            dynamic font = cells.Font;
+            try
+            {
+                font.Size = sourceFontSize;
+                if (request.Profile.UseConfiguredQuestionTable)
+                {
+                    font.Name = "Yu Gothic UI";
+                    cells.WrapText = true;
+                    cells.ShrinkToFit = false;
+                    dynamic heading = sheet.Rows[1];
+                    try { heading.RowHeight = 24; }
+                    finally { ReleaseComObject(heading); }
+                }
+            }
+            finally { ReleaseComObject(font); ReleaseComObject(cells); }
+        }
+        void Fit(string column, int count)
+        {
+            if (request.Profile.UseConfiguredQuestionTable)
+                FitReadingColumn(sheet, column, count, rowHeight, sourceFontSize, request.Profile.OriginalWordPairQuestionsPerPage);
+            else FitGrammarColumn(sheet, column, count, rowHeight, sourceFontSize);
+        }
+        Fit("C", firstPageCount);
         if (includeAnswers)
-            FitGrammarColumn(sheet, "D", firstPageCount, rowHeight, sourceFontSize);
+            Fit("D", firstPageCount);
         if (secondPageCount > 0)
         {
-            FitGrammarColumn(sheet, "G", secondPageCount, rowHeight, sourceFontSize);
+            Fit("G", secondPageCount);
             if (includeAnswers)
-                FitGrammarColumn(sheet, "H", secondPageCount, rowHeight, sourceFontSize);
+                Fit("H", secondPageCount);
         }
 
         var rowCount = Math.Max(firstPageCount, secondPageCount);
@@ -1070,8 +1120,18 @@ public static class ExcelPdfGenerationService
             sheet.ResetAllPageBreaks();
             setup.PaperSize = 9;
             setup.Orientation = 1;
+            if (request.Profile.NormalizeWordPairColumns)
+            {
+                setup.ScaleWithDocHeaderFooter = true;
+                setup.TopMargin = 42;
+                setup.BottomMargin = 28;
+                setup.HeaderMargin = 16;
+                setup.LeftMargin = 28;
+                setup.RightMargin = 28;
+                if (request.Profile.UseConfiguredQuestionTable) setup.CenterHorizontally = true;
+            }
             // Leave room for the heading row and rounding at the paper boundary.
-            setup.Zoom = rowHeight > 31.5 && rowHeight < 40 ? 47 : 49;
+            setup.Zoom = request.Profile.NormalizeWordPairColumns || rowHeight > 31.5 && rowHeight < 40 ? 47 : 49;
             setup.PrintTitleRows = "";
             setup.PrintTitleColumns = "";
             setup.PrintArea = secondPageCount > 0
@@ -1137,6 +1197,31 @@ public static class ExcelPdfGenerationService
                 try { visibleRows.Hidden = false; visibleColumns.Hidden = false; }
                 finally { ReleaseComObject(visibleRows); ReleaseComObject(visibleColumns); }
             }
+        }
+        if (request.Profile.UseAdaptiveGrammarPagination)
+        {
+            dynamic table = sheet.Range[$"B1:D{questionCount + 1}"];
+            dynamic visibleRows = sheet.Rows[$"1:{questionCount + 1}"];
+            dynamic visibleColumns = sheet.Columns["B:D"];
+            dynamic widths = sheet.Range["B:D"];
+            try
+            {
+                table.UnMerge();
+                visibleRows.Hidden = false;
+                visibleColumns.Hidden = false;
+                SetColumnWidth(sheet, "B", 13);
+                SetColumnWidth(sheet, "C", 140);
+                SetColumnWidth(sheet, "D", 70);
+                var actualWidth = Convert.ToDouble(widths.Width, CultureInfo.InvariantCulture);
+                if (actualWidth > 1040)
+                {
+                    var scale = 1040 / actualWidth;
+                    SetColumnWidth(sheet, "B", 13 * scale);
+                    SetColumnWidth(sheet, "C", 140 * scale);
+                    SetColumnWidth(sheet, "D", 70 * scale);
+                }
+            }
+            finally { ReleaseComObject(widths); ReleaseComObject(visibleColumns); ReleaseComObject(visibleRows); ReleaseComObject(table); }
         }
         dynamic original = sheet.Range[$"B2:D{rowsPerPage + 1}"];
         try
@@ -1224,7 +1309,10 @@ public static class ExcelPdfGenerationService
                 ReleaseComObject(answerCells);
             }
         }
-        if (reading)
+        double[]? adaptiveRowHeights = null;
+        if (request.Profile.UseAdaptiveGrammarPagination)
+            adaptiveRowHeights = MeasureAdaptiveGrammarRows(sheet, questions, includeAnswers);
+        else if (reading)
         {
             var outputStyles = new Dictionary<string, IReadOnlyList<WorkbookTextStyle>>(StringComparer.Ordinal);
             if (sourceTextStyles is not null)
@@ -1238,6 +1326,13 @@ public static class ExcelPdfGenerationService
                 }
             FitReadingColumn(sheet, "C", questionCount, rowHeight, readingQuestionFontSize, rowsPerPage, outputStyles);
             if (includeAnswers) FitReadingColumn(sheet, "D", questionCount, rowHeight, readingAnswerFontSize, rowsPerPage, outputStyles);
+        }
+        else if (request.Profile.Id == "step-up-30-fourth-basic-units")
+        {
+            // Measure each column independently; measuring a shared row can leave
+            // long questions clipped after its height is restored for printing.
+            FitReadingColumn(sheet, "C", questionCount, rowHeight, OriginalGrammarQuestionFontSize, rowsPerPage);
+            if (includeAnswers) FitReadingColumn(sheet, "D", questionCount, rowHeight, 18, rowsPerPage);
         }
         else
         {
@@ -1259,10 +1354,10 @@ public static class ExcelPdfGenerationService
             page.PrintTitleRows = "$1:$1";
             page.PrintTitleColumns = "";
             page.PrintArea = $"B1:D{questionCount + 1}";
-            if (standard)
+            if (standard || request.Profile.UseAdaptiveGrammarPagination)
             {
-                page.TopMargin = request.Profile.StandardTableTopMargin;
-                page.BottomMargin = 20;
+                page.TopMargin = request.Profile.UseAdaptiveGrammarPagination ? 42 : request.Profile.StandardTableTopMargin;
+                page.BottomMargin = request.Profile.UseAdaptiveGrammarPagination ? 24 : 20;
                 page.LeftMargin = 28;
                 page.RightMargin = 28;
                 page.HeaderMargin = 12;
@@ -1295,7 +1390,81 @@ public static class ExcelPdfGenerationService
         {
             ReleaseComObject(page);
         }
-        SetGrammarPageBreaks(sheet, questionCount, rowHeight, rowsPerPage);
+        if (adaptiveRowHeights is not null)
+        {
+            for (var index = 0; index < adaptiveRowHeights.Length; index++)
+            {
+                dynamic outputRow = sheet.Rows[index + 2];
+                try { outputRow.RowHeight = adaptiveRowHeights[index]; }
+                finally { ReleaseComObject(outputRow); }
+            }
+            foreach (var group in AdaptiveGrammarPagination.Plan(adaptiveRowHeights, Math.Min(rowsPerPage, 25)).Skip(1))
+            {
+                dynamic outputRow = sheet.Rows[group.StartIndex + 2];
+                try { outputRow.PageBreak = -4135; }
+                finally { ReleaseComObject(outputRow); }
+            }
+        }
+        else SetGrammarPageBreaks(sheet, questionCount, rowHeight, rowsPerPage);
+    }
+
+    private static double[] MeasureAdaptiveGrammarRows(dynamic sheet, IReadOnlyList<QuestionData> questions, bool includeAnswers)
+    {
+        var answerValues = new object[questions.Count, 1];
+        for (var index = 0; index < questions.Count; index++) answerValues[index, 0] = questions[index].Answer;
+        // Measure with the answers present on both sheets, so their page boundaries agree.
+        dynamic answerCells = sheet.Range[$"D2:D{questions.Count + 1}"];
+        dynamic body = sheet.Range[$"C2:D{questions.Count + 1}"];
+        dynamic font = body.Font;
+        dynamic rows = body.Rows;
+        try
+        {
+            font.Name = "Yu Gothic UI";
+            font.Size = 16; // At 50% print scale, keep approximately 8 pt text.
+            body.WrapText = true;
+            body.ShrinkToFit = false;
+            answerCells.NumberFormat = "@";
+            answerCells.Value2 = answerValues;
+            rows.AutoFit();
+            var heights = new double[questions.Count];
+            for (var index = 0; index < questions.Count; index++)
+            {
+                dynamic row = sheet.Rows[index + 2];
+                try
+                {
+                    var measured = Convert.ToDouble(row.RowHeight, CultureInfo.InvariantCulture);
+                    if (measured >= 400)
+                    {
+                        foreach (var column in new[] { "C", "D" })
+                        {
+                            dynamic cell = sheet.Range[$"{column}{index + 2}"];
+                            try
+                            {
+                                var text = Convert.ToString(cell.Value2, CultureInfo.InvariantCulture) ?? "";
+                                cell.NumberFormat = "@";
+                                cell.Value2 = text.Replace("\r", "", StringComparison.Ordinal).Replace("\n", "　", StringComparison.Ordinal);
+                            }
+                            finally { ReleaseComObject(cell); }
+                        }
+                        row.AutoFit();
+                        measured = Convert.ToDouble(row.RowHeight, CultureInfo.InvariantCulture);
+                    }
+                    if (measured >= 400)
+                        throw new InvalidOperationException($"問題番号{questions[index].Number}は文章が長く、読みやすい文字サイズでExcelの1行に収まりません。この問題は個別のレイアウト確認が必要です。");
+                    heights[index] = Math.Max(60, Math.Ceiling(measured) + 8);
+                }
+                finally { ReleaseComObject(row); }
+            }
+            return heights;
+        }
+        finally
+        {
+            if (!includeAnswers) answerCells.ClearContents();
+            ReleaseComObject(rows);
+            ReleaseComObject(font);
+            ReleaseComObject(body);
+            ReleaseComObject(answerCells);
+        }
     }
 
     private static void SetGrammarPageBreaks(dynamic sheet, int questionCount, double rowHeight, int rowsPerPage)

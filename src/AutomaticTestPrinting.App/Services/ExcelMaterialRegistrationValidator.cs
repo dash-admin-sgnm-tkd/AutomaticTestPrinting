@@ -44,6 +44,12 @@ public static class ExcelMaterialRegistrationValidator
         string workbookPath,
         ExcelTemplateProfile profile)
     {
+        if (profile.UseConfiguredQuestionTable)
+        {
+            var data = AutomaticTestPrinting.Core.Services.WorkbookQuestionTableAnalyzer.Analyze(workbookPath);
+            AutomaticTestPrinting.Core.Services.WorkbookQuestionTableAnalyzer.Validate(profile, data);
+            return new(true, data.Message + "。選択した印刷形式と組み合わせて利用できます。");
+        }
         object? excel = null;
         object? workbooks = null;
         object? workbook = null;

@@ -239,7 +239,7 @@
                                                                 <Border Margin="0,0,0,10" Padding="12" Background="White"
                                                                         BorderBrush="#D0D5DD" BorderThickness="1" CornerRadius="7">
                                                                     <StackPanel>
-                                                                        <CheckBox FontWeight="SemiBold" IsChecked="{Binding IsIncluded}">
+                                                                        <CheckBox FontWeight="SemiBold" IsChecked="{Binding IsIncluded}" IsEnabled="{Binding CanInclude}">
                                                                             <TextBlock Text="{Binding RequestHeading}" />
                                                                         </CheckBox>
                                                                         <Grid Margin="0,8,0,0">
@@ -282,10 +282,17 @@
                                                                                         <DataTrigger Binding="{Binding IsValid}" Value="True">
                                                                                             <Setter Property="Foreground" Value="#067647" />
                                                                                         </DataTrigger>
+                                                                                        <DataTrigger Binding="{Binding CanInclude}" Value="False">
+                                                                                            <Setter Property="Foreground" Value="#667085" />
+                                                                                        </DataTrigger>
                                                                                     </Style.Triggers>
                                                                                 </Style>
                                                                             </TextBlock.Style>
                                                                           </TextBlock>
+                                                                          <TextBlock Text="{Binding RequestDetailSummary}" Foreground="#667085" TextWrapping="Wrap" />
+                                                                          <TextBlock Text="{Binding MaterialNoteSummary}" Foreground="#667085" TextWrapping="Wrap" />
+                                                                          <TextBlock Text="教材の備考（派生語・穴埋め等。読み取り違いは修正できます）" Foreground="#667085" Margin="0,6,0,2" />
+                                                                          <TextBox Text="{Binding MaterialNotes, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding IsIncluded}" Padding="8,5" />
                                                                             <StackPanel Margin="0,8,0,0" IsEnabled="{Binding IsIncluded}">
                                                                                 <StackPanel.Style>
                                                                                     <Style TargetType="StackPanel">

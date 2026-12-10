@@ -26,7 +26,7 @@ public sealed class PdfGroupedCatalogTests
     public void NewMappingsKeepVerifiedPhysicalBoundsAndQuestionOnlyOutput()
     {
         var catalog=SharedMaterialCatalog.Load();
-        Assert.Equal(58,SharedMaterialCatalog.CreatePdfProfiles().Count(p=>!p.IsStageTest));
+        Assert.Equal(77,SharedMaterialCatalog.CreatePdfProfiles().Count(p=>!p.IsStageTest));
         foreach(var e in catalog.Items.Where(e=>e.Kind=="PDF"&&e.AutoEnabled))
         foreach(var q in e.Questions.Concat(e.PdfVariants.SelectMany(v=>v.Questions)))
         {

@@ -10,7 +10,7 @@ public static partial class ReportTextParser
         IReadOnlyList<RecognizedReportPage> pages)
     {
         var text = string.Join(Environment.NewLine, pages.Select(page => page.Text));
-        var testRequests = ReportTableExtractor.ExtractNormalTestRequests(pages);
+        var testRequests = ConfirmedReportInstructions.Apply(sourcePath, ReportTableExtractor.ExtractNormalTestRequests(pages));
         return new RecognizedReport(
             sourcePath,
             FindStudentName(text),
@@ -19,7 +19,7 @@ public static partial class ReportTextParser
             pages,
             testRequests,
             FindStageTestRequest(pages),
-            testRequests.Count == 0 && Compact(text).Contains("テスト作成依頼", StringComparison.Ordinal)
+            testRequests.Count == 0 && ReportTableExtractor.HasUnparsedRequestCells(pages)
                 ? "依頼欄がありますが、通常テストを読み取れませんでした（0件）。依頼なしとは判断せず、原本を確認してください。" : string.Empty);
     }
 
@@ -63,6 +63,9 @@ public static partial class ReportTextParser
         }
 
         var section = compact[marker..];
+        var table = StageTableRequestRegex().Match(section);
+        if (table.Success)
+            return $"段階突破：{table.Groups["subject"].Value}・{table.Groups["year"].Value}年度・第{table.Groups["round"].Value}回";
         var subject = StageSubjectRegex().Match(section);
         var details = StageDetailsRegex().Matches(section).LastOrDefault();
         if (!subject.Success || details is null)
@@ -83,6 +86,11 @@ public static partial class ReportTextParser
         var text = Compact(page.Text);
         if (!text.Contains("段階突破", StringComparison.Ordinal)) return null;
         var section = text[text.LastIndexOf("次回の内容", StringComparison.Ordinal)..];
+        var table = StageTableRequestRegex().Match(section);
+        if (table.Success)
+            return new NormalTestRequestCandidate(
+                $"段階突破 {table.Groups["subject"].Value} {table.Groups["year"].Value}年度 {table.Groups["level"].Value} 第{table.Groups["round"].Value}回",
+                "1-1", 1, page.PageNumber, RequiresReview: true);
         var subject = StageSubjectRegex().Match(section);
         var details = StageDetailsRegex().Matches(section).LastOrDefault();
         if (!subject.Success || details is null) return null;
@@ -100,6 +108,9 @@ public static partial class ReportTextParser
 
     [GeneratedRegex(@"(?:年度)?(20\d{2})(?:年度)?段階(.+?)回(\d{1,2})")]
     private static partial Regex StageDetailsRegex();
+
+    [GeneratedRegex(@"次回の内容科目段階年度回(?<subject>国語\((?:現代文|古文|漢文)\)|現代文|古文|漢文|英語|数学|物理|化学|生物|日本史|世界史|政治経済|地理|地学)(?<level>地方国公立|国公立|日大|MARCH|早慶|東大)(?<year>20\d{2})(?<round>\d{1,2})(?:$|[^\d])")]
+    private static partial Regex StageTableRequestRegex();
 
     [GeneratedRegex(@"\s+")]
     private static partial Regex WhitespaceRegex();

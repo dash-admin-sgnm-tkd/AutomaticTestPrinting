@@ -81,6 +81,15 @@ public sealed class ConfiguredQuestionTableReaderTests
     }
 
     [Fact]
+    public void ThemeRangeCountAllowsMultipleQuestionsFromOneTheme()
+    {
+        var profile = new ExcelTemplateProfile { SourceRangeColumn = "C", SourceRangeUsesPrefix = true,
+            RangeQuestionCounts = new Dictionary<int,int> { [13] = 15, [14] = 20, [15] = 18 } };
+        Assert.Equal(35, UnitQuestionRange.CandidateCount(profile, 13, 14));
+        Assert.Equal(0, UnitQuestionRange.CandidateCount(profile, 16, 20));
+    }
+
+    [Fact]
     public void DerivativeWordsKeepParentRangeAndReceiveDistinctPrintedNumbers()
     {
         object[,] values={{"乱数","番号","単語","訳"},{0d,1d,"create","作る"},{0d,1d,"creation","創造"},{0d,1d,"creation","創造"},{0d,2d,"follow","従う"}};

@@ -30,6 +30,11 @@ public static class ReportExcelAliases
         var file = entry.Files[0];
         var matches = file.Length == 0 ? [] : profiles.Where(profile => profile.WorkbookFileName.Length > 0 &&
             string.Equals(WithoutXlsm(profile.WorkbookFileName), WithoutXlsm(file), StringComparison.OrdinalIgnoreCase)).ToArray();
+        if (matches.Length > 1)
+        {
+            var named = ExcelMaterialNameMatcher.FindBestMatches(matches, name);
+            if (named.Count == 1) matches = [named[0]];
+        }
         if (matches.Length == 1)
         {
             if (matches[0].UseStandardQuestionTable)

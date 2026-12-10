@@ -11,6 +11,7 @@ public sealed record WorkbookRegistrationCandidate(
     string Message)
 {
     public string? SuggestedFormatId { get; init; }
+    public AutomaticTestPrinting.Core.Services.WorkbookQuestionTableAnalysis? QuestionTable { get; init; }
 }
 
 public sealed record WorkbookDiscoveryResult(

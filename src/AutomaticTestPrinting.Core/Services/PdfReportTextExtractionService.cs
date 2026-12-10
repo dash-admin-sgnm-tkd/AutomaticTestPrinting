@@ -53,7 +53,8 @@ public static class PdfReportTextExtractionService
         // A label-only or incomplete text layer must not hide the table visible in an image.
         if (compact.Contains("次回までの宿題", StringComparison.Ordinal))
             return compact.Contains("テスト作成依頼", StringComparison.Ordinal) &&
-                ReportTableExtractor.ExtractNormalTestRequests([page]).Count > 0;
+                (ReportTableExtractor.ExtractNormalTestRequests([page]).Count > 0 ||
+                 page.TableLines is { Count: > 0 } && !ReportTableExtractor.HasUnparsedRequestCells([page]));
         return true;
     }
 }

@@ -178,7 +178,7 @@ public partial class MaterialRegistrationWindow : Window
             var referenceProfile = (ExcelTemplateProfile)ReferenceProfileComboBox.SelectedItem;
             var validation = await ExcelMaterialRegistrationValidator.ValidateAsync(
                 WorkbookPathTextBox.Text,
-                referenceProfile);
+                newProfile);
             if (!validation.IsValid)
             {
                 MessageBox.Show(this, validation.Message, "Excelの形式を確認してください",
@@ -283,6 +283,13 @@ public partial class MaterialRegistrationWindow : Window
         }
 
         var uniqueSuffix = Guid.NewGuid().ToString("N")[..6];
+        var preserveUnitMapping = _editingProfile is not null && referenceProfile.Id == _editingProfile.Id &&
+            string.Equals(_editingProfile.WorkbookFileName, Path.GetFileName(workbookPath), StringComparison.OrdinalIgnoreCase);
+        if (_editingProfile?.VerifiedInputUnitRanges.Count > 0 && !preserveUnitMapping)
+        {
+            message = "この教材には検証済みの単元対応表があります。使用Excel・印刷形式を変更する場合は対応表の再確認が必要です。";
+            return false;
+        }
 
         profile = referenceProfile with
         {
@@ -290,7 +297,10 @@ public partial class MaterialRegistrationWindow : Window
             DisplayName = displayName,
             WorkbookNameKeyword = workbookKeyword,
             WorkbookFileName = Path.GetFileName(workbookPath),
-            VerifiedWorkbookSha256 = string.Empty,
+            VerifiedWorkbookSha256 = preserveUnitMapping && _editingProfile!.VerifiedInputUnitRanges.Count > 0 ? _editingProfile.VerifiedWorkbookSha256 : string.Empty,
+            VerifiedAlternativeWorkbooks = new Dictionary<string, string>(),
+            ChapterUnitQuestionRanges = new Dictionary<string, int[]>(),
+            VerifiedInputUnitRanges = preserveUnitMapping ? _editingProfile!.VerifiedInputUnitRanges : new Dictionary<int, int[]>(),
             UnavailableQuestionNumbers = [],
             AdditionalQuestionCounts = new Dictionary<int, int>(),
             RangeQuestionCounts = new Dictionary<int, int>(),
@@ -304,6 +314,22 @@ public partial class MaterialRegistrationWindow : Window
             HeaderTitle = _editingProfile is not null && referenceProfile.Id == _editingProfile.Id
                 ? _editingProfile.HeaderTitle : null
         };
+        try
+        {
+            var table = WorkbookQuestionTableAnalyzer.Analyze(workbookPath);
+            if (table.IsSupported && WorkbookQuestionTableAnalyzer.CanCombine(profile))
+                profile = WorkbookQuestionTableAnalyzer.Apply(profile, table);
+            else if (profile.UseConfiguredQuestionTable)
+            {
+                message = table.Message;
+                return false;
+            }
+        }
+        catch (Exception exception) when (exception is IOException or InvalidDataException or InvalidOperationException or System.Xml.XmlException)
+        {
+            message = $"問題リストの確認に失敗しました：{exception.Message}";
+            return false;
+        }
         return true;
     }
 

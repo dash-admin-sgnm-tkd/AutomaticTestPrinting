@@ -221,13 +221,16 @@ public partial class BulkMaterialRegistrationWindow : Window
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToArray();
             var uniqueSuffix = Guid.NewGuid().ToString("N")[..8];
-            result.Add(item.SelectedFormat.TemplateProfile with
+            var profile = item.SelectedFormat.TemplateProfile with
             {
                 Id = $"custom-{DateTime.UtcNow:yyyyMMddHHmmss}-{uniqueSuffix}",
                 DisplayName = displayName,
                 WorkbookNameKeyword = workbookStem,
                 WorkbookFileName = item.WorkbookFileName,
                 VerifiedWorkbookSha256 = string.Empty,
+                VerifiedAlternativeWorkbooks = new Dictionary<string, string>(),
+                ChapterUnitQuestionRanges = new Dictionary<string, int[]>(),
+                VerifiedInputUnitRanges = new Dictionary<int, int[]>(),
                 UnavailableQuestionNumbers = [],
                 AdditionalQuestionCounts = new Dictionary<int, int>(),
                 RangeQuestionCounts = new Dictionary<int, int>(),
@@ -236,7 +239,18 @@ public partial class BulkMaterialRegistrationWindow : Window
                 MaterialNameKeywords = keywords,
                 MaximumQuestionNumber = maximumQuestionNumber,
                 HeaderTitle = null
-            });
+            };
+            if (item.Candidate.QuestionTable is { IsSupported: true } table && WorkbookQuestionTableAnalyzer.CanCombine(profile))
+            {
+                try { profile = WorkbookQuestionTableAnalyzer.Apply(profile, table); }
+                catch (InvalidOperationException exception) { message = $"「{displayName}」：{exception.Message}"; return false; }
+            }
+            else if (profile.UseConfiguredQuestionTable)
+            {
+                message = $"「{displayName}」の問題リストを確認できません。従来の個別形式で確認してください。";
+                return false;
+            }
+            result.Add(profile);
         }
 
         profiles = result.ToArray();

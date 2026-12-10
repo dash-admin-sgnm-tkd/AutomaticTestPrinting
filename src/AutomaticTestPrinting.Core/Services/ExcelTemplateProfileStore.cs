@@ -233,14 +233,49 @@ public static class ExcelTemplateProfileStore
 
         foreach (var profile in configuration.Materials)
         {
+            if (profile.NamedQuestionRanges is null || profile.IncludedQuestionNumbers is null ||
+                ((profile.NamedQuestionRanges.Count > 0 || profile.IncludedQuestionNumbers.Count > 0) &&
+                 (profile.VerifiedWorkbookSha256.Length != 64 || !profile.VerifiedWorkbookSha256.All(Uri.IsHexDigit))) ||
+                profile.NamedQuestionRanges.Any(p => string.IsNullOrWhiteSpace(p.Key) || p.Value is null || p.Value.Length != 2 ||
+                    p.Value[0] < profile.MinimumQuestionNumber || p.Value[1] < p.Value[0] || p.Value[1] > profile.MaximumQuestionNumber) ||
+                profile.NamedQuestionRanges.Keys.Select(PdfMaterialProfileStore.NormalizeName).Distinct().Count() != profile.NamedQuestionRanges.Count ||
+                (profile.NamedQuestionRanges.Count > 0 && profile.VerifiedInputUnitRanges is { Count: > 0 }) ||
+                profile.IncludedQuestionNumbers.Any(n => n < profile.MinimumQuestionNumber || n > profile.MaximumQuestionNumber) ||
+                profile.IncludedQuestionNumbers.Distinct().Count() != profile.IncludedQuestionNumbers.Count ||
+                (profile.IncludedQuestionNumbers.Count > 0 && !profile.UseStandardQuestionTable))
+                return "名前付き範囲・出題対象番号と検証済みExcelの設定を確認してください。";
+            if (profile.VerticalJapaneseQuestionsPerPage is < 1 or > VerticalJapaneseQuestionLayout.MaximumColumns)
+                return "国語の縦書きレイアウトは1ページ1〜25問で指定してください。";
             if (!string.IsNullOrEmpty(profile.WorkbookFileName) &&
                 (profile.WorkbookFileName != Path.GetFileName(profile.WorkbookFileName) ||
                  profile.WorkbookFileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
                  !profile.WorkbookFileName.EndsWith(".xlsm", StringComparison.OrdinalIgnoreCase)))
                 return "使用Excelはパスではなく.xlsmのファイル名だけを指定してください。";
+            if (profile.VerifiedAlternativeWorkbooks is null || profile.VerifiedAlternativeWorkbooks.Any(pair =>
+                string.IsNullOrWhiteSpace(pair.Key) || pair.Key != Path.GetFileName(pair.Key) ||
+                !pair.Key.EndsWith(".xlsm", StringComparison.OrdinalIgnoreCase) || pair.Value is null ||
+                pair.Value.Length != 64 || !pair.Value.All(Uri.IsHexDigit)))
+                return "検証済みExcel候補のファイル名または内容照合値が正しくありません。";
             var name = string.IsNullOrWhiteSpace(profile.DisplayName)
                 ? profile.Id
                 : profile.DisplayName;
+            if (profile.VerifiedInputUnitRanges is null || (profile.VerifiedInputUnitRanges.Count > 0 &&
+                (profile.VerifiedWorkbookSha256.Length != 64 || !profile.VerifiedWorkbookSha256.All(Uri.IsHexDigit) ||
+                 profile.RangeUsesSectionMapping || profile.QuestionListUsesSectionNumbers || profile.SourceRangeColumn.Length > 0 ||
+                 profile.ChapterUnitQuestionRanges.Count > 0 ||
+                 profile.MaximumQuestionNumber > 100000 || profile.MinimumQuestionNumber < 1 ||
+                 profile.VerifiedInputUnitRanges.Count != profile.MaximumQuestionNumber - profile.MinimumQuestionNumber + 1 ||
+                 profile.VerifiedInputUnitRanges.Any(pair => pair.Key < profile.MinimumQuestionNumber || pair.Key > profile.MaximumQuestionNumber ||
+                    pair.Value is null || pair.Value.Length != 2 || pair.Value[0] < 1 || pair.Value[1] < pair.Value[0] || pair.Value[1] > 100000) ||
+                 profile.VerifiedInputUnitRanges.OrderBy(pair => pair.Key).Zip(profile.VerifiedInputUnitRanges.OrderBy(pair => pair.Key).Skip(1),
+                    (a,b) => a.Value[1]+1 != b.Value[0]).Any(invalid => invalid))))
+                return $"教材「{name}」の単元対応表と検証済みファイルの内容照合値を確認してください。";
+            if (profile.ChapterUnitQuestionRanges is null || profile.ChapterUnitQuestionRanges.Any(pair =>
+                pair.Value is null || pair.Value.Length != 2 || pair.Value[0] < 1 || pair.Value[1] < pair.Value[0] ||
+                pair.Value[1] > profile.MaximumQuestionNumber) ||
+                (profile.ChapterUnitQuestionRanges.Count > 0 && (profile.VerifiedWorkbookSha256.Length != 64 ||
+                    !profile.VerifiedWorkbookSha256.All(Uri.IsHexDigit))))
+                return $"教材「{name}」の章・単元対応表と検証済みファイルの内容照合値を確認してください。";
             if (string.IsNullOrWhiteSpace(profile.Id) ||
                 string.IsNullOrWhiteSpace(profile.DisplayName) ||
                 string.IsNullOrWhiteSpace(profile.WorkbookNameKeyword) ||
@@ -281,9 +316,13 @@ public static class ExcelTemplateProfileStore
             }
             if (profile.UsePortraitReadingLayout && profile.UseLandscapeReadingLayout)
                 return $"教材「{name}」の縦向き・横向きの指定が重複しています。";
-            if (profile.UseStandardQuestionTable && new[] { profile.SourceNumberColumn, profile.SourceQuestionColumn, profile.SourceAnswerColumn }
+            if ((profile.UseStandardQuestionTable || profile.UseConfiguredQuestionTable) && new[] { profile.SourceNumberColumn, profile.SourceQuestionColumn, profile.SourceAnswerColumn }
                 .Append(profile.SourceDisplayNumberColumn).Append(profile.SourceRangeColumn).Where(column => column.Length > 0).Any(column => column.Length != 1 || column[0] < 'A' || column[0] > 'H'))
                 return $"教材「{name}」の元データの列はA〜Hで指定してください。";
+            if (profile.UseConfiguredQuestionTable && (!WorkbookQuestionTableAnalyzer.CanCombine(profile) ||
+                profile.SourceNumberColumn == profile.SourceQuestionColumn || profile.SourceNumberColumn == profile.SourceAnswerColumn ||
+                profile.SourceQuestionColumn == profile.SourceAnswerColumn))
+                return $"教材「{name}」の共通リスト設定と印刷形式・番号単位が一致しません。";
             if (profile.UseStandardQuestionTable &&
                 (profile.SourceNumberColumn == profile.SourceQuestionColumn || profile.SourceNumberColumn == profile.SourceAnswerColumn ||
                  profile.SourceQuestionColumn == profile.SourceAnswerColumn || !double.IsFinite(profile.StandardTableTopMargin) ||

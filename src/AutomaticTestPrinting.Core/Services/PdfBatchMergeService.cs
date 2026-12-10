@@ -8,11 +8,15 @@ namespace AutomaticTestPrinting.Core.Services;
 public static class PdfBatchMergeService
 {
     public static ReportBatchPdfGenerationResult MergeByReport(
-        IReadOnlyList<GeneratedReportTest> generatedTests, string outputFolder, DateTimeOffset createdAt, bool duplex = false)
+        IReadOnlyList<GeneratedReportTest> generatedTests, string outputFolder, DateTimeOffset createdAt, bool duplex = true,
+        string? unprocessedListPdfPath = null, string? completedListPdfPath = null)
     {
         ArgumentNullException.ThrowIfNull(generatedTests);
         ArgumentException.ThrowIfNullOrWhiteSpace(outputFolder);
-        if (generatedTests.Count == 0) throw new ArgumentException("結合するテストがありません。", nameof(generatedTests));
+        if (generatedTests.Count == 0 && unprocessedListPdfPath is null && completedListPdfPath is null)
+            throw new ArgumentException("結合するテストがありません。", nameof(generatedTests));
+        if (unprocessedListPdfPath is not null) EnsureSourceExists(unprocessedListPdfPath);
+        if (completedListPdfPath is not null) EnsureSourceExists(completedListPdfPath);
         foreach (var test in generatedTests)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(test.SourceReportPath);
@@ -22,7 +26,9 @@ public static class PdfBatchMergeService
         // Keep report order and test order; never group solely by student or report filename.
         var reports = generatedTests.GroupBy(test => test.SourceReportPath, StringComparer.OrdinalIgnoreCase).ToArray();
         var paths = reports.SelectMany(report => report.Select(test => test.Pdf.ProblemPdfPath)
-            .Concat(report.Where(test => test.Pdf.AnswerPdfPath is not null).Select(test => test.Pdf.AnswerPdfPath!))).ToArray();
+            .Concat(report.Where(test => test.Pdf.AnswerPdfPath is not null).Select(test => test.Pdf.AnswerPdfPath!))).ToList();
+        if (unprocessedListPdfPath is not null) paths.Add(unprocessedListPdfPath);
+        if (completedListPdfPath is not null) paths.Insert(0, completedListPdfPath);
         var folder = Path.Combine(outputFolder, "一括印刷");
         Directory.CreateDirectory(folder);
         var suffix = createdAt.ToString("yyyyMMdd_HHmmssfff", CultureInfo.InvariantCulture);
