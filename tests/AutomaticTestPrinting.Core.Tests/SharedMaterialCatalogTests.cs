@@ -54,9 +54,9 @@ public sealed class SharedMaterialCatalogTests : IDisposable
         Assert.Equal("1zyqrPPx79dzabrmqYBpyu9dhYzB1QEmuRyZI7_Mfl3E", catalog.SourceSpreadsheetId);
         Assert.Equal("12l-B7SZw_QKWVJvo06Y_UIfYqrrJVtsd", catalog.SourceFolderId);
         Assert.Equal(92, original.Count(e => e.Kind == "Excel"));
-        Assert.Equal(114, catalog.Items.Count(e => e.Kind == "PDF"));
+        Assert.Equal(115, catalog.Items.Count(e => e.Kind == "PDF"));
         Assert.Equal(44, original.Count(e => e.Kind == "段階突破"));
-        Assert.Equal(63, catalog.Items.Count(e => e.Kind == "PDF" && e.AutoEnabled));
+        Assert.Equal(65, catalog.Items.Count(e => e.Kind == "PDF" && e.AutoEnabled));
         Assert.Equal(44, original.Count(e => e.Kind == "段階突破" && e.AutoEnabled));
         Assert.Equal(original.Length, original.Select(e => e.SourceFileId).Distinct().Count());
         Assert.All(original, e => {

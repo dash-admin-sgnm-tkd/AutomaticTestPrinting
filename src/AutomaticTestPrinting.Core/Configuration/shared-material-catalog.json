@@ -27984,16 +27984,426 @@
       "id": "report-pending-sixth-mark-kanbun",
       "kind": "PDF",
       "subject": "漢文",
-      "displayName": "マーク式基礎問題集 漢文（六訂版）",
-      "edition": "六訂版",
-      "fileNames": [],
+      "displayName": "マーク式基礎問題集 漢文（五訂版・六訂版依頼の代用）",
+      "edition": "五訂版",
+      "fileNames": [
+        "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf"
+      ],
       "aliases": [
-        "［六］マーク式基礎問題集漢文"
+        "［六］マーク式基礎問題集漢文",
+        "マーク式基礎問題集漢文6訂版",
+        "マーク式基礎問題集漢文六訂版",
+        "マーク式基礎問題集漢文（六訂版）",
+        "マーク式基礎問題集漢文（五訂版）",
+        "[五訂版]マーク式基礎問題集漢文"
       ],
       "sourceSheet": "実レポート追加調査",
-      "autoEnabled": false,
-      "questions": [],
-      "registrationReviewReason": "レポートは六訂版の指定ですが、教材フォルダーで確認できたのは五訂版と版表記なしのPDFです。六訂版の原本を追加し、ページ対応を登録してください。五訂版へは自動で置き換えません。"
+      "autoEnabled": true,
+      "questions": [
+        {
+          "number": 1,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "11-12",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 2,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "13-14",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 3,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "15-17",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 4,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "18-19",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 5,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "20-21",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 6,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "22-24",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 7,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "25-27",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 8,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "28-30",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 9,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "31-33",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 10,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "34-36",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 11,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "37-39",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 12,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "40-42",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 13,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "43-45",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 14,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "46-48",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 15,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "49-51",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 16,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "52-54",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        },
+        {
+          "number": 17,
+          "fileName": "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf",
+          "pages": "55-57",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 58
+        }
+      ],
+      "registrationReviewReason": "",
+      "notes": "利用者の指定により、六訂版の依頼も五訂版で代用する。長文第1〜17問のみ。第1問はPDF11ページから。先頭1〜10ページの小問は対象外。解答未収録。",
+      "verifiedPdfFileHashes": {
+        "★[五訂版]マーク式基礎問題集 漢文_20200803.pdf": "5858497a58f6d5898ee0b1515dd1880841491922316803ac4638819f3636d22a"
+      }
+    },
+    {
+      "id": "step-up-30-fourth-pdf-units",
+      "kind": "PDF",
+      "subject": "古文",
+      "displayName": "ステップアップノート30（四訂版・PDF・単元指定）",
+      "edition": "四訂版",
+      "fileNames": [
+        "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf"
+      ],
+      "aliases": [
+        "【四訂版】ステップアップノート30（PDF）",
+        "ステップアップノート30四訂版PDF"
+      ],
+      "sourceSheet": "実レポート追加調査",
+      "autoEnabled": true,
+      "notes": "四訂版PDFの単元1〜30を指定して単元単位で抽選する。Excelの小問抽選とは別登録。解答未収録。表紙は印刷しない。",
+      "questions": [
+        {
+          "number": 1,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "2-3",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 2,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "4-5",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 3,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "6-7",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 4,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "8",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 5,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "9",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 6,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "10-11",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 7,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "12",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 8,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "13",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 9,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "14",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 10,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "15",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 11,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "16",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 12,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "17",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 13,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "18",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 14,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "19",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 15,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "20",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 16,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "21",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 17,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "22",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 18,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "23",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 19,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "24",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 20,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "25",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 21,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "26",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 22,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "27",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 23,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "28",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 24,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "29-30",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 25,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "31",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 26,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "32",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 27,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "33",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 28,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "34",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 29,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "35",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        },
+        {
+          "number": 30,
+          "fileName": "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf",
+          "pages": "36-37",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 37
+        }
+      ],
+      "verifiedPdfFileHashes": {
+        "★[四訂版]ステップアップノート 30 古典文法基礎ドリル_20240916本部.pdf": "be88cb4644d28687ca584c463c98896391c8fe05db1f60da33bb8772c65ab04e"
+      }
     },
     {
       "id": "dekita-junior2-grammar",
