@@ -15,6 +15,8 @@ public static class TestAutomationPolicy
             .Any(alias => PdfMaterialProfileStore.NormalizeName(alias) == name)).ToArray();
         if (matches.Length > 0 && matches.All(item => item.Kind == "段階突破")) return null;
         var excluded = ExcludedSubjects.FirstOrDefault(value => subject.Contains(value, StringComparison.Ordinal))
+            // The report abbreviation identifies the biology PDF already present in the material folder.
+            ?? (name == "合格177問" ? "生物" : null)
             ?? ExcludedSubjects.FirstOrDefault(value => matches.Length > 0 && matches.All(item => item.Subject.Contains(value, StringComparison.Ordinal)))
             ?? (string.IsNullOrWhiteSpace(subject) && matches.Length == 0
                 ? ExcludedSubjects.FirstOrDefault(value => name.Contains(value, StringComparison.Ordinal)) : null);

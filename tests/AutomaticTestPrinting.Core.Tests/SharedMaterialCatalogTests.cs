@@ -11,6 +11,16 @@ public sealed class SharedMaterialCatalogTests : IDisposable
     private readonly string _folder = Path.Combine(Path.GetTempPath(), $"SharedCatalog-{Guid.NewGuid():N}");
 
     [Theory]
+    [InlineData("関正生のThe Rules英語長文問題集1入試基礎","shared-pdf-154")]
+    [InlineData("古文上達 基礎編 45","scoped-144LRFu2IbJN-r1qd85oKb93aDFJAzyAx")]
+    public void VerifiedReportNamesResolveToTheIntendedPdf(string name,string id)
+    {
+        var profile=Assert.Single(SharedMaterialCatalog.CreatePdfProfiles(),p=>p.Aliases.Append(p.DisplayName)
+            .Any(alias=>PdfMaterialProfileStore.NormalizeName(alias)==PdfMaterialProfileStore.NormalizeName(name)));
+        Assert.Equal(id,profile.Id);
+    }
+
+    [Theory]
     [InlineData("大学入試 英語長文プラス 速読トレーニング問題集",10,10,26,false)]
     [InlineData("船口の最強の現代文 記述トレーニング",7,7,11,false)]
     [InlineData("富井の古典文法をはじめからていねいに",29,58,11,true)]

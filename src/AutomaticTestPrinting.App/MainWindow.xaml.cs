@@ -156,6 +156,7 @@ public partial class MainWindow : Window
             _materialFolders.Add(folder);
         }
         OutputFolderTextBox.Text = settings.OutputFolder ?? string.Empty;
+        SettingsExpander.IsExpanded = _materialFolders.Count == 0 || string.IsNullOrWhiteSpace(OutputFolderTextBox.Text);
         UpdateStatus();
     }
 
@@ -348,7 +349,7 @@ public partial class MainWindow : Window
         var dialog = new OpenFileDialog
         {
             Title = "特訓レポートを選択",
-            Filter = "PDFファイル (*.pdf)|*.pdf",
+            Filter = "レポート (*.pdf;*.manabie.json)|*.pdf;*.manabie.json|PDFファイル (*.pdf)|*.pdf",
             Multiselect = true,
             CheckFileExists = true
         };
@@ -373,6 +374,19 @@ public partial class MainWindow : Window
         UpdateStatus();
     }
 
+    private async void ImportManabie_Click(object sender, RoutedEventArgs e)
+    {
+        if(_isBusy || _isChoosingWorkbook || _isAddingMaterialFolders)return;
+        var window=new ManabieImportWindow(ReportInboxFolderTextBox.Text){Owner=this};
+        window.ShowDialog();
+        if(!string.IsNullOrWhiteSpace(window.SelectedFolder))ReportInboxFolderTextBox.Text=window.SelectedFolder;
+        var added=ReportSelectionService.CreateDistinct(window.SavedPaths,_reports);
+        foreach(var report in added)_reports.Add(report);
+        if(added.Count>0)InvalidateRecognitionResults();
+        UpdateReportListState();UpdateStatus();
+        await SaveSettingsAsync();
+    }
+
     private async void LoadInboxReports_Click(object sender, RoutedEventArgs e)
     {
         var inboxFolder = ReportInboxFolderTextBox.Text;
@@ -386,6 +400,20 @@ public partial class MainWindow : Window
             return;
         }
 
+        // Import runs stay separate so reopening the app does not mix old weeks into a new run.
+        IReadOnlyList<string> batches;
+        try{batches=ManabieImportBatch.Find(inboxFolder);}
+        catch(Exception error) when(error is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this,"取り込みフォルダーを確認できませんでした。同期状態とフォルダーへのアクセスを確認してください。","フォルダーの確認");
+            return;
+        }
+        if(batches.Count>0)
+        {
+            var picker=new OpenFolderDialog{Title="読み込む取り込み回のフォルダーを選んでください",InitialDirectory=inboxFolder,FolderName=batches[0]};
+            if(picker.ShowDialog(this)!=true)return;
+            inboxFolder=picker.FolderName;
+        }
         var scanResult = ReportInboxService.Scan(inboxFolder, _reports);
         foreach (var report in scanResult.Reports)
         {
@@ -404,8 +432,8 @@ public partial class MainWindow : Window
         if (scanResult.Reports.Count == 0)
         {
             var message = scanResult.WaitingForSyncCount > 0
-                ? "同期中と思われるPDFがあります。数秒待ってからもう一度読み込んでください。"
-                : "新しいPDFはありませんでした。";
+                ? "同期中と思われるレポートがあります。数秒待ってからもう一度読み込んでください。"
+                : "追加できるレポートはありませんでした。";
             MessageBox.Show(this,
                 message,
                 "レポート受け取りフォルダー",
@@ -416,7 +444,7 @@ public partial class MainWindow : Window
 
         StatusText.Text = scanResult.WaitingForSyncCount > 0
             ? $"レポート {scanResult.Reports.Count}件を追加しました（同期待ち {scanResult.WaitingForSyncCount}件）"
-            : $"レポート {scanResult.Reports.Count}件をGoogle Driveから追加しました";
+            : $"レポート {scanResult.Reports.Count}件を「{Path.GetFileName(inboxFolder)}」から追加しました";
     }
 
     private void ClearReports_Click(object sender, RoutedEventArgs e)
@@ -479,8 +507,9 @@ public partial class MainWindow : Window
                 await concurrencyGate.WaitAsync();
                 try
                 {
-                    var service = new WindowsReportOcrService();
-                    var recognized = await service.RecognizeAsync(report.FullPath, progress);
+                    var recognized=ManabieDirectReport.IsFile(report.FullPath)
+                        ?await Task.Run(()=>ManabieDirectReport.Load(report.FullPath))
+                        :await new WindowsReportOcrService().RecognizeAsync(report.FullPath, progress);
                     return await Task.Run(() => RecognitionResultItem.Success(recognized, materialFolders, materialFiles));
                 }
                 catch (Exception exception)
@@ -527,6 +556,11 @@ public partial class MainWindow : Window
         finally
         {
             ValidateButton.IsEnabled = true;
+            if (_recognitionResults.Count > 0)
+            {
+                SettingsExpander.IsExpanded = false;
+                _ = Dispatcher.BeginInvoke(new Action(() => RecognitionResultsSection.BringIntoView()));
+            }
         }
     }
 
@@ -621,6 +655,7 @@ public partial class MainWindow : Window
         AttentionFilterButton.Content = _showOnlyNeedsAttention
             ? "すべて表示"
             : "要確認だけ表示";
+        UpdateWorkflowOverview();
     }
 
     private async void CreatePdfsButton_Click(object sender, RoutedEventArgs e)
@@ -799,6 +834,10 @@ public partial class MainWindow : Window
 
     private void OpenSourceReport_Click(object sender, RoutedEventArgs e)
     {
+        if(sender is FrameworkElement{Tag:string sourceUrl} && Uri.TryCreate(sourceUrl,UriKind.Absolute,out var uri) &&
+            uri.Scheme=="https" && uri.Host=="administration.manabie.net" &&
+            System.Text.RegularExpressions.Regex.IsMatch(uri.AbsolutePath,@"^/lesson/lesson_reports/[A-Za-z0-9]{15}(?:[A-Za-z0-9]{3})?/show$"))
+        {Process.Start(new ProcessStartInfo(uri.AbsoluteUri){UseShellExecute=true});return;}
         if (sender is not FrameworkElement { Tag: string sourcePath } || !File.Exists(sourcePath))
         {
             MessageBox.Show(this, "原本PDFが見つかりません。", "ファイルを開けません",
@@ -837,6 +876,8 @@ public partial class MainWindow : Window
     {
         EmptyReportsText.Visibility = _reports.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         ReportsList.Visibility = _reports.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+        SelectedReportsSummaryText.Text = $"選択中のレポート：{_reports.Count}件（クリックして一覧を確認）";
+        UpdateWorkflowOverview();
     }
 
     private void UpdateRecognitionResultState()
@@ -844,10 +885,12 @@ public partial class MainWindow : Window
         RecognitionResultsSection.Visibility = _recognitionResults.Count == 0
             ? Visibility.Collapsed
             : Visibility.Visible;
+        UpdateWorkflowOverview();
     }
 
     private void UpdatePdfGenerationState()
     {
+        SaveInstructionReviewButton.IsEnabled=_recognitionResults.Count>0;
         SaveSkippedLogButton.IsEnabled = GetSkippedLogEntries(DateTimeOffset.Now).Count > 0;
         SaveErrorLogButton.IsEnabled = GetCurrentErrorLogEntries(DateTimeOffset.Now).Count > 0;
         CreatePdfsButton.IsEnabled =
@@ -857,6 +900,45 @@ public partial class MainWindow : Window
             _recognitionResults.Count > 0 &&
             _recognitionResults.All(result => result.IsReady) &&
             _recognitionResults.Any(result => result.HasIncludedRequests);
+        UpdateWorkflowOverview();
+    }
+
+    private void UpdateWorkflowOverview()
+    {
+        var configured = _materialFolders.Count > 0 && !string.IsNullOrWhiteSpace(OutputFolderTextBox.Text);
+        SettingsSummaryText.Text = configured
+            ? $"教材フォルダー {_materialFolders.Count}か所・出力先設定済み ／ 変更するときだけ開く"
+            : "教材フォルダーと出力先を設定してください";
+        var attention = _recognitionResults.Count(result => result.NeedsAttention);
+        var ready = _recognitionResults.Count(result => !result.NeedsAttention && result.HasIncludedRequests);
+        var excluded = _recognitionResults.Count - attention - ready;
+        AttentionCountText.Text = $"要確認　{attention}件";
+        ReadyCountText.Text = $"準備OK　{ready}件";
+        ExcludedCountText.Text = $"対象外・依頼なし　{excluded}件";
+        NoAttentionText.Visibility = _showOnlyNeedsAttention && attention == 0 ? Visibility.Visible : Visibility.Collapsed;
+        ConfirmResultsCheckBox.Visibility = _recognitionResults.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        ReviewStepButton.IsEnabled = CreateStepButton.IsEnabled = _recognitionResults.Count > 0;
+        var step = _recognitionResults.Count == 0 ? 1 : CreatePdfsButton.IsEnabled || _batchPrintPdfPath is not null ? 3 : 2;
+        ImportStepButton.Style = (Style)FindResource(step == 1 ? "PrimaryButton" : "SecondaryButton");
+        ReviewStepButton.Style = (Style)FindResource(step == 2 ? "PrimaryButton" : "SecondaryButton");
+        CreateStepButton.Style = (Style)FindResource(step == 3 ? "PrimaryButton" : "SecondaryButton");
+        NextActionText.Text = !configured ? "フォルダー設定を開き、教材と出力先を指定してください。"
+            : _reports.Count == 0 ? "Manabieから取り込むか、保存済みのレポートを追加してください。"
+            : _recognitionResults.Count == 0 ? $"{_reports.Count}件を選択中です。「取り込んだ内容を読み取る」へ進んでください。"
+            : _batchPrintPdfPath is not null ? "作成した印刷用PDFを開き、内容を確認して印刷してください。"
+            : CreatePdfsButton.IsEnabled ? "作成の準備ができました。「印刷用PDFを作成」へ進んでください。"
+            : attention > 0 ? $"要確認のレポートが{attention}件あります。行を開いて確認・修正、またはスキップしてください。"
+            : ready == 0 ? "作成対象のテストがありません。対象の選択や依頼内容を確認してください。"
+            : "原本と教材名・範囲・問題数を照合し、下の確認チェックを入れてください。";
+    }
+
+    private void ImportStep_Click(object sender, RoutedEventArgs e) => ImportSection.BringIntoView();
+    private void ReviewStep_Click(object sender, RoutedEventArgs e) => RecognitionResultsSection.BringIntoView();
+    private void CreateStep_Click(object sender, RoutedEventArgs e) => ConfirmResultsCheckBox.Focus();
+    private void ShowSettings_Click(object sender, RoutedEventArgs e)
+    {
+        SettingsExpander.IsExpanded = !SettingsExpander.IsExpanded;
+        if (SettingsExpander.IsExpanded) SettingsSection.BringIntoView();
     }
 
     private void InvalidateRecognitionResults()
@@ -1204,6 +1286,10 @@ public partial class MainWindow : Window
     private void AddRecognitionResult(RecognitionResultItem result)
     {
         result.Edited += RecognitionResult_Edited;
+        result.PropertyChanged += (_, args) =>
+        {
+            if (args.PropertyName == nameof(RecognitionResultItem.NeedsAttention)) UpdateWorkflowOverview();
+        };
         _recognitionResults.Add(result);
     }
 
@@ -1221,8 +1307,9 @@ public partial class MainWindow : Window
             && !string.IsNullOrWhiteSpace(OutputFolderTextBox.Text);
 
         StatusText.Text = foldersSelected && _reports.Count > 0
-            ? $"準備確認できます：レポート {_reports.Count}件"
-            : "設定を確認してください";
+            ? $"レポート {_reports.Count}件を選択中"
+            : foldersSelected ? "レポートを取り込んでください" : "フォルダー設定を確認してください";
+        UpdateWorkflowOverview();
     }
 
     private static string? EmptyToNull(string value)

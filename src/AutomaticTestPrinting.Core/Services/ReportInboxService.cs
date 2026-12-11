@@ -24,9 +24,10 @@ public static class ReportInboxService
         {
             foreach (var path in Directory.EnumerateFiles(
                          inboxFolder,
-                         "*.pdf",
+                         "*",
                          SearchOption.TopDirectoryOnly))
             {
+                if(!path.EndsWith(".pdf",StringComparison.OrdinalIgnoreCase)&&!ManabieDirectReport.IsFile(path))continue;
                 if (IsReady(path, now))
                 {
                     readyPaths.Add(path);

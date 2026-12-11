@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.IO;
 using AutomaticTestPrinting.App.Services;
 using AutomaticTestPrinting.Core.Models;
+using AutomaticTestPrinting.Core.Services;
 
 namespace AutomaticTestPrinting.App.Models;
 
@@ -46,6 +47,13 @@ public sealed class RecognitionResultItem : INotifyPropertyChanged
     public event EventHandler? Edited;
 
     public string SourcePath { get; }
+    private string _teacherName="";
+    public string TeacherName {get=>_teacherName;set{_teacherName=value;PropertyChanged?.Invoke(this,new(nameof(TeacherName)));}}
+    public DateOnly? LessonDate {get;private init;}
+    public bool IsDirectSource {get;private init;}
+    private string? _sourceOpenTarget;
+    public string SourceOpenTarget {get=>_sourceOpenTarget??SourcePath;private init=>_sourceOpenTarget=value;}
+    public string SourceOpenLabel {get;private init;}="原本PDFを開く";
     public string FileName { get; }
     public string NormalTestSummary { get; }
     public string NormalTestReadWarning { get; private init; } = string.Empty;
@@ -145,14 +153,17 @@ public sealed class RecognitionResultItem : INotifyPropertyChanged
             string.Empty,
             string.Empty,
             string.Empty,
-            requests) { ShowStageTestSummary = report.StageTestRequest is null, NormalTestReadWarning = report.NormalTestReadWarning };
+            requests) { ShowStageTestSummary = report.StageTestRequest is null && report.StageTestRequests is null,
+                NormalTestReadWarning = report.NormalTestReadWarning,SourceOpenTarget=report.SourceUrl??report.SourcePath,
+                  SourceOpenLabel=report.SourceUrl is null?"原本PDFを開く":"Manabieで原本を開く",
+                  TeacherName=report.TeacherName,LessonDate=report.LessonDate,IsDirectSource=report.SourceUrl is not null };
     }
 
     public static RecognitionResultItem Failure(string sourcePath, Exception exception) => new(
         sourcePath,
         "読み取りに失敗しました",
         exception.Message,
-        "PDFを開けるか確認してください",
+        ManabieDirectReport.IsFile(sourcePath)?"Manabieから再取得するか、PDF取得に切り替えてください":"PDFを開けるか確認してください",
         string.Empty,
         true,
         exception.GetType().FullName ?? exception.GetType().Name,

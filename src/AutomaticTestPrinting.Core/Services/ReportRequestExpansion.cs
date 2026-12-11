@@ -70,7 +70,8 @@ public static class ReportRequestExpansion
             return [request with { Range = $"{firstNumber}-{lastNumber}", QuestionCount = lastNumber-firstNumber+1 }];
 
         if (Regex.IsMatch(family, @"[\[【]四(?:訂版)?[\]】]ステップアップノート30$") &&
-            Regex.IsMatch(text.Replace("/", "", StringComparison.Ordinal), @"^全範囲からExcelで([1-9]\d{0,2})(?:問|題)?[、,]助動詞の意味$", RegexOptions.IgnoreCase))
+            Regex.IsMatch(text.Replace("/", "", StringComparison.Ordinal), @"^(?:全範囲から)?Excelで([1-9]\d{0,2})(?:問|題)?[、,]助動詞の意味$", RegexOptions.IgnoreCase) &&
+            (text.StartsWith("全範囲から",StringComparison.Ordinal)||IsWholeRange(request.Range)||Compact(request.Range)=="1-30"))
         {
             var meaningCount = Regex.Match(text.Replace("/", "", StringComparison.Ordinal), @"で([1-9]\d{0,2})");
             if (Count(meaningCount.Groups[1].Value) is { } meaning)
@@ -92,12 +93,15 @@ public static class ReportRequestExpansion
             (variant.Groups[1].Value != "通常" || !family.Contains("派生語", StringComparison.Ordinal) && !family.Contains("穴埋め", StringComparison.Ordinal)))
             return [request with { QuestionCount = n, MaterialNotes = variant.Groups[1].Value == "通常" ? "" : variant.Groups[1].Value }];
 
-        var mixed = Regex.Match(text, @"^(派生語|通常)([1-9]\d{0,2})(?:問|題)?[、,/]?(派生語|通常)([1-9]\d{0,2})(?:問|題)?$");
-        if (mixed.Success && mixed.Groups[1].Value != mixed.Groups[3].Value && Supports(family, "派生語") &&
+        var mixed = Regex.Match(text, @"^(派生語|穴埋め|通常)([1-9]\d{0,2})(?:問|題)?[、,/]?(派生語|穴埋め|通常)([1-9]\d{0,2})(?:問|題)?$");
+        var firstKind=mixed.Groups[1].Value;
+        var secondKind=mixed.Groups[3].Value;
+        var mixedVariant=firstKind=="通常"?secondKind:secondKind=="通常"?firstKind:null;
+        if (mixed.Success && mixed.Groups[1].Value != mixed.Groups[3].Value && mixedVariant is not null && Supports(family, mixedVariant) &&
             !family.Contains("派生語", StringComparison.Ordinal) && !family.Contains("穴埋め", StringComparison.Ordinal) &&
-            (string.IsNullOrWhiteSpace(request.MaterialNotes) || Compact(request.MaterialNotes) == "派生語") && Count(mixed.Groups[2].Value) is { } a && Count(mixed.Groups[4].Value) is { } b)
-            return [request with { QuestionCount = a, MaterialNotes = mixed.Groups[1].Value == "通常" ? "" : "派生語" },
-                request with { QuestionCount = b, MaterialNotes = mixed.Groups[3].Value == "通常" ? "" : "派生語" }];
+            (string.IsNullOrWhiteSpace(request.MaterialNotes) || Compact(request.MaterialNotes) == mixedVariant) && Count(mixed.Groups[2].Value) is { } a && Count(mixed.Groups[4].Value) is { } b)
+            return [request with { QuestionCount = a, MaterialNotes = mixed.Groups[1].Value == "通常" ? "" : mixedVariant },
+                request with { QuestionCount = b, MaterialNotes = mixed.Groups[3].Value == "通常" ? "" : mixedVariant }];
         return [request];
     }
 

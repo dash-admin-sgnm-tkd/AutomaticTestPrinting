@@ -26,8 +26,14 @@ public static class PdfMaterialCatalog
             var name = PdfMaterialProfileStore.NormalizeName(request.MaterialName);
             var originalRange = request.Range;
             var combinedSteps = false;
+            var readingStageDefault = false;
             var matches = profiles.Where(profile => profile.Aliases.Append(profile.DisplayName)
                 .Any(alias => PdfMaterialProfileStore.NormalizeName(alias) == name)).ToArray();
+            if(matches.Length==0)
+            {
+                matches=EnglishStageTestDefault.FindReading(request.MaterialName,profiles).ToArray();
+                readingStageDefault=matches.Length>0;
+            }
             if (matches.Length == 0)
             {
                 var grouped = usesSharedCatalog ? SharedMaterialCatalog.Load().Items.FirstOrDefault(item =>
@@ -162,7 +168,8 @@ public static class PdfMaterialCatalog
                 ? $"PDF連携準備OK：指定範囲 {originalRange} の全{inRange.Length}{(profile.PrintWholeRange ? "章" : "区分")}のページを出力します。小問の抽選はしません。"
                 : request.UsePdfPageCount ? $"PDF連携準備OK：範囲 {originalRange} の{resolved.Length}ページから、物理的に{request.QuestionCount}ページを抽選します。"
                 : profile.IsStageTest
-                ? "段階突破PDF連携準備OK：全ページを作成します（問題・解答を分けません）"
+                ? (readingStageDefault?"英語の種類が未指定のため、同じ年度・段階・回の長文を使用します。\n":"")+
+                    "段階突破PDF連携準備OK：全ページを作成します（問題・解答を分けません）"
                 : $"PDF連携準備OK：範囲 {originalRange}／{request.QuestionCount}問（範囲から抽選）" +
                     (combinedSteps ? "／STEP1・STEP2の両方を抽選対象にします" : "") +
                     (profile.AllowSparseRanges ? "／PDFに未収録の項目番号は除外します" : ""), resolved,

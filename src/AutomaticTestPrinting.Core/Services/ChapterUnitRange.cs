@@ -9,8 +9,11 @@ public static partial class ChapterUnitRange
     public static (int Start, int End, string Label)? Resolve(ExcelTemplateProfile profile, string notes, int startUnit, int endUnit)
     {
         var match = ChapterRegex().Match(notes.Normalize(NormalizationForm.FormKC).Trim());
-        if (!match.Success || profile.ChapterUnitQuestionRanges.Count == 0) return null;
-        var chapter = int.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+        if (profile.ChapterUnitQuestionRanges.Count == 0) return null;
+        var notesKey=string.Concat(notes.Normalize(NormalizationForm.FormKC).Where(c=>!char.IsWhiteSpace(c)));
+        var rearrangement=PolarisSubquestionExpander.ExpansionId(profile)=="final-polaris-1" && notesKey=="整序ユニットごと";
+        if (!match.Success && !rearrangement) return null;
+        var chapter = rearrangement?2:int.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
         if (startUnit < 1 || endUnit < startUnit || (long)endUnit - startUnit > profile.ChapterUnitQuestionRanges.Count)
             throw new InvalidOperationException("Chapter内の単元番号の範囲を確認してください。");
         var first = 0;

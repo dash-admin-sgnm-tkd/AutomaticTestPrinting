@@ -14,39 +14,103 @@
         </Grid.RowDefinitions>
 
         <Border Grid.Row="0" Background="White" BorderBrush="#EAECF0" BorderThickness="0,0,0,1">
-            <Grid Margin="36,24">
+            <Grid Margin="24,18">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock FontSize="26" FontWeight="Bold" Text="確認テスト作成" />
+                    <TextBlock FontSize="24" FontWeight="Bold" Text="確認テスト作成" />
                     <TextBlock Margin="0,7,0,0" Foreground="{StaticResource MutedTextBrush}"
                                TextWrapping="Wrap"
-                               Text="レポートを読み込み、内容を確認してからテストを作成します。" />
+                               Text="レポートを取り込んで、内容を確認。最後に印刷用PDFを作成します。" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Margin="0,0,12,0" Style="{StaticResource SecondaryButton}"
-                            Click="PdfMaterials_Click" Content="PDF教材から作成" />
-                    <Button Margin="0,0,12,0" Style="{StaticResource SecondaryButton}"
-                            Click="SharedCatalog_Click" Content="教材カタログ" />
-                    <Button Style="{StaticResource SecondaryButton}" Click="RegisterPdfMaterial_Click" Content="PDF教材を登録" />
-                    <Border Visibility="Collapsed" VerticalAlignment="Center" Background="#ECFDF3"
-                            BorderBrush="#ABEFC6" BorderThickness="1" CornerRadius="12" Padding="12,5">
-                        <TextBlock Foreground="#067647" FontWeight="SemiBold" Text="初期設定" />
-                    </Border>
+                    <Button Margin="0,0,12,0" Style="{StaticResource SecondaryButton}" Click="ShowSettings_Click" Content="フォルダー設定" />
+                    <Menu Background="Transparent" VerticalAlignment="Center" Padding="4">
+                        <MenuItem Header="教材・その他 ▾" Padding="10,8">
+                            <MenuItem Header="教材カタログ" Click="SharedCatalog_Click"/>
+                            <MenuItem Header="PDF教材を登録" Click="RegisterPdfMaterial_Click"/>
+                            <Separator/>
+                            <MenuItem Header="レポートを使わずPDF教材から作成" Click="PdfMaterials_Click"/>
+                        </MenuItem>
+                    </Menu>
                 </StackPanel>
+                <UniformGrid Grid.Row="1" Grid.ColumnSpan="2" Columns="3" Margin="0,16,0,0">
+                    <Button x:Name="ImportStepButton" Content="1　レポートを取り込む" Click="ImportStep_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,6,0"/>
+                    <Button x:Name="ReviewStepButton" Content="2　内容を確認する" Click="ReviewStep_Click" Style="{StaticResource SecondaryButton}" Margin="3,0,3,0"/>
+                    <Button x:Name="CreateStepButton" Content="3　PDFを作成する" Click="CreateStep_Click" Style="{StaticResource SecondaryButton}" Margin="6,0,0,0"/>
+                </UniformGrid>
             </Grid>
         </Border>
 
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <StackPanel Margin="36,28,36,24">
-                <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}"
-                        BorderThickness="1" CornerRadius="10" Padding="26">
-                    <StackPanel>
-                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="1. フォルダーを設定" />
-                        <TextBlock Margin="0,6,0,20" Foreground="{StaticResource MutedTextBrush}"
-                                   Text="Google Driveのレポート受け取り先、教材、作成結果の保存先を指定してください。" />
+        <ScrollViewer x:Name="WorkflowScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="24,18,24,20">
+                <Border x:Name="ImportSection" Margin="0" Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock FontSize="18" FontWeight="SemiBold" Text="1. レポートを取り込む" />
+                            <TextBlock Margin="0,6,0,14" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap"
+                                       Text="Manabieから取得するか、保存済みのレポートを追加してください。" />
+                            <WrapPanel>
+                                <Button Margin="0,0,8,6" Style="{StaticResource PrimaryButton}" Click="ImportManabie_Click" Content="Manabieから取り込む" />
+                                <Button Margin="0,0,8,6" Style="{StaticResource SecondaryButton}" Click="LoadInboxReports_Click" Content="受け取りフォルダーから追加" />
+                                <Button Margin="0,0,8,6" Style="{StaticResource SecondaryButton}" Click="AddReports_Click" Content="ファイルを選んで追加" />
+                                <Button Margin="0,0,0,6" Style="{StaticResource SecondaryButton}" Click="ClearReports_Click" Content="選択をクリア" ToolTip="一覧から外します。保存されたファイルは削除しません。" />
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <Border Grid.Row="1" Margin="0,12,0,0" Background="#F9FAFB"
+                                BorderBrush="#EAECF0" BorderThickness="1" CornerRadius="7">
+                            <Expander x:Name="SelectedReportsExpander" Padding="10" IsExpanded="False" HorizontalContentAlignment="Stretch">
+                                <Expander.Header><TextBlock x:Name="SelectedReportsSummaryText" FontWeight="SemiBold" Text="選択中のレポート：0件"/></Expander.Header>
+                            <Grid>
+                                <TextBlock x:Name="EmptyReportsText" Padding="18,24" HorizontalAlignment="Center"
+                                           Foreground="{StaticResource MutedTextBrush}" Text="まだレポートが選択されていません" />
+                                <ListBox x:Name="ReportsList" Margin="8" MinHeight="100" MaxHeight="190"
+                                         Background="Transparent" BorderThickness="0" ItemsSource="{Binding Reports}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="6,5">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="34" Height="34" Background="#FEE4E2" CornerRadius="6">
+                                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                               Foreground="#B42318" FontWeight="Bold" FontSize="9" Text="{Binding KindLabel}" />
+                                                </Border>
+                                                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                                    <TextBlock FontWeight="SemiBold" Text="{Binding FileName}" />
+                                                    <TextBlock FontSize="12" Foreground="{StaticResource MutedTextBrush}"
+                                                               Text="{Binding FullPath}" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                            </Expander>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="SettingsSection" Margin="0,16,0,0" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1" CornerRadius="10" Padding="18">
+                    <Expander x:Name="SettingsExpander" IsExpanded="False" HorizontalContentAlignment="Stretch">
+                        <Expander.Header>
+                            <StackPanel><TextBlock FontSize="15" FontWeight="SemiBold" Text="フォルダー設定"/>
+                                <TextBlock x:Name="SettingsSummaryText" Margin="0,3,0,0" Foreground="{StaticResource MutedTextBrush}" Text="最初に教材と保存先を設定してください" TextWrapping="Wrap"/></StackPanel>
+                        </Expander.Header>
+                    <StackPanel Margin="0,18,0,0">
+                        <TextBlock Margin="0,0,0,16" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap"
+                                   Text="設定は次回も引き継がれます。保存先や教材の場所を変えるときに開いてください。" />
                         <TextBlock FontWeight="SemiBold" Text="レポート受け取りフォルダー（Google Drive）" />
                         <Grid Margin="0,8,0,16">
                             <Grid.ColumnDefinitions>
@@ -103,78 +167,19 @@
                                     Click="BrowseOutputFolder_Click" Content="フォルダーを選択" />
                         </Grid>
                     </StackPanel>
-                </Border>
-
-                <Border Margin="0,20,0,0" Background="{StaticResource SurfaceBrush}"
-                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10" Padding="26">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel>
-                                <TextBlock FontSize="18" FontWeight="SemiBold" Text="2. レポートを選択" />
-                                <TextBlock Margin="0,6,0,0" Foreground="{StaticResource MutedTextBrush}"
-                                           Text="PDFは複数選択できます。手書き部分は読み取り対象にしません。" />
-                            </StackPanel>
-                            <Button Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center"
-                                    Style="{StaticResource PrimaryButton}" Click="LoadInboxReports_Click"
-                                    Content="Google Driveから読込" />
-                            <Button Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center"
-                                    Style="{StaticResource SecondaryButton}" Click="AddReports_Click" Content="PDFを追加" />
-                            <Button Grid.Column="3" Margin="8,0,0,0" VerticalAlignment="Center"
-                                    Style="{StaticResource SecondaryButton}" Click="ClearReports_Click" Content="すべて外す" />
-                        </Grid>
-
-                        <Border Grid.Row="1" Margin="0,20,0,0" Background="#F9FAFB"
-                                BorderBrush="#EAECF0" BorderThickness="1" CornerRadius="7">
-                            <Grid>
-                                <TextBlock x:Name="EmptyReportsText" Padding="18,24" HorizontalAlignment="Center"
-                                           Foreground="{StaticResource MutedTextBrush}" Text="まだレポートが選択されていません" />
-                                <ListBox x:Name="ReportsList" Margin="8" MinHeight="100" MaxHeight="190"
-                                         Background="Transparent" BorderThickness="0" ItemsSource="{Binding Reports}">
-                                    <ListBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <Grid Margin="6,5">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <Border Width="34" Height="34" Background="#FEE4E2" CornerRadius="6">
-                                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                               Foreground="#B42318" FontWeight="Bold" Text="PDF" />
-                                                </Border>
-                                                <StackPanel Grid.Column="1" Margin="12,0,0,0">
-                                                    <TextBlock FontWeight="SemiBold" Text="{Binding FileName}" />
-                                                    <TextBlock FontSize="12" Foreground="{StaticResource MutedTextBrush}"
-                                                               Text="{Binding FullPath}" TextTrimming="CharacterEllipsis" />
-                                                </StackPanel>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ListBox.ItemTemplate>
-                                </ListBox>
-                            </Grid>
-                        </Border>
-                    </Grid>
+                    </Expander>
                 </Border>
 
                 <Border x:Name="RecognitionResultsSection" Margin="0,20,0,0"
                         Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}"
-                        BorderThickness="1" CornerRadius="10" Padding="26">
+                        BorderThickness="1" CornerRadius="10" Padding="20">
                     <StackPanel>
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <TextBlock FontSize="18" FontWeight="SemiBold" Text="3. 読み取り結果を確認" />
+                            <TextBlock FontSize="18" FontWeight="SemiBold" Text="2. 内容を確認する" />
                             <WrapPanel Grid.Row="1" Margin="0,10,0,0">
                                 <Button Style="{StaticResource SecondaryButton}"
                                         Click="SkipInvalidRequests_Click" Content="エラー・未対応を一括スキップ" />
@@ -189,10 +194,19 @@
                                 <Button x:Name="SaveErrorLogButton" Margin="8,0,0,0"
                                         Style="{StaticResource SecondaryButton}" IsEnabled="False"
                                         Click="SaveErrorLogButton_Click" Content="エラー一覧を保存" />
+                                <Button x:Name="SaveInstructionReviewButton" Margin="8,0,0,0"
+                                        Style="{StaticResource SecondaryButton}" IsEnabled="False"
+                                        Click="SaveInstructionReview_Click" Content="講師別の指示確認一覧" ToolTip="担当講師名で指示の確認対象を集計します。代理入力など、実際の作成者は原本と照合してください。" />
                             </WrapPanel>
                         </Grid>
+                        <WrapPanel Margin="0,14,0,0">
+                            <Border Background="#FEF3F2" Padding="12,7" CornerRadius="6" Margin="0,0,8,6"><TextBlock x:Name="AttentionCountText" Foreground="#B42318" FontWeight="SemiBold"/></Border>
+                            <Border Background="#ECFDF3" Padding="12,7" CornerRadius="6" Margin="0,0,8,6"><TextBlock x:Name="ReadyCountText" Foreground="#067647" FontWeight="SemiBold"/></Border>
+                            <Border Background="#F2F4F7" Padding="12,7" CornerRadius="6" Margin="0,0,8,6"><TextBlock x:Name="ExcludedCountText" Foreground="#475467"/></Border>
+                        </WrapPanel>
                         <TextBlock Margin="0,6,0,18" Foreground="{StaticResource MutedTextBrush}"
                                    Text="レポートの行をクリックすると、原本の表示や読み取り結果の修正ができます。" />
+                        <TextBlock x:Name="NoAttentionText" Visibility="Collapsed" Margin="0,0,0,14" Foreground="#067647" Text="要確認のレポートはありません。「すべて表示」で全件を確認できます。" TextWrapping="Wrap"/>
                         <ItemsControl ItemsSource="{Binding RecognitionResultsView}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -211,13 +225,15 @@
                                                     <TextBox Margin="0,5,12,0" Padding="8,6" FontSize="15" FontWeight="SemiBold"
                                                              IsEnabled="{Binding IsIncluded}"
                                                              Text="{Binding StudentName, UpdateSourceTrigger=PropertyChanged}" />
+                                                    <TextBlock Margin="0,12,12,0" Text="担当講師" FontSize="12" FontWeight="SemiBold"/>
+                                                    <TextBox Margin="0,5,12,0" Padding="8,6" Text="{Binding TeacherName,UpdateSourceTrigger=LostFocus}" ToolTip="Manabieの担当講師名です。未取得や代理入力の場合は、作成者を確認して入力・修正できます。"/>
                                                     <TextBlock Margin="0,5,12,0" FontSize="12"
                                                                Foreground="{StaticResource MutedTextBrush}"
                                                                Text="{Binding FileName}" TextWrapping="Wrap" />
                                                     <Button Margin="0,10,12,0" HorizontalAlignment="Left"
                                                             Style="{StaticResource SecondaryButton}"
-                                                            Tag="{Binding SourcePath}" Click="OpenSourceReport_Click"
-                                                            Content="原本PDFを開く" />
+                                                            Tag="{Binding SourceOpenTarget}" Click="OpenSourceReport_Click"
+                                                            Content="{Binding SourceOpenLabel}" />
                                                 </StackPanel>
                                                 <StackPanel Grid.Column="1">
                                                     <TextBlock FontWeight="SemiBold" Text="{Binding NormalTestSummary}" />
@@ -409,9 +425,10 @@
             </StackPanel>
         </ScrollViewer>
 
-        <Border Grid.Row="2" Background="White" BorderBrush="#EAECF0" BorderThickness="0,1,0,0">
-            <Grid Margin="36,18">
+        <Border x:Name="CreateSection" Grid.Row="2" Background="White" BorderBrush="#EAECF0" BorderThickness="0,1,0,0">
+            <Grid Margin="24,14">
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
@@ -420,27 +437,25 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock x:Name="StatusText" FontWeight="SemiBold" Text="設定を確認してください" />
-                    <TextBlock Margin="0,3,0,0" FontSize="12" Foreground="{StaticResource MutedTextBrush}"
-                               Text="確認後に個別PDFと一括印刷用PDFを作成できます。" />
+                    <TextBlock x:Name="StatusText" FontWeight="SemiBold" Text="設定を確認してください" TextWrapping="Wrap" Margin="0,0,16,0" />
+                    <TextBlock x:Name="NextActionText" Margin="0,4,16,0" FontSize="12" Foreground="{StaticResource MutedTextBrush}"
+                               TextWrapping="Wrap" Text="まずはレポートを取り込んでください。" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <CheckBox x:Name="ConfirmResultsCheckBox" Margin="0,0,14,0"
-                              VerticalAlignment="Center"
-                              Checked="ConfirmResultsCheckBox_Changed"
-                              Unchecked="ConfirmResultsCheckBox_Changed"
-                              Content="原本と読み取り結果を確認しました" />
                     <Button x:Name="ValidateButton" MinWidth="170"
                             Style="{StaticResource SecondaryButton}" Click="ValidateButton_Click"
-                            Content="レポートを読み取る" />
-                    <Button x:Name="CreatePdfsButton" Margin="10,0,0,0" MinWidth="190"
+                            Content="取り込んだ内容を読み取る" />
+                    <Button x:Name="CreatePdfsButton" Margin="10,0,0,0" MinWidth="170"
                             Style="{StaticResource PrimaryButton}" Click="CreatePdfsButton_Click"
-                            IsEnabled="False" Content="一括PDFを作成" />
+                            IsEnabled="False" Content="印刷用PDFを作成" />
                 </StackPanel>
-                <StackPanel x:Name="BatchPdfActionsPanel" Grid.Row="1" Grid.ColumnSpan="2"
-                            Margin="0,12,0,0" HorizontalAlignment="Right" Orientation="Horizontal"
+                <CheckBox x:Name="ConfirmResultsCheckBox" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,10,0,0"
+                          Checked="ConfirmResultsCheckBox_Changed" Unchecked="ConfirmResultsCheckBox_Changed"
+                          Content="原本と教材名・範囲・問題数を確認しました" />
+                <StackPanel x:Name="BatchPdfActionsPanel" Grid.Row="2" Grid.ColumnSpan="2"
+                            Margin="0,12,0,0" HorizontalAlignment="Right"
                             Visibility="Collapsed">
-                    <TextBlock Margin="0,0,12,0" VerticalAlignment="Center"
+                    <TextBlock Margin="0,0,0,6" TextWrapping="Wrap"
                                Foreground="{StaticResource MutedTextBrush}"
                                Text="レポートごとに問題 → 解答の順です。印刷前に確認してください" />
                     <Button x:Name="OpenBatchPrintPdfButton" MinWidth="200"

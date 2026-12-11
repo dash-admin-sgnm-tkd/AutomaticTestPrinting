@@ -16,7 +16,7 @@ public static class ReportSelectionService
 
         foreach (var candidate in candidates)
         {
-            if (!string.Equals(Path.GetExtension(candidate), ".pdf", StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(Path.GetExtension(candidate), ".pdf", StringComparison.OrdinalIgnoreCase) && !ManabieDirectReport.IsFile(candidate))
             {
                 continue;
             }

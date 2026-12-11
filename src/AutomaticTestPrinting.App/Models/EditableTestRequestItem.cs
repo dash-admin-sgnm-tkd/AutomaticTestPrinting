@@ -26,6 +26,8 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
     public string? PolicyExclusionReason { get; private set; }
     public bool CanInclude => PolicyExclusionReason is null;
     public string OriginalRequestDetails { get; }
+    public NormalTestRequestCandidate OriginalCandidate { get; }
+    public string InitialInstructionReviewReason { get; }
     public string RequestDetailSummary => string.IsNullOrWhiteSpace(OriginalRequestDetails) ? "" : $"依頼欄の原文：{OriginalRequestDetails}";
     public string OriginalMaterialNotes { get; }
     public string MaterialNotes { get => _materialNotes; set => SetField(ref _materialNotes, value); }
@@ -38,6 +40,7 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
         MaterialFileSnapshot? files = null)
     {
         _materialFolders = materialFolders;
+        OriginalCandidate=request;
         _subject = request.Subject;
         _printEntirePdfRange = request.PrintEntirePdfRange;
         _usePdfPageCount = request.UsePdfPageCount;
@@ -52,6 +55,7 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
         (_startNumber, _endNumber) = SplitRange(request.Range);
         _questionCount = request.QuestionCount > 0 ? request.QuestionCount.ToString(CultureInfo.CurrentCulture) : string.Empty;
         Revalidate(files: files);
+        InitialInstructionReviewReason=ReportInstructionReview.GetReason(request.Range,_questionCount,request.RequestDetails,IsValid,PolicyExclusionReason is not null,ValidationMessage);
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;

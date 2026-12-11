@@ -77,6 +77,23 @@ public sealed class ReportRequestExpansionTests
         Assert.Equal(["派生語",""],rows.Select(r=>r.MaterialNotes));Assert.All(rows,r=>Assert.Equal(25,r.QuestionCount));
     }
     [Fact]
+    public void SplitsNormalAndGapFillRequestsWithoutLosingTheirSource()
+    {
+        var request=Request("【新版】速読英熟語 改訂版","1-74","通常25\n穴埋め25");
+        var rows=ReportRequestExpansion.Expand(request);
+        Assert.Equal(["","穴埋め"],rows.Select(r=>r.MaterialNotes));
+        Assert.All(rows,r=>{Assert.Equal(25,r.QuestionCount);Assert.Equal("1-74",r.Range);Assert.Equal(request.RequestDetails,r.RequestDetails);});
+        Assert.Equal(0,Assert.Single(ReportRequestExpansion.Expand(request with{MaterialName="ターゲット1900"})).QuestionCount);
+    }
+    [Fact]
+    public void ShortAuxiliaryMeaningInstructionIsScopedToTheWholeSpecifiedBook()
+    {
+        var source=Request("【四訂版】ステップアップノート30","1-30","Excelで15、助動詞の意味");
+        var row=Assert.Single(ReportRequestExpansion.Expand(source));
+        Assert.Equal(15,row.QuestionCount);Assert.Equal("全範囲",row.Range);Assert.Contains("助動詞の意味",row.MaterialName);
+        Assert.Equal(0,Assert.Single(ReportRequestExpansion.Expand(source with{Range="1-10"})).QuestionCount);
+    }
+    [Fact]
     public void SplitsKanjiWritingAndMeaningForTheExplicitEdition()
     {
         var rows=ReportRequestExpansion.Expand(Request("［四］漢字マスター1800(書きB)","321-480","書き50/意味15"));

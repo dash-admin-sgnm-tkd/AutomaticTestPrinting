@@ -1,0 +1,65 @@
+<Window x:Class="AutomaticTestPrinting.App.ManabieImportWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:wv="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+ Title="Manabieからレポートを取得" Width="1360" Height="900" MinWidth="1050" MinHeight="680"
+ WindowStartupLocation="CenterOwner" Background="#F2F4F7" Loaded="Window_Loaded" Closing="Window_Closing">
+ <Grid Margin="20">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock x:Name="HeadingText" Text="Manabieからレポートを取得" FontSize="24" FontWeight="Bold"/>
+   <TextBlock x:Name="InstructionsText" Margin="0,6,0,12" TextWrapping="Wrap" Text="① 下の画面でログイン → ② 期間を選んで一覧を確認 → ③ 選んだ指導簿を取り込み。パスワードはこのアプリでは入力・記録しません。"/>
+  </StackPanel>
+  <StackPanel Grid.Row="1" Margin="0,0,0,12">
+   <CheckBox x:Name="DirectCheck" IsChecked="True" Checked="ImportMode_Changed" Unchecked="ImportMode_Changed" Margin="0,0,0,10"
+     Content="テスト依頼を直接取り込む（PDFの文字読み取り不要）"/>
+   <WrapPanel VerticalAlignment="Center">
+    <TextBlock Text="特訓日" VerticalAlignment="Center" Margin="0,0,8,0"/>
+    <DatePicker x:Name="FromDate" Width="140"/><TextBlock Text=" ～ " VerticalAlignment="Center"/>
+    <DatePicker x:Name="ToDate" Width="140"/>
+    <Button x:Name="ScanButton" Content="期間内の一覧を確認" Click="Scan_Click" Padding="12,7" Margin="12,0,8,0" IsEnabled="False"/>
+    <Button x:Name="HomeButton" Content="ログイン・指導簿一覧へ" Click="Home_Click" Padding="12,7"/>
+    <CheckBox x:Name="ForceCheck" Content="取得済みも再取得（別名で保存）" VerticalAlignment="Center" Margin="14,0,0,0"/>
+   </WrapPanel>
+   <DockPanel x:Name="SaveFolderPanel" Margin="0,10,0,0">
+    <Button x:Name="FolderButton" DockPanel.Dock="Right" Content="保存先を選ぶ" Click="Folder_Click" Padding="12,5" Margin="10,0,0,0"/>
+    <TextBox x:Name="FolderText" IsReadOnly="True" Padding="8,5" ToolTip="この中に、対象期間と取得日時を付けたフォルダーを自動で作ります。"/>
+   </DockPanel>
+   <TextBlock x:Name="SaveFolderHint" Margin="0,5,0,0" Foreground="#667085" Text="選んだ保存先の中に、取り込みごとのフォルダーを作ります。レポート・取得結果CSVをまとめて保存します。" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Grid Grid.Row="2">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="430"/></Grid.ColumnDefinitions>
+   <Border BorderBrush="#D0D5DD" BorderThickness="1" Background="White">
+    <wv:WebView2 x:Name="Browser"/>
+   </Border>
+   <DockPanel Grid.Column="1" Margin="12,0,0,0">
+    <StackPanel DockPanel.Dock="Top">
+     <TextBlock Text="取得するレポート" FontSize="17" FontWeight="SemiBold"/>
+     <TextBlock Margin="0,5,0,8" Text="提出済みのみ。対象外にするものはチェックを外してください。" TextWrapping="Wrap"/>
+    </StackPanel>
+    <DataGrid x:Name="ReportGrid" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+      Background="White" HeadersVisibility="Column" SelectionMode="Single">
+     <DataGrid.Columns>
+      <DataGridCheckBoxColumn Header="取得" Binding="{Binding IsSelected,UpdateSourceTrigger=PropertyChanged}" Width="42"/>
+      <DataGridTextColumn Header="特訓日" Binding="{Binding Date}" IsReadOnly="True" Width="82"/>
+      <DataGridTextColumn Header="指導簿" Binding="{Binding ReportId}" IsReadOnly="True" Width="95"/>
+      <DataGridTextColumn Header="担当講師" Binding="{Binding TeacherName}" IsReadOnly="True" Width="100"/>
+      <DataGridTextColumn Header="状態" Binding="{Binding Status}" IsReadOnly="True" Width="*">
+       <DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="ToolTip" Value="{Binding Error}"/></Style></DataGridTextColumn.ElementStyle>
+      </DataGridTextColumn>
+     </DataGrid.Columns>
+    </DataGrid>
+   </DockPanel>
+  </Grid>
+  <StackPanel Grid.Row="3" Margin="0,12,0,0">
+   <ProgressBar x:Name="Progress" Height="5" IsIndeterminate="False"/>
+   <DockPanel Margin="0,8,0,0">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0">
+     <Button x:Name="CancelButton" Content="中止" Click="Cancel_Click" Padding="16,9" IsEnabled="False" Margin="0,0,8,0"/>
+     <Button x:Name="ImportButton" Content="選択した依頼を取り込む" Click="Import_Click" Padding="16,9" IsEnabled="False"/>
+    </StackPanel>
+    <TextBlock x:Name="StatusText" Text="ブラウザを準備しています…" VerticalAlignment="Center" TextWrapping="Wrap"/>
+   </DockPanel>
+  </StackPanel>
+ </Grid>
+</Window>

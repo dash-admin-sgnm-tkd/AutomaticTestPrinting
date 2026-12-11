@@ -20,3 +20,10 @@ outputs/
 *.xlsm
 *.xlsx
 *.pdf
+*.manabie.json
+.manabie-import-history.json
+.manabie-direct-history.json
+manabie-teachers.json
+ManabieBrowser/
+*.csv
+tmp/

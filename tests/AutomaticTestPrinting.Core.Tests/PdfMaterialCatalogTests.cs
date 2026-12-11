@@ -10,6 +10,18 @@ public sealed class PdfMaterialCatalogTests : IDisposable
     private readonly string _folder = Path.Combine(Path.GetTempPath(), $"AutomaticTestPrinting-PdfCatalog-{Guid.NewGuid():N}");
 
     [Fact]
+    public void UnqualifiedEnglishStageUsesReadingAndExplicitGrammarKeepsGrammar()
+    {
+        var readingPath=CreatePdf("reading.pdf",2);var grammarPath=CreatePdf("grammar.pdf",1);
+        var reading=new PdfMaterialProfile("reading","段階突破 英語(長文) 2021年度 日大 第2回",[],[new(1,"reading.pdf","")],true);
+        var grammar=new PdfMaterialProfile("grammar","段階突破 英語(文法) 2021年度 日大 第2回",[],[new(1,"grammar.pdf","")],true);
+        var generic=PdfMaterialCatalog.Prepare(new("段階突破 英語 日大 2021年度 第2回","1-1",1,1,true),[_folder],[reading,grammar]);
+        Assert.True(generic.IsValid,generic.Message);Assert.Equal(readingPath,Assert.Single(generic.Questions!).Path);Assert.Contains("長文",generic.Message);
+        var explicitGrammar=PdfMaterialCatalog.Prepare(new(grammar.DisplayName,"1-1",1,1,true),[_folder],[reading,grammar]);
+        Assert.True(explicitGrammar.IsValid,explicitGrammar.Message);Assert.Equal(grammarPath,Assert.Single(explicitGrammar.Questions!).Path);
+    }
+
+    [Fact]
     public void Prepare_OnlyExplicitSparseProfilesSkipUnprintedItemNumbers()
     {
         CreatePdf("sparse.pdf", 2);

@@ -8,15 +8,18 @@ public sealed record RecognizedReport(
     IReadOnlyList<RecognizedReportPage> Pages,
     IReadOnlyList<NormalTestRequestCandidate>? NormalTestRequests = null,
     NormalTestRequestCandidate? StageTestRequest = null,
-    string NormalTestReadWarning = "")
+    string NormalTestReadWarning = "",
+    IReadOnlyList<NormalTestRequestCandidate>? StageTestRequests = null,
+    string? SourceUrl = null,
+    string TeacherName = "", DateOnly? LessonDate = null)
 {
     public string FileName => Path.GetFileName(SourcePath);
 
-    public string OrientationSummary => string.Join("／", Pages.Select(page => page.ExtractionMethod).Distinct()) + "：" + (Pages.Any(page => page.RotationDegrees == 180)
+    public string OrientationSummary => SourceUrl is not null ? "Manabie画面から直接取得（生徒名は特訓名から取得・内容確認）" : string.Join("／", Pages.Select(page => page.ExtractionMethod).Distinct()) + "：" + (Pages.Any(page => page.RotationDegrees == 180)
         ? "上下逆のページを自動補正しました"
         : "向きの補正はありません");
 
-    public IReadOnlyList<NormalTestRequestCandidate> TestRequests => StageTestRequest is null
+    public IReadOnlyList<NormalTestRequestCandidate> TestRequests => StageTestRequests is not null ? [.. NormalTestRequests ?? [], .. StageTestRequests] : StageTestRequest is null
         ? NormalTestRequests ?? []
         : [.. NormalTestRequests ?? [], StageTestRequest];
 }
