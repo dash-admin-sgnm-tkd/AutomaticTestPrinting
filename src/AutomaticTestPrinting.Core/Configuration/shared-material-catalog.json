@@ -29361,6 +29361,438 @@
       "fileNames": [],
       "sourceSheet": "実レポート追加調査",
       "autoEnabled": false
+    },
+    {
+      "id": "super-lecture-grammar-errors-revised-pdf",
+      "kind": "PDF",
+      "subject": "英語",
+      "edition": "改訂版",
+      "displayName": "スーパー講義 英文法・語法 正誤問題（改訂版・大問指定）",
+      "fileNames": [
+        "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf"
+      ],
+      "aliases": [
+        "スーパー講義正誤問題",
+        "スーパー講義 英文法・語法 正誤問題",
+        "[改訂版]スーパー講義 英文法・語法 正誤問題",
+        "スーパー講義正誤問題改訂版"
+      ],
+      "sourceSheet": "実レポート追加調査",
+      "autoEnabled": true,
+      "notes": "原本35ページを確認。見出しの大問番号1〜51で範囲を指定し、問題数は抽選する大問数。大問内の小問抽選ではない。同じページの隣接大問は含めて出力し、ページをまたぐ大問は末尾まで含める。解答未収録。",
+      "questions": [
+        {
+          "number": 1,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "1-2",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 2,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "2",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 3,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "3",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 4,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "4",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 5,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "4",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 6,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "5",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 7,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "5",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 8,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "6",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 9,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "6",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 10,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "7",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 11,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "7",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 12,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "8",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 13,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "8",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 14,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "9",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 15,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "10",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 16,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "11",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 17,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "12",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 18,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "13",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 19,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "13-14",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 20,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "14",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 21,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "15",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 22,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "16",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 23,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "16-17",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 24,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "17",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 25,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "18",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 26,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "18",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 27,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "19",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 28,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "19",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 29,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "20",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 30,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "20",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 31,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "21-22",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 32,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "22",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 33,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "23",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 34,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "23-24",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 35,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "24",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 36,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "25",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 37,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "25",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 38,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "26",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 39,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "26-27",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 40,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "27-29",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 41,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "29",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 42,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "30",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 43,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "30",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 44,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "31",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 45,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "32",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 46,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "32-33",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 47,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "33",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 48,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "34",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 49,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "34",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 50,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "35",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        },
+        {
+          "number": 51,
+          "fileName": "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf",
+          "pages": "35",
+          "answerFileName": "",
+          "answerPages": "",
+          "expectedPageCount": 35
+        }
+      ],
+      "verifiedPdfFileHashes": {
+        "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf": "099a9acb36f24e88e5c07a62b930ccc0a5386c65149ad6b99e8c1e7ece9a2b28"
+      }
     }
   ]
 }

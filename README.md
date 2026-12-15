@@ -4,7 +4,7 @@
 
 ## ダウンロード
 
-[v0.4.1 実地試験版](https://github.com/dash-admin-sgnm-tkd/AutomaticTestPrinting/releases/tag/v0.4.1) のAssetsから `AutomaticTestPrinting-v0.4.1-win-x64.zip` をダウンロードしてください。旧版を閉じて、ZIPを新しいフォルダーへすべて展開し、`AutomaticTestPrinting.App.exe` を起動します。CodeのDownload ZIPは開発用ソースです。
+[v0.4.2 実地試験版](https://github.com/dash-admin-sgnm-tkd/AutomaticTestPrinting/releases/tag/v0.4.2) のAssetsから `AutomaticTestPrinting-v0.4.2-win-x64.zip` をダウンロードしてください。旧版を閉じて、ZIPを新しいフォルダーへすべて展開し、`AutomaticTestPrinting.App.exe` を起動します。CodeのDownload ZIPは開発用ソースです。
 
 ## 現在の範囲
 
