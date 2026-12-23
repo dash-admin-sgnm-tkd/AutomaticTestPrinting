@@ -31296,6 +31296,270 @@
           }
         }
       ]
+    },
+    {
+      "id": "verified-lead-excel-lead-light-chemistry-normal",
+      "kind": "Excel",
+      "subject": "化学",
+      "displayName": "リードLightノート 化学",
+      "edition": "新課程",
+      "fileNames": [
+        "[新課程](Let's try・CLEAR・編末)リードLightノート化学_20231014本部.xlsm"
+      ],
+      "aliases": [
+        "リードLightノート 化学",
+        "[新課程](Let's try・CLEAR・編末)リードLightノート化学_20231014本部",
+        "[新課程](Let's try・CLEAR・編末)リードLightノート化学_20231014本部"
+      ],
+      "sourceSheet": "化学",
+      "sourceRow": 14,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑦化学\\リードLightノート 化学\\[新課程](Let's try・CLEAR・編末)リードLightノート化学_20231014本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-339、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-lead-light-chemistry-check",
+      "kind": "Excel",
+      "subject": "化学",
+      "displayName": "リードLightノート 化学 基礎CHECK",
+      "edition": "新課程",
+      "fileNames": [
+        "[新課程](基礎CHECK)リードLightノート化学_20231014本部.xlsm"
+      ],
+      "aliases": [
+        "リードLightノート 化学 基礎CHECK",
+        "[新課程](基礎CHECK)リードLightノート化学_20231014本部",
+        "[新課程](基礎CHECK)リードLightノート化学_20231014本部"
+      ],
+      "sourceSheet": "化学",
+      "sourceRow": 14,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑦化学\\リードLightノート 化学\\[新課程](基礎CHECK)リードLightノート化学_20231014本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-131、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-lead-light-biology-examples",
+      "kind": "Excel",
+      "subject": "生物",
+      "displayName": "リードLightノート 生物 例題",
+      "edition": "新課程",
+      "fileNames": [
+        "★[新課程](例題)リードLightノート生物_20240207本部.xlsm"
+      ],
+      "aliases": [
+        "リードLightノート 生物 例題",
+        "★[新課程](例題)リードLightノート生物_20240207本部",
+        "[新課程](例題)リードLightノート生物_20240207本部"
+      ],
+      "sourceSheet": "生物",
+      "sourceRow": 10,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑧生物\\リードLightノート 生物\\★[新課程](例題)リードLightノート生物_20240207本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-19、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-lead-light-biology-basic-examples",
+      "kind": "Excel",
+      "subject": "生物",
+      "displayName": "リードLightノート 生物基礎 例題",
+      "edition": "新課程",
+      "fileNames": [
+        "★[新課程](例題)リードLightノート生物基礎_20240123本部.xlsm"
+      ],
+      "aliases": [
+        "リードLightノート 生物基礎 例題",
+        "★[新課程](例題)リードLightノート生物基礎_20240123本部",
+        "[新課程](例題)リードLightノート生物基礎_20240123本部"
+      ],
+      "sourceSheet": "生物",
+      "sourceRow": 10,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑧生物\\リードLightノート 生物基礎\\★[新課程](例題)リードLightノート生物基礎_20240123本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-10、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-lead-light-biology-normal",
+      "kind": "Excel",
+      "subject": "生物",
+      "displayName": "リードLightノート 生物",
+      "edition": "新課程",
+      "fileNames": [
+        "★[新課程](基本・総合・巻末)リードLightノート生物_20240207本部.xlsm"
+      ],
+      "aliases": [
+        "リードLightノート 生物",
+        "★[新課程](基本・総合・巻末)リードLightノート生物_20240207本部",
+        "[新課程](基本・総合・巻末)リードLightノート生物_20240207本部"
+      ],
+      "sourceSheet": "生物",
+      "sourceRow": 10,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑧生物\\リードLightノート 生物\\★[新課程](基本・総合・巻末)リードLightノート生物_20240207本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-253、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-lead-light-biology-basic-normal",
+      "kind": "Excel",
+      "subject": "生物",
+      "displayName": "リードLightノート 生物基礎",
+      "edition": "新課程",
+      "fileNames": [
+        "★[新課程](基本・総合・巻末)リードLightノート生物基礎_20240123本部.xlsm"
+      ],
+      "aliases": [
+        "リードLightノート 生物基礎",
+        "★[新課程](基本・総合・巻末)リードLightノート生物基礎_20240123本部",
+        "[新課程](基本・総合・巻末)リードLightノート生物基礎_20240123本部"
+      ],
+      "sourceSheet": "生物",
+      "sourceRow": 10,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑧生物\\リードLightノート 生物基礎\\★[新課程](基本・総合・巻末)リードLightノート生物基礎_20240123本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-157、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-lead-light-biology-check",
+      "kind": "Excel",
+      "subject": "生物",
+      "displayName": "リードLightノート 生物 用語CHECK",
+      "edition": "新課程",
+      "fileNames": [
+        "★[新課程](用語CHECK)リードLightノート生物_20240207本部.xlsm"
+      ],
+      "aliases": [
+        "リードLightノート 生物 用語CHECK",
+        "★[新課程](用語CHECK)リードLightノート生物_20240207本部",
+        "[新課程](用語CHECK)リードLightノート生物_20240207本部"
+      ],
+      "sourceSheet": "生物",
+      "sourceRow": 10,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑧生物\\リードLightノート 生物\\★[新課程](用語CHECK)リードLightノート生物_20240207本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-173、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-batch-26b8f78c88f23e22",
+      "kind": "Excel",
+      "subject": "生物",
+      "displayName": "リードLightノート 生物基礎 用語CHECK",
+      "edition": "新課程",
+      "fileNames": [
+        "★[新課程](用語CHECK)リードLightノート生物基礎_20240123本部.xlsm"
+      ],
+      "aliases": [
+        "リードLightノート 生物基礎 用語CHECK",
+        "★[新課程](用語CHECK)リードLightノート生物基礎_20240123本部",
+        "[新課程](用語CHECK)リードLightノート生物基礎_20240123本部"
+      ],
+      "sourceSheet": "生物",
+      "sourceRow": 10,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑧生物\\リードLightノート 生物基礎\\★[新課程](用語CHECK)リードLightノート生物基礎_20240123本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-75、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-lead-light-chemistry-basic-normal-fourth",
+      "kind": "Excel",
+      "subject": "化学",
+      "displayName": "四訂版 リードLightノート 化学基礎",
+      "edition": "四訂版",
+      "fileNames": [
+        "【四訂版】(Let's try)リードLightノート化学基礎_20220824本部.xlsm"
+      ],
+      "aliases": [
+        "四訂版 リードLightノート 化学基礎",
+        "【四訂版】(Let's try)リードLightノート化学基礎_20220824本部",
+        "【四訂版】(Let's try)リードLightノート化学基礎_20220824本部"
+      ],
+      "sourceSheet": "化学",
+      "sourceRow": 14,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑦化学\\リードLightノート 化学基礎\\旧課程\\【四訂版】(Let's try)リードLightノート化学基礎_20220824本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-177、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-batch-0a8c4f20e0b070b8",
+      "kind": "Excel",
+      "subject": "化学",
+      "displayName": "四訂版 リードLightノート 化学基礎 基礎CHECK",
+      "edition": "四訂版",
+      "fileNames": [
+        "【四訂版】(基礎CHECK)リードLightノート化学基礎_20220824本部.xlsm"
+      ],
+      "aliases": [
+        "四訂版 リードLightノート 化学基礎 基礎CHECK",
+        "【四訂版】(基礎CHECK)リードLightノート化学基礎_20220824本部",
+        "【四訂版】(基礎CHECK)リードLightノート化学基礎_20220824本部"
+      ],
+      "sourceSheet": "化学",
+      "sourceRow": 14,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑦化学\\リードLightノート 化学基礎\\旧課程\\【四訂版】(基礎CHECK)リードLightノート化学基礎_20220824本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-70、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-batch-4e036371809bf8f3",
+      "kind": "Excel",
+      "subject": "化学",
+      "displayName": "リードLightノート 化学基礎 基礎CHECK",
+      "edition": "新課程",
+      "fileNames": [
+        "【新課程】(基礎CHECK)リードLightノート化学基礎_20220817本部.xlsm"
+      ],
+      "aliases": [
+        "リードLightノート 化学基礎 基礎CHECK",
+        "【新課程】(基礎CHECK)リードLightノート化学基礎_20220817本部",
+        "【新課程】(基礎CHECK)リードLightノート化学基礎_20220817本部"
+      ],
+      "sourceSheet": "化学",
+      "sourceRow": 14,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑦化学\\リードLightノート 化学基礎\\【新課程】(基礎CHECK)リードLightノート化学基礎_20220817本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-69、上限100問。5問/ページ。図版は冊子を参照。"
+    },
+    {
+      "id": "verified-lead-excel-lead-light-chemistry-basic-normal",
+      "kind": "Excel",
+      "subject": "化学",
+      "displayName": "リードLightノート 化学基礎",
+      "edition": "新課程",
+      "fileNames": [
+        "【新課程】リードLightノート化学基礎_20220817本部.xlsm"
+      ],
+      "aliases": [
+        "リードLightノート 化学基礎",
+        "【新課程】リードLightノート化学基礎_20220817本部",
+        "【新課程】リードLightノート化学基礎_20220817本部"
+      ],
+      "sourceSheet": "化学",
+      "sourceRow": 14,
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "sourceRelativePath": "⑦化学\\リードLightノート 化学基礎\\【新課程】リードLightノート化学基礎_20220817本部.xlsm",
+      "autoEnabled": false,
+      "questions": [],
+      "notes": "通常テストの科目除外の例外として許可。原本Excel照合済みの作成設定を内蔵しています。登録Excel通し番号1-187、上限100問。5問/ページ。図版は冊子を参照。"
     }
   ]
 }

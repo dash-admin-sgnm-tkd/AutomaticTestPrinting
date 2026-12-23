@@ -20,6 +20,9 @@ public static class TestAutomationPolicy
             ?? ExcludedSubjects.FirstOrDefault(value => matches.Length > 0 && matches.All(item => item.Subject.Contains(value, StringComparison.Ordinal)))
             ?? (string.IsNullOrWhiteSpace(subject) && matches.Length == 0
                 ? ExcludedSubjects.FirstOrDefault(value => name.Contains(value, StringComparison.Ordinal)) : null);
-        return excluded is null ? null : $"自動作成対象外：{excluded}の通常テストは作成しません（段階突破テストは対象です）。";
+        if (excluded is "化学" or "生物" && (LeadLightScience.IsMaterial(materialName, excluded) ||
+            matches.Length > 0 && matches.All(item => LeadLightScience.IsMaterial(item.DisplayName, excluded))))
+            return null;
+        return excluded is null ? null : $"自動作成対象外：{excluded}の通常テストは作成しません（段階突破テスト、および化学・生物のリードLightノートを除きます）。";
     }
 }

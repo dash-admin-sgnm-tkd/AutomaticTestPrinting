@@ -4,7 +4,7 @@
 
 ## ダウンロード
 
-[v0.4.3 実地試験版](https://github.com/dash-admin-sgnm-tkd/AutomaticTestPrinting/releases/tag/v0.4.3) のAssetsから `AutomaticTestPrinting-v0.4.3-win-x64.zip` をダウンロードしてください。旧版を閉じて、ZIPを新しいフォルダーへすべて展開し、`AutomaticTestPrinting.App.exe` を起動します。CodeのDownload ZIPは開発用ソースです。
+[v0.4.4 実地試験版](https://github.com/dash-admin-sgnm-tkd/AutomaticTestPrinting/releases/tag/v0.4.4) のAssetsから `AutomaticTestPrinting-v0.4.4-win-x64.zip` をダウンロードしてください。旧版を閉じて、ZIPを新しいフォルダーへすべて展開し、`AutomaticTestPrinting.App.exe` を起動します。CodeのDownload ZIPは開発用ソースです。
 
 初回設定から印刷までの手順は、同梱の [はじめての使い方](docs/確認テスト作成_はじめての使い方.pdf) を参照してください。アプリの「教材・その他」からマニュアルと教材別入力ルールを開けます。
 

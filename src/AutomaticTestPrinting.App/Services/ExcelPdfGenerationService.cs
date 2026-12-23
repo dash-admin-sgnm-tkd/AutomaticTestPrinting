@@ -1311,7 +1311,8 @@ public static class ExcelPdfGenerationService
         }
         double[]? adaptiveRowHeights = null;
         if (request.Profile.UseAdaptiveGrammarPagination)
-            adaptiveRowHeights = MeasureAdaptiveGrammarRows(sheet, questions, includeAnswers);
+            adaptiveRowHeights = MeasureAdaptiveGrammarRows(sheet, questions, includeAnswers,
+                request.Profile.WorkbookFileName.Contains("リードLightノート生物", StringComparison.Ordinal));
         else if (reading)
         {
             var outputStyles = new Dictionary<string, IReadOnlyList<WorkbookTextStyle>>(StringComparer.Ordinal);
@@ -1408,7 +1409,8 @@ public static class ExcelPdfGenerationService
         else SetGrammarPageBreaks(sheet, questionCount, rowHeight, rowsPerPage);
     }
 
-    private static double[] MeasureAdaptiveGrammarRows(dynamic sheet, IReadOnlyList<QuestionData> questions, bool includeAnswers)
+    private static double[] MeasureAdaptiveGrammarRows(dynamic sheet, IReadOnlyList<QuestionData> questions, bool includeAnswers,
+        bool allowScienceFontAdjustment = false)
     {
         var answerValues = new object[questions.Count, 1];
         for (var index = 0; index < questions.Count; index++) answerValues[index, 0] = questions[index].Answer;
@@ -1448,6 +1450,25 @@ public static class ExcelPdfGenerationService
                         }
                         row.AutoFit();
                         measured = Convert.ToDouble(row.RowHeight, CultureInfo.InvariantCulture);
+                    }
+                    if (measured >= 400 && allowScienceFontAdjustment)
+                    {
+                        // Biology paragraphs can exceed Excel's single-row height limit.
+                        // Keep the existing adaptive pagination, reducing only an unusually
+                        // long question's font rather than shrinking every question on the page.
+                        dynamic cells = sheet.Range[$"C{index + 2}:D{index + 2}"];
+                        dynamic cellFont = cells.Font;
+                        try
+                        {
+                            foreach (var size in new[] { 14, 12 })
+                            {
+                                cellFont.Size = size;
+                                row.AutoFit();
+                                measured = Convert.ToDouble(row.RowHeight, CultureInfo.InvariantCulture);
+                                if (measured < 400) break;
+                            }
+                        }
+                        finally { ReleaseComObject(cellFont); ReleaseComObject(cells); }
                     }
                     if (measured >= 400)
                         throw new InvalidOperationException($"問題番号{questions[index].Number}は文章が長く、読みやすい文字サイズでExcelの1行に収まりません。この問題は個別のレイアウト確認が必要です。");

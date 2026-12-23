@@ -9,6 +9,8 @@ from reportlab.lib.colors import HexColor, white
 from reportlab.lib.pagesizes import A4
 
 root=Path(__file__).resolve().parents[1]
+import xml.etree.ElementTree as ET
+version=ET.parse(root/'Directory.Build.props').findtext('./PropertyGroup/Version')
 pdfmetrics.registerFont(TTFont('JP',r'C:/Windows/Fonts/meiryo.ttc',subfontIndex=0))
 pdfmetrics.registerFont(TTFont('JPBold',r'C:/Windows/Fonts/meiryob.ttc',subfontIndex=0))
 pdfmetrics.registerFontFamily('JP',normal='JP',bold='JPBold',italic='JP',boldItalic='JPBold')
@@ -27,7 +29,7 @@ def p(s,style='body'): return Paragraph(fmt(s),styles[style])
 source=(root/'docs/確認テスト作成_はじめての使い方.md').read_text(encoding='utf-8')
 sections=re.split(r'^## ',source,flags=re.M)[1:]
 story=[Spacer(1,22),p('確認テスト作成<br/>はじめての使い方'.replace('<br/>','\n'),'title'),
-       p('Windows 11 / Excel 2021 64bit　　v0.4.3'),Spacer(1,18)]
+       p(f'Windows 11 / Excel 2021 64bit　　v{version}'),Spacer(1,18)]
 for no,title,body in [('01','レポートを取り込む','Manabieから取得するか、保存済みのレポートを選びます。'),
                        ('02','内容を確認する','教材・範囲・問題数を原本と照合し、必要なところだけ直します。'),
                        ('03','PDFを作って印刷する','作成結果の一覧と本文を確認してから、校舎のプリンターで印刷します。')]:
@@ -35,7 +37,7 @@ for no,title,body in [('01','レポートを取り込む','Manabieから取得�
     t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),HexColor('#eff5ff')),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),6),('VALIGN',(0,0),(-1,-1),'TOP')]))
     story.extend([t,Spacer(1,15)])
 story.extend([Spacer(1,12),p('毎回の確認：原本 → 読み取り結果 → 作成したPDF → 印刷した紙','h3'),
-              p('このアプリは印刷用PDFを作成します。プリンターへの印刷はPDFを開いて行います。数学・物理・化学・生物の通常テストは対象外、段階突破テストは対象です。'),
+              p('このアプリは印刷用PDFを作成します。印刷はPDFを開いて行います。数学・物理・化学・生物の通常テストは原則対象外ですが、化学・生物のリードLightノートは対象です。段階突破は全科目対象です。'),
               p('初回は「1. 初回の準備」から。設定済みなら「2. レポートを取り込む」から進めてください。')])
 for sec in sections:
     heading,*lines=sec.splitlines()
@@ -63,7 +65,7 @@ out=root/'docs/確認テスト作成_はじめての使い方.pdf'
 def footer(c,doc):
     c.setStrokeColor(HexColor('#d7e0ee'));c.line(50,40,545,40)
     c.setFont('JP',8);c.setFillColor(HexColor('#667085'))
-    c.drawString(50,25,'確認テスト作成 / はじめての使い方 / v0.4.3')
+    c.drawString(50,25,f'確認テスト作成 / はじめての使い方 / v{version}')
     c.drawRightString(545,25,str(doc.page))
 doc=SimpleDocTemplate(str(out),pagesize=A4,leftMargin=50,rightMargin=50,topMargin=42,bottomMargin=55,
     title='確認テスト作成 はじめての使い方',author='確認テスト自動作成')

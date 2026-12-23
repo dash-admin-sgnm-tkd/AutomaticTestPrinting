@@ -93,7 +93,7 @@ public sealed class SharedMaterialCatalogTests : IDisposable
         var catalog = SharedMaterialCatalog.Load();
         var added = catalog.Items.Where(e => e.SourceSheet == "Excel").ToArray();
         Assert.Equal(84, added.Length);
-        Assert.Equal(177, catalog.Items.Count(e => e.Kind == "Excel"));
+        Assert.Equal(189, catalog.Items.Count(e => e.Kind == "Excel"));
         Assert.Equal(10, added.Count(e => !string.IsNullOrWhiteSpace(e.RegistrationReviewReason)));
         Assert.Equal(103, catalog.Items.Count(e => e.SourceSheet == "Excel" || e.Notes.Contains(
             "追加調査情報：\n出典：1LU_JYYD86KUfWdS0jary4iX-aT76OYBqk6dvhpwVqzo / Excel ", StringComparison.Ordinal)));

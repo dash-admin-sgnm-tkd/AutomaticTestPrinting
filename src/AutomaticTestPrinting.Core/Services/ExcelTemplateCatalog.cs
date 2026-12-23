@@ -31,6 +31,12 @@ public static partial class ExcelTemplateCatalog
                 $"教材設定を読み込めません。{catalog.Message}");
         }
 
+        var lead = LeadLightScience.Resolve(request);
+        if (lead.Handled)
+        {
+            if (lead.Error is not null) return new ExcelRequestPreparation(true, false, lead.Error);
+            request = request with { MaterialName = lead.MaterialName! };
+        }
         var normalizedMaterialName = NormalizeName(request.MaterialName);
         var (mappedProfile, aliasReview) = ReportExcelAliases.Resolve(catalog.Profiles, request.MaterialName);
         var matches = mappedProfile is null ? ExcelMaterialNameMatcher.FindBestMatches(catalog.Profiles, request.MaterialName) : [mappedProfile];
