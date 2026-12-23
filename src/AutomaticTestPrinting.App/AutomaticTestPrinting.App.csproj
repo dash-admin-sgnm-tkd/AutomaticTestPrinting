@@ -16,6 +16,8 @@
 
   <ItemGroup>
     <Resource Include="Assets\AppIcon.ico" />
+    <Content Include="..\..\docs\確認テスト作成_はじめての使い方.pdf" Link="確認テスト作成_はじめての使い方.pdf"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

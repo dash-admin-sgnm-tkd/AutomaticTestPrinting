@@ -20,6 +20,7 @@ outputs/
 *.xlsm
 *.xlsx
 *.pdf
+!docs/確認テスト作成_はじめての使い方.pdf
 *.manabie.json
 .manabie-import-history.json
 .manabie-direct-history.json

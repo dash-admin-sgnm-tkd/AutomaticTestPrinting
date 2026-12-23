@@ -67,6 +67,14 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
     public int PageNumber { get; }
     public bool RequiresReview { get; }
     public string OriginalMaterialName { get; }
+    public string InputRuleSummary {
+        get {
+            var rules = MaterialInputRules.Find(MaterialName);
+            return rules.Count == 0 ? "この教材名に一致する入力ルールはありません。「教材・その他」→「教材ごとの入力ルール」で検索してください。"
+                : string.Join("\n\n", rules.Select(rule => rule.DisplayInstructions + "\n出典：" + rule.SourceLocation)) +
+                  "\n\n入力ルールの掲載と自動作成の対応状況は別です。作成可否はこの画面の判定を確認してください。";
+        }
+    }
     public IReadOnlyList<string> MaterialSuggestions { get; private set; } = [];
     public bool HasMaterialSuggestions => MaterialSuggestions.Count > 0;
     public string? SelectedMaterialSuggestion { get; set; }
@@ -259,7 +267,10 @@ public sealed class EditableTestRequestItem : INotifyPropertyChanged
         field = value;
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         if (propertyName == nameof(MaterialName))
+        {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(RequestHeading)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(InputRuleSummary)));
+        }
         Revalidate();
         Edited?.Invoke(this, EventArgs.Empty);
     }

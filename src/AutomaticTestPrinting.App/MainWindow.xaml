@@ -30,6 +30,9 @@
                     <Button Margin="0,0,12,0" Style="{StaticResource SecondaryButton}" Click="ShowSettings_Click" Content="フォルダー設定" />
                     <Menu Background="Transparent" VerticalAlignment="Center" Padding="4">
                         <MenuItem Header="教材・その他 ▾" Padding="10,8">
+                            <MenuItem Header="はじめての使い方（PDF）" Click="Manual_Click"/>
+                            <MenuItem Header="教材ごとの入力ルール" Click="InputRules_Click"/>
+                            <Separator/>
                             <MenuItem Header="教材カタログ" Click="SharedCatalog_Click"/>
                             <MenuItem Header="PDF教材を登録" Click="RegisterPdfMaterial_Click"/>
                             <Separator/>
@@ -307,6 +310,9 @@
                                                                           </TextBlock>
                                                                           <TextBlock Text="{Binding RequestDetailSummary}" Foreground="#667085" TextWrapping="Wrap" />
                                                                           <TextBlock Text="{Binding MaterialNoteSummary}" Foreground="#667085" TextWrapping="Wrap" />
+                                                                          <Expander Header="この教材の入力ルールを確認" Margin="0,8,0,0">
+                                                                              <TextBlock Text="{Binding InputRuleSummary}" TextWrapping="Wrap" Margin="8" Foreground="#344054" />
+                                                                          </Expander>
                                                                           <TextBlock Text="教材の備考（派生語・穴埋め等。読み取り違いは修正できます）" Foreground="#667085" Margin="0,6,0,2" />
                                                                           <TextBox Text="{Binding MaterialNotes, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding IsIncluded}" Padding="8,5" />
                                                                             <StackPanel Margin="0,8,0,0" IsEnabled="{Binding IsIncluded}">

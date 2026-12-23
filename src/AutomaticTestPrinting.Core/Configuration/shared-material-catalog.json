@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-23",
   "sourceSpreadsheetId": "1zyqrPPx79dzabrmqYBpyu9dhYzB1QEmuRyZI7_Mfl3E",
   "sourceFolderId": "12l-B7SZw_QKWVJvo06Y_UIfYqrrJVtsd",
   "scopeDescription": "国立校 確認テスト作成（指定フォルダー内・子フォルダー含む）",
@@ -29793,6 +29793,1509 @@
       "verifiedPdfFileHashes": {
         "[改訂版]スーパー講義 英文法・語法 正誤問題_20210322本部.pdf": "099a9acb36f24e88e5c07a62b930ccc0a5386c65149ad6b99e8c1e7ece9a2b28"
       }
+    },
+    {
+      "id": "lecturer-kobun-level3",
+      "kind": "PDF",
+      "subject": "古文",
+      "displayName": "古文レベル別問題集3 標準編",
+      "edition": "",
+      "fileNames": [
+        "★古文レベル別問題集3 標準編_20250222本部.pdf"
+      ],
+      "aliases": [],
+      "notes": "講師追記の範囲を原本画像で照合。各大問の末尾までページ単位で出力。解答未収録。",
+      "sourceSheet": "古文",
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "autoEnabled": true,
+      "questions": [
+        {
+          "number": 1,
+          "fileName": "★古文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "1-3",
+          "expectedPageCount": 36
+        },
+        {
+          "number": 2,
+          "fileName": "★古文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "4-6",
+          "expectedPageCount": 36
+        },
+        {
+          "number": 3,
+          "fileName": "★古文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "7-10",
+          "expectedPageCount": 36
+        },
+        {
+          "number": 4,
+          "fileName": "★古文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "11-14",
+          "expectedPageCount": 36
+        },
+        {
+          "number": 5,
+          "fileName": "★古文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "15-18",
+          "expectedPageCount": 36
+        },
+        {
+          "number": 6,
+          "fileName": "★古文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "19-22",
+          "expectedPageCount": 36
+        },
+        {
+          "number": 7,
+          "fileName": "★古文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "23-27",
+          "expectedPageCount": 36
+        },
+        {
+          "number": 8,
+          "fileName": "★古文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "28-30",
+          "expectedPageCount": 36
+        },
+        {
+          "number": 9,
+          "fileName": "★古文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "31-33",
+          "expectedPageCount": 36
+        },
+        {
+          "number": 10,
+          "fileName": "★古文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "34-36",
+          "expectedPageCount": 36
+        }
+      ],
+      "verifiedPdfFileHashes": {
+        "★古文レベル別問題集3 標準編_20250222本部.pdf": "096f1a67fc474f22ebe832f15bc42330528dd06012c45f674910f3c0c548697f"
+      }
+    },
+    {
+      "id": "lecturer-kobun-level5",
+      "kind": "PDF",
+      "subject": "古文",
+      "displayName": "古文レベル別問題集5 上級編",
+      "edition": "",
+      "fileNames": [
+        "★古文レベル別問題集5 上級編_20250225本部.pdf"
+      ],
+      "aliases": [],
+      "notes": "講師追記の範囲を原本画像で照合。各大問の末尾までページ単位で出力。解答未収録。",
+      "sourceSheet": "古文",
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "autoEnabled": true,
+      "questions": [
+        {
+          "number": 1,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "1-3",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 2,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "4-5",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 3,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "6-8",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 4,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "9-10",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 5,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "11-12",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 6,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "13-14",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 7,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "15-17",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 8,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "18-20",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 9,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "21-22",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 10,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "23-24",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 11,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "25-27",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 12,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "28-30",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 13,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "31-33",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 14,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "34-36",
+          "expectedPageCount": 39
+        },
+        {
+          "number": 15,
+          "fileName": "★古文レベル別問題集5 上級編_20250225本部.pdf",
+          "pages": "37-39",
+          "expectedPageCount": 39
+        }
+      ],
+      "verifiedPdfFileHashes": {
+        "★古文レベル別問題集5 上級編_20250225本部.pdf": "0d906064c822dcba2707e9193614fc67e0704bc04134e862ba790c88a9a8f70b"
+      }
+    },
+    {
+      "id": "lecturer-modern-level5",
+      "kind": "PDF",
+      "subject": "現代文",
+      "displayName": "新・現代文レベル別問題集5 上級編",
+      "edition": "",
+      "fileNames": [
+        "★新・現代文レベル別問題集5 上級編_20250320本部.pdf"
+      ],
+      "aliases": [],
+      "notes": "講師追記の範囲を原本画像で照合。各大問の末尾までページ単位で出力。解答未収録。",
+      "sourceSheet": "現代文",
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "autoEnabled": true,
+      "questions": [
+        {
+          "number": 1,
+          "fileName": "★新・現代文レベル別問題集5 上級編_20250320本部.pdf",
+          "pages": "2-6",
+          "expectedPageCount": 56
+        },
+        {
+          "number": 2,
+          "fileName": "★新・現代文レベル別問題集5 上級編_20250320本部.pdf",
+          "pages": "7-12",
+          "expectedPageCount": 56
+        },
+        {
+          "number": 3,
+          "fileName": "★新・現代文レベル別問題集5 上級編_20250320本部.pdf",
+          "pages": "13-17",
+          "expectedPageCount": 56
+        },
+        {
+          "number": 4,
+          "fileName": "★新・現代文レベル別問題集5 上級編_20250320本部.pdf",
+          "pages": "18-23",
+          "expectedPageCount": 56
+        },
+        {
+          "number": 5,
+          "fileName": "★新・現代文レベル別問題集5 上級編_20250320本部.pdf",
+          "pages": "24-30",
+          "expectedPageCount": 56
+        },
+        {
+          "number": 6,
+          "fileName": "★新・現代文レベル別問題集5 上級編_20250320本部.pdf",
+          "pages": "31-34",
+          "expectedPageCount": 56
+        },
+        {
+          "number": 7,
+          "fileName": "★新・現代文レベル別問題集5 上級編_20250320本部.pdf",
+          "pages": "35-39",
+          "expectedPageCount": 56
+        },
+        {
+          "number": 8,
+          "fileName": "★新・現代文レベル別問題集5 上級編_20250320本部.pdf",
+          "pages": "40-45",
+          "expectedPageCount": 56
+        },
+        {
+          "number": 9,
+          "fileName": "★新・現代文レベル別問題集5 上級編_20250320本部.pdf",
+          "pages": "46-51",
+          "expectedPageCount": 56
+        },
+        {
+          "number": 10,
+          "fileName": "★新・現代文レベル別問題集5 上級編_20250320本部.pdf",
+          "pages": "52-56",
+          "expectedPageCount": 56
+        }
+      ],
+      "verifiedPdfFileHashes": {
+        "★新・現代文レベル別問題集5 上級編_20250320本部.pdf": "a4cf5a48600b52268746070226419391d2f2579464cd9d7f32146cbdb1070964"
+      }
+    },
+    {
+      "id": "lecturer-modern-level3",
+      "kind": "PDF",
+      "subject": "現代文",
+      "displayName": "新・現代文レベル別問題集3 標準編",
+      "edition": "",
+      "fileNames": [
+        "新・現代文レベル別問題集3 標準編_20250222本部.pdf"
+      ],
+      "aliases": [],
+      "notes": "講師追記の範囲を原本画像で照合。各大問の末尾までページ単位で出力。解答未収録。",
+      "sourceSheet": "現代文",
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "autoEnabled": true,
+      "questions": [
+        {
+          "number": 1,
+          "fileName": "新・現代文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "2-6",
+          "expectedPageCount": 62
+        },
+        {
+          "number": 2,
+          "fileName": "新・現代文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "7-10",
+          "expectedPageCount": 62
+        },
+        {
+          "number": 3,
+          "fileName": "新・現代文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "11-15",
+          "expectedPageCount": 62
+        },
+        {
+          "number": 4,
+          "fileName": "新・現代文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "16-20",
+          "expectedPageCount": 62
+        },
+        {
+          "number": 5,
+          "fileName": "新・現代文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "21-28",
+          "expectedPageCount": 62
+        },
+        {
+          "number": 6,
+          "fileName": "新・現代文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "29-35",
+          "expectedPageCount": 62
+        },
+        {
+          "number": 7,
+          "fileName": "新・現代文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "36-42",
+          "expectedPageCount": 62
+        },
+        {
+          "number": 8,
+          "fileName": "新・現代文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "43-49",
+          "expectedPageCount": 62
+        },
+        {
+          "number": 9,
+          "fileName": "新・現代文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "50-55",
+          "expectedPageCount": 62
+        },
+        {
+          "number": 10,
+          "fileName": "新・現代文レベル別問題集3 標準編_20250222本部.pdf",
+          "pages": "56-62",
+          "expectedPageCount": 62
+        }
+      ],
+      "verifiedPdfFileHashes": {
+        "新・現代文レベル別問題集3 標準編_20250222本部.pdf": "91d408d1c615824c2e987ebdb5798f5c1cdc3f2534f39af33256b1d15f2a3a00"
+      }
+    },
+    {
+      "id": "lecturer-kobun-level2",
+      "kind": "PDF",
+      "subject": "古文",
+      "displayName": "古文レベル別問題集2 初級編",
+      "edition": "",
+      "fileNames": [
+        "★古文レベル別問題集2 初級編_20250222本部.pdf"
+      ],
+      "aliases": [],
+      "notes": "講師追記の範囲を原本画像で照合。各大問の末尾までページ単位で出力。解答未収録。",
+      "sourceSheet": "古文",
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "autoEnabled": true,
+      "questions": [
+        {
+          "number": 1,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "3",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 2,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "4",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 3,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "5",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 4,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "6",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 5,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "8",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 6,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "9",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 7,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "10",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 8,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "11",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 9,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "12",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 10,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "14",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 11,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "15",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 12,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "16",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 13,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "18",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 14,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "19",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 15,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "20",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 16,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "21",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 17,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "22",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 18,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "23",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 19,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "24",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 20,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "26",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 21,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "27",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 22,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "28",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 23,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "30",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 24,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "31",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 25,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "32",
+          "expectedPageCount": 33
+        },
+        {
+          "number": 26,
+          "fileName": "★古文レベル別問題集2 初級編_20250222本部.pdf",
+          "pages": "33",
+          "expectedPageCount": 33
+        }
+      ],
+      "verifiedPdfFileHashes": {
+        "★古文レベル別問題集2 初級編_20250222本部.pdf": "e8244e056ac46f34c660509df60faefe138f98eaa4d4c34f0a0d5ae18f4eccd7"
+      }
+    },
+    {
+      "id": "lecturer-waseda-course",
+      "kind": "PDF",
+      "subject": "国語",
+      "displayName": "世界一わかりやすい 早稲田の国語 合格講座",
+      "edition": "",
+      "fileNames": [
+        "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf"
+      ],
+      "aliases": [],
+      "notes": "講師追記の範囲を原本画像で照合。各大問の末尾までページ単位で出力。解答未収録。全冊通し番号：現代文1-5、古文6-10、漢文11-18、融合19-20。原本の漢文は8題。科目を指定せず抽選しません。",
+      "sourceSheet": "国語",
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "autoEnabled": true,
+      "questions": [],
+      "verifiedPdfFileHashes": {
+        "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf": "0f6eaf80bda833e369442767310821171fb1e3579f2da401ed331afbe7c07473"
+      },
+      "pdfVariants": [
+        {
+          "id": "lecturer-waseda-course-modern",
+          "displayName": "世界一わかりやすい 早稲田の国語 合格講座（改訂版・現代文・通し番号指定）",
+          "aliases": [
+            "世界一わかりやすい 早稲田の国語 合格講座 現代文",
+            "世界一わかりやすい 早稲田の国語 合格講座 現代文編",
+            "世界一わかりやすい早稲田の国語合格講座現代文"
+          ],
+          "questions": [
+            {
+              "number": 1,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "3-5",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 2,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "6-7",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 3,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "8-10",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 4,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "11-14",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 5,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "15-18",
+              "expectedPageCount": 50
+            }
+          ],
+          "verifiedFileHashes": {
+            "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf": "0f6eaf80bda833e369442767310821171fb1e3579f2da401ed331afbe7c07473"
+          }
+        },
+        {
+          "id": "lecturer-waseda-course-kobun",
+          "displayName": "世界一わかりやすい 早稲田の国語 合格講座（改訂版・古文・通し番号指定）",
+          "aliases": [
+            "世界一わかりやすい 早稲田の国語 合格講座 古文",
+            "世界一わかりやすい 早稲田の国語 合格講座 古文編",
+            "世界一わかりやすい早稲田の国語合格講座古文"
+          ],
+          "questions": [
+            {
+              "number": 6,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "20-22",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 7,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "23-24",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 8,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "25-26",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 9,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "27-28",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 10,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "29-30",
+              "expectedPageCount": 50
+            }
+          ],
+          "verifiedFileHashes": {
+            "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf": "0f6eaf80bda833e369442767310821171fb1e3579f2da401ed331afbe7c07473"
+          }
+        },
+        {
+          "id": "lecturer-waseda-course-kanbun",
+          "displayName": "世界一わかりやすい 早稲田の国語 合格講座（改訂版・漢文・通し番号指定）",
+          "aliases": [
+            "世界一わかりやすい 早稲田の国語 合格講座 漢文",
+            "世界一わかりやすい 早稲田の国語 合格講座 漢文編",
+            "世界一わかりやすい早稲田の国語合格講座漢文"
+          ],
+          "questions": [
+            {
+              "number": 11,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "32",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 12,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "33-34",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 13,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "35",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 14,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "36",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 15,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "37",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 16,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "38",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 17,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "39-40",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 18,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "41-42",
+              "expectedPageCount": 50
+            }
+          ],
+          "verifiedFileHashes": {
+            "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf": "0f6eaf80bda833e369442767310821171fb1e3579f2da401ed331afbe7c07473"
+          }
+        },
+        {
+          "id": "lecturer-waseda-course-combined",
+          "displayName": "世界一わかりやすい 早稲田の国語 合格講座（改訂版・融合・通し番号指定）",
+          "aliases": [
+            "世界一わかりやすい 早稲田の国語 合格講座 融合",
+            "世界一わかりやすい 早稲田の国語 合格講座 融合編",
+            "世界一わかりやすい早稲田の国語合格講座融合"
+          ],
+          "questions": [
+            {
+              "number": 19,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "44-46",
+              "expectedPageCount": 50
+            },
+            {
+              "number": 20,
+              "fileName": "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf",
+              "pages": "47-50",
+              "expectedPageCount": 50
+            }
+          ],
+          "verifiedFileHashes": {
+            "★[改訂版]世界一わかりやすい 早稲田の国語 合格講座_20240828本部.pdf": "0f6eaf80bda833e369442767310821171fb1e3579f2da401ed331afbe7c07473"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lecturer-history-basic",
+      "kind": "PDF",
+      "subject": "日本史",
+      "displayName": "日本史 基礎問題精講",
+      "edition": "",
+      "fileNames": [
+        "★日本史基礎問題精講_20250503本部.pdf"
+      ],
+      "aliases": [],
+      "notes": "講師追記の範囲を原本画像で照合。各大問の末尾までページ単位で出力。解答未収録。テーマ1-40。通常名は両STEPをまとめて出力。STEP限定は専用教材名を選択。小問抽選はしません。",
+      "sourceSheet": "日本史",
+      "sourceSpreadsheetId": "1kcbbm73GE-VLPm5byu3GdUKv-cEpdITcyDXdxJb9K-A",
+      "autoEnabled": true,
+      "questions": [],
+      "verifiedPdfFileHashes": {
+        "★日本史基礎問題精講_20250503本部.pdf": "0e19942dcdc525c8575c41e137e5da29553be044907c728f53fe4fe398278998"
+      },
+      "pdfVariants": [
+        {
+          "id": "lecturer-history-basic-both",
+          "displayName": "日本史 基礎問題精講（STEP1・STEP2・テーマ指定）",
+          "aliases": [
+            "日本史 基礎問題精講",
+            "日本史基礎問題精講"
+          ],
+          "questions": [
+            {
+              "number": 1,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "2-3",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 2,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "4-5",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 3,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "6-7",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 4,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "8-9",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 5,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "10-11",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 6,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "12-13",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 7,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "14-15",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 8,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "16-17",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 9,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "18-19",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 10,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "20-21",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 11,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "22-23",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 12,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "24-25",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 13,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "26-27",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 14,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "28-29",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 15,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "30-31",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 16,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "32-33",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 17,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "34-35",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 18,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "36-37",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 19,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "38-39",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 20,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "40-41",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 21,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "42-43",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 22,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "44-45",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 23,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "46-47",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 24,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "48-49",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 25,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "50-51",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 26,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "52-53",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 27,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "54-55",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 28,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "56-57",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 29,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "58-59",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 30,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "60-61",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 31,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "62-63",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 32,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "64-65",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 33,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "66-67",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 34,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "68-69",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 35,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "70-71",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 36,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "72-73",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 37,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "74-75",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 38,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "76-77",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 39,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "78-79",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 40,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "80-81",
+              "expectedPageCount": 81
+            }
+          ],
+          "verifiedFileHashes": {
+            "★日本史基礎問題精講_20250503本部.pdf": "0e19942dcdc525c8575c41e137e5da29553be044907c728f53fe4fe398278998"
+          }
+        },
+        {
+          "id": "lecturer-history-basic-step1",
+          "displayName": "日本史 基礎問題精講（STEP1・テーマ指定）",
+          "aliases": [
+            "日本史 基礎問題精講 STEP1",
+            "日本史基礎問題精講STEP1"
+          ],
+          "questions": [
+            {
+              "number": 1,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "2",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 2,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "4",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 3,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "6",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 4,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "8",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 5,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "10",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 6,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "12",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 7,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "14",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 8,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "16",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 9,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "18",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 10,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "20",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 11,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "22",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 12,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "24",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 13,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "26",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 14,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "28",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 15,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "30",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 16,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "32",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 17,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "34",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 18,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "36",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 19,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "38",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 20,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "40",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 21,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "42",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 22,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "44",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 23,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "46",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 24,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "48",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 25,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "50",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 26,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "52",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 27,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "54",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 28,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "56",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 29,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "58",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 30,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "60",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 31,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "62",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 32,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "64",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 33,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "66",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 34,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "68",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 35,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "70",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 36,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "72",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 37,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "74",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 38,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "76",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 39,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "78",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 40,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "80",
+              "expectedPageCount": 81
+            }
+          ],
+          "verifiedFileHashes": {
+            "★日本史基礎問題精講_20250503本部.pdf": "0e19942dcdc525c8575c41e137e5da29553be044907c728f53fe4fe398278998"
+          }
+        },
+        {
+          "id": "lecturer-history-basic-step2",
+          "displayName": "日本史 基礎問題精講（STEP2・テーマ指定）",
+          "aliases": [
+            "日本史 基礎問題精講 STEP2",
+            "日本史基礎問題精講STEP2"
+          ],
+          "questions": [
+            {
+              "number": 1,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "3",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 2,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "5",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 3,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "7",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 4,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "9",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 5,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "11",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 6,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "13",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 7,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "15",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 8,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "17",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 9,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "19",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 10,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "21",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 11,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "23",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 12,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "25",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 13,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "27",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 14,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "29",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 15,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "31",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 16,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "33",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 17,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "35",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 18,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "37",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 19,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "39",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 20,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "41",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 21,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "43",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 22,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "45",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 23,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "47",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 24,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "49",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 25,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "51",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 26,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "53",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 27,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "55",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 28,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "57",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 29,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "59",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 30,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "61",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 31,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "63",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 32,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "65",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 33,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "67",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 34,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "69",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 35,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "71",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 36,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "73",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 37,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "75",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 38,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "77",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 39,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "79",
+              "expectedPageCount": 81
+            },
+            {
+              "number": 40,
+              "fileName": "★日本史基礎問題精講_20250503本部.pdf",
+              "pages": "81",
+              "expectedPageCount": 81
+            }
+          ],
+          "verifiedFileHashes": {
+            "★日本史基礎問題精講_20250503本部.pdf": "0e19942dcdc525c8575c41e137e5da29553be044907c728f53fe4fe398278998"
+          }
+        }
+      ]
     }
   ]
 }

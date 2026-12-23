@@ -73,6 +73,7 @@ foreach ($catalog in @("materials.json", "shared-material-catalog.json", "additi
     Copy-Item -LiteralPath $catalogPath -Destination $stageDirectory
 }
 Copy-Item -LiteralPath $readmePath -Destination (Join-Path $stageDirectory "README-ja.txt")
+Copy-Item -LiteralPath (Join-Path $publishDirectory "確認テスト作成_はじめての使い方.pdf") -Destination $stageDirectory
 $releaseNotesPath = Join-Path $repositoryRoot "packaging/RELEASE_NOTES-v$version.md"
 if (Test-Path -LiteralPath $releaseNotesPath) {
     Copy-Item -LiteralPath $releaseNotesPath -Destination $stageDirectory
